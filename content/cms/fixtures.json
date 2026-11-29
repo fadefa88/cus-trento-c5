@@ -1756,7 +1756,12 @@
           "red": false,
           "number": "2",
           "surname": "Ercolessi",
-          "firstName": "Marco"
+          "firstName": "Marco",
+          "goalTimes": [
+            {
+              "time": "19’01” st"
+            }
+          ]
         },
         {
           "goals": 0,
@@ -1772,7 +1777,18 @@
           "red": false,
           "number": "6",
           "surname": "Mohssine",
-          "firstName": "Brahim"
+          "firstName": "Brahim",
+          "goalTimes": [
+            {
+              "time": "0’45” st"
+            },
+            {
+              "time": "12’28” st"
+            },
+            {
+              "time": "12’46” st"
+            }
+          ]
         },
         {
           "goals": 0,
@@ -1796,7 +1812,12 @@
           "red": false,
           "number": "10",
           "surname": "Alfonso",
-          "firstName": "Leandro"
+          "firstName": "Leandro",
+          "goalTimes": [
+            {
+              "time": "10’58” pt"
+            }
+          ]
         },
         {
           "goals": 0,
@@ -1812,7 +1833,15 @@
           "red": false,
           "surname": "Coppe",
           "firstName": "Francesco",
-          "number": "19"
+          "number": "19",
+          "goalTimes": [
+            {
+              "time": "18’42” pt"
+            },
+            {
+              "time": "19’16” pt"
+            }
+          ]
         },
         {
           "goals": 0,
@@ -1836,7 +1865,12 @@
           "red": false,
           "number": "23",
           "surname": "Ait Cheikh",
-          "firstName": "Yousef"
+          "firstName": "Yousef",
+          "goalTimes": [
+            {
+              "time": "11’31” st"
+            }
+          ]
         }
       ],
       "time": "16:00",
@@ -1870,7 +1904,12 @@
       "scorerEvents": [
         {
           "playerId": "10",
-          "goals": 1
+          "goals": 1,
+          "goalTimes": [
+            {
+              "time": "3’45” st"
+            }
+          ]
         }
       ],
       "goalkeeperEvents": [
