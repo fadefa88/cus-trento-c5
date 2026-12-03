@@ -44,6 +44,16 @@ cp -R cms-v2/dist "$OUT_DIR/admin-v2"
 echo "Admin V2 published in $OUT_DIR/admin-v2 (commit: $DEPLOY_SHA)"
 printf '\n# Old Decap CMS address (removed): Admin V2 replaces it.\n/admin /admin-v2/ 301\n/admin/* /admin-v2/ 301\n' >> "$OUT_DIR/_redirects"
 
+# Game "CUS Trento - Si riparte dallo 0-3": source in gioco-src/, published at /game/.
+# A broken game build must never block the website: warn and skip it instead.
+if npm --prefix gioco-src ci --no-audit --no-fund && npm --prefix gioco-src run build && test -s gioco-src/dist/index.html; then
+  rm -rf "$OUT_DIR/game"
+  cp -R gioco-src/dist "$OUT_DIR/game"
+  echo "Game published in $OUT_DIR/game"
+else
+  echo "WARNING: game build failed, /game/ not published in this deployment" >&2
+fi
+
 # The frontend loads content/data.json at runtime. The source content/data.json
 # is only a base dataset, while current editorial data lives in
 # content/cms/*.json. Publish the same merged dataset the generator used so CMS
