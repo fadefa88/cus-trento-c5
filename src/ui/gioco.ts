@@ -1,0 +1,184 @@
+// Schermata di gioco: canvas, input touch/mouse, tabellone, tiki-taka-metro, cronaca.
+import { Partita, type Evento, type ConfigPartita } from '../game/match';
+import { Renderer, type Trascinamento } from '../game/render';
+import { $ } from './dom';
+
+export interface Hooks {
+  onEvento?: (e: Evento, m: Partita) => void;
+  onFine: (m: Partita) => void;
+}
+
+export class SchermataGioco {
+  r: Renderer;
+  m: Partita | null = null;
+  private raf = 0;
+  private last = 0;
+  private drag: (Trascinamento & { t0: number; id: number }) | null = null;
+  private hooks: Hooks | null = null;
+  private wrap = $('#campo-wrap');
+  private cronaca = $('#cronaca');
+  private hintVisto = false;
+  private fineChiamata = false;
+
+  constructor(logo: HTMLImageElement) {
+    const canvas = $('#campo') as HTMLCanvasElement;
+    this.r = new Renderer(canvas);
+    this.r.logo = logo;
+    new ResizeObserver(() => this.resize()).observe(this.wrap);
+    canvas.addEventListener('pointerdown', (e) => this.down(e));
+    canvas.addEventListener('pointermove', (e) => this.move(e));
+    canvas.addEventListener('pointerup', (e) => this.up(e));
+    canvas.addEventListener('pointercancel', () => (this.drag = null));
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('visibilitychange', () => {
+      this.last = performance.now();
+    });
+  }
+
+  resize() {
+    const b = this.wrap.getBoundingClientRect();
+    if (b.width > 0 && b.height > 0) this.r.resize(b.width, b.height);
+  }
+
+  avvia(cfg: ConfigPartita, hooks: Hooks) {
+    this.hooks = hooks;
+    this.fineChiamata = false;
+    this.m = new Partita(cfg);
+    this.cronaca.innerHTML = '';
+    $('#avv-nome').textContent = cfg.avversario;
+    ($('#avv-dot') as HTMLElement).style.background = cfg.coloreAvv;
+    $('#hint').classList.toggle('via', this.hintVisto);
+    $('#festa').className = 'festa';
+    this.aggiornaTabellone(false);
+    this.resize();
+    this.last = performance.now();
+    cancelAnimationFrame(this.raf);
+    this.raf = requestAnimationFrame((t) => this.loop(t));
+  }
+
+  ferma() {
+    cancelAnimationFrame(this.raf);
+  }
+
+  private loop(t: number) {
+    const dt = Math.min(0.05, (t - this.last) / 1000);
+    this.last = t;
+    const m = this.m!;
+    m.update(dt);
+    for (const e of m.eventi) this.evento(e);
+    m.eventi.length = 0;
+    this.hud(m);
+    this.r.draw(m, dt, this.drag);
+    if (m.fase === 'finita' && !this.fineChiamata) {
+      this.fineChiamata = true;
+      setTimeout(() => this.hooks?.onFine(m), 1400);
+    }
+    this.raf = requestAnimationFrame((tt) => this.loop(tt));
+  }
+
+  private evento(e: Evento) {
+    const m = this.m!;
+    if (e.tipo === 'cronaca') this.scrivi(e.testo, e.stile ?? 'normale');
+    if (e.tipo === 'tabellone') this.aggiornaTabellone(true);
+    this.hooks?.onEvento?.(e, m);
+  }
+
+  scrivi(testo: string, stile: string) {
+    const c = this.cronaca;
+    c.querySelectorAll('p').forEach((p) => {
+      p.classList.remove('nuova');
+      p.classList.add('vecchia');
+    });
+    const p = document.createElement('p');
+    p.className = `nuova ${stile}`;
+    p.textContent = testo;
+    c.appendChild(p);
+    while (c.children.length > 2) c.firstElementChild!.remove();
+  }
+
+  private ultimoTab = '';
+  aggiornaTabellone(flash: boolean) {
+    const m = this.m!;
+    const noi = $('#sc-noi'), loro = $('#sc-loro');
+    const key = `${m.tabellone.cus}-${m.tabellone.avv}`;
+    if (key === this.ultimoTab) return;
+    if (flash) {
+      const [pc, pa] = this.ultimoTab.split('-').map(Number);
+      const el = m.tabellone.cus !== pc ? noi : m.tabellone.avv !== pa ? loro : null;
+      if (el) {
+        el.classList.remove('flash');
+        void el.offsetWidth;
+        el.classList.add('flash');
+      }
+    }
+    this.ultimoTab = key;
+    noi.textContent = String(m.tabellone.cus);
+    loro.textContent = String(m.tabellone.avv);
+  }
+
+  private hud(m: Partita) {
+    const t = Math.max(0, Math.ceil(m.tempo));
+    const tempo = $('#tempo');
+    const rec = m.scena?.tipo === 'recupero' || (m.scena?.tipo === 'contropiede' && m.scena.recupero);
+    tempo.textContent = rec ? "+5' (loro)" : `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+    tempo.classList.toggle('recupero', rec);
+    const segs = $('#tiki').querySelectorAll('i');
+    segs.forEach((s, i) => s.classList.toggle('on', i < m.tiki));
+    $('#tiki').classList.toggle('stordita', m.porta.stordita > 0);
+    const festa = $('#festa');
+    const sc = m.scena;
+    if (sc?.tipo === 'festa') {
+      if (!festa.classList.contains('on')) {
+        festa.className = 'festa on';
+        festa.innerHTML = `<small>GOL DI</small><strong></strong>`;
+        festa.querySelector('strong')!.textContent = sc.marcatore.completo;
+      }
+    } else if (sc?.tipo === 'timeout' || sc?.tipo === 'recupero') {
+      if (!festa.classList.contains('on')) {
+        festa.className = 'festa on mister';
+        festa.innerHTML = `<small></small><strong></strong>`;
+        festa.querySelector('small')!.textContent = sc.tipo === 'timeout' ? 'TIME-OUT' : 'PAREGGIO!';
+        festa.querySelector('strong')!.textContent = sc.tipo === 'timeout' ? 'Parla il mister' : "+5' di recupero (per loro)";
+      }
+    } else if (festa.classList.contains('on')) festa.className = 'festa';
+  }
+
+  // ---------- input ----------
+  private pos(e: PointerEvent) {
+    const b = (e.target as HTMLElement).getBoundingClientRect();
+    return { x: e.clientX - b.left, y: e.clientY - b.top };
+  }
+  private down(e: PointerEvent) {
+    const p = this.pos(e);
+    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    this.drag = { sx: p.x, sy: p.y, x: p.x, y: p.y, t0: performance.now(), id: e.pointerId };
+    this.hooks?.onEvento?.({ tipo: 'suono', id: 'calcio' } as Evento, this.m!); // sblocca l'audio al primo tocco
+  }
+  private move(e: PointerEvent) {
+    if (!this.drag || e.pointerId !== this.drag.id) return;
+    const p = this.pos(e);
+    this.drag.x = p.x;
+    this.drag.y = p.y;
+  }
+  private up(e: PointerEvent) {
+    const d = this.drag;
+    this.drag = null;
+    if (!d || !this.m) return;
+    const p = this.pos(e);
+    const dist = Math.hypot(p.x - d.sx, p.y - d.sy);
+    const dt = performance.now() - d.t0;
+    if (dist < 14 && dt < 500) {
+      const w = this.r.toWorld(p.x, p.y);
+      // il tocco cade di solito sul corpo dell'omino, sopra i piedi
+      if (this.m.tocco(w.x, w.y + 0.8)) this.nascondiHint();
+    } else if (dist >= 14) {
+      const a = this.r.toWorld(d.sx, d.sy), b = this.r.toWorld(p.x, p.y);
+      if (this.m.swipe(b.x - a.x, b.y - a.y)) this.nascondiHint();
+    }
+  }
+  private nascondiHint() {
+    if (this.hintVisto) return;
+    this.hintVisto = true;
+    $('#hint').classList.add('via');
+  }
+}

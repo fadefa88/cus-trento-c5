@@ -1,0 +1,593 @@
+{
+  "_fonte": "https://calcioa5.custrento.it/content/data.json",
+  "_estratto": "2026-12-03",
+  "_note": [
+    "Nomi sul sito nel formato Cognome Nome: per Safi Saif Edine e Baccaro Zeni Lucca la divisione nome/cognome e' una supposizione (divisioneNomeIncerta).",
+    "Colori divisa ricavati dalla foto squadra 2025/26 (maglia rossa, pantaloncini bianchi; portiere verde): il sito non li dichiara in testo.",
+    "Palette dal CSS del sito (variabili :root di style.css)."
+  ],
+  "squadra": {
+    "nome": "CUS Trento C5",
+    "nomeBreve": "CUS Trento",
+    "campionato": "Serie B",
+    "stagione": "2026/27",
+    "campoCasa": "Sanbàpolis",
+    "indirizzoCampo": "Via della Malpensada 88, Trento",
+    "sito": "https://calcioa5.custrento.it",
+    "instagram": "@custrentoc5"
+  },
+  "colori": {
+    "rosso": "#b91c1c",
+    "rossoChiaro": "#ef4444",
+    "rossoScuro": "#7f1d1d",
+    "inchiostro": "#09090b",
+    "carta": "#ffffff",
+    "sfondo": "#f6f2ec",
+    "grigio": "#71717a",
+    "oro": "#e7bd45",
+    "bluLogo": "#13234a"
+  },
+  "divisa": {
+    "maglia": "#b91c1c",
+    "pantaloncini": "#ffffff",
+    "calzettoni": "#b91c1c",
+    "numero": "#ffffff",
+    "portiere": {
+      "maglia": "#1f9d55",
+      "pantaloncini": "#1f9d55",
+      "calzettoni": "#1f9d55",
+      "numero": "#ffffff"
+    }
+  },
+  "mister": {
+    "nome": "Emiliano",
+    "cognome": "Piazza",
+    "ruolo": "Allenatore Prima Squadra"
+  },
+  "viceAllenatore": {
+    "nome": "Denis",
+    "cognome": "Gurabardhi"
+  },
+  "rosa": [
+    {
+      "id": "safi-saif-edine",
+      "nome": "Saif Edine",
+      "cognome": "Safi",
+      "nomeCompletoSito": "Safi Saif Edine",
+      "ruolo": "portiere",
+      "ruoloSito": "Portiere",
+      "numero": 1,
+      "divisioneNomeIncerta": true
+    },
+    {
+      "id": "baccaro-zeni-lucca",
+      "nome": "Lucca",
+      "cognome": "Baccaro Zeni",
+      "nomeCompletoSito": "Baccaro Zeni Lucca",
+      "ruolo": "portiere",
+      "ruoloSito": "Portiere",
+      "numero": 12,
+      "divisioneNomeIncerta": true
+    },
+    {
+      "id": "zago-alessandro",
+      "nome": "Alessandro",
+      "cognome": "Zago",
+      "nomeCompletoSito": "Zago Alessandro",
+      "ruolo": "portiere",
+      "ruoloSito": "Portiere",
+      "numero": 25
+    },
+    {
+      "id": "tesser-alvise",
+      "nome": "Alvise",
+      "cognome": "Tesser",
+      "nomeCompletoSito": "Tesser Alvise",
+      "ruolo": "centrale",
+      "ruoloSito": "Centrale",
+      "numero": 4
+    },
+    {
+      "id": "scala-luca",
+      "nome": "Luca",
+      "cognome": "Scala",
+      "nomeCompletoSito": "Scala Luca",
+      "ruolo": "centrale",
+      "ruoloSito": "Centrale",
+      "numero": 22
+    },
+    {
+      "id": "cuman-mattia",
+      "nome": "Mattia",
+      "cognome": "Cuman",
+      "nomeCompletoSito": "Cuman Mattia",
+      "ruolo": "centrale",
+      "ruoloSito": "Centrale",
+      "numero": 27
+    },
+    {
+      "id": "davide-filippi",
+      "nome": "Davide",
+      "cognome": "Filippi",
+      "nomeCompletoSito": "Filippi Davide",
+      "ruolo": "laterale",
+      "ruoloSito": "Laterale",
+      "numero": 3
+    },
+    {
+      "id": "mattia-vaia",
+      "nome": "Mattia",
+      "cognome": "Vaia",
+      "nomeCompletoSito": "Vaia Mattia",
+      "ruolo": "laterale",
+      "ruoloSito": "Laterale",
+      "numero": 11
+    },
+    {
+      "id": "luca-cirasola",
+      "nome": "Luca",
+      "cognome": "Cirasola",
+      "nomeCompletoSito": "Cirasola Luca",
+      "ruolo": "laterale",
+      "ruoloSito": "Laterale",
+      "numero": 14
+    },
+    {
+      "id": "daniele-zampedri",
+      "nome": "Daniele",
+      "cognome": "Zampedri",
+      "nomeCompletoSito": "Zampedri Daniele",
+      "ruolo": "laterale",
+      "ruoloSito": "Laterale",
+      "numero": 16
+    },
+    {
+      "id": "gobbetti-fabio",
+      "nome": "Fabio",
+      "cognome": "Gobbetti",
+      "nomeCompletoSito": "Gobbetti Fabio",
+      "ruolo": "laterale",
+      "ruoloSito": "Laterale",
+      "numero": 21
+    },
+    {
+      "id": "andrea-martinelli",
+      "nome": "Andrea",
+      "cognome": "Martinelli",
+      "nomeCompletoSito": "Martinelli Andrea",
+      "ruolo": "universale",
+      "ruoloSito": "Universale",
+      "numero": 10
+    },
+    {
+      "id": "ceola-michele",
+      "nome": "Michele",
+      "cognome": "Ceola",
+      "nomeCompletoSito": "Ceola Michele",
+      "ruolo": "pivot",
+      "ruoloSito": "Pivot",
+      "numero": 5
+    },
+    {
+      "id": "vettorazzi-cesare",
+      "nome": "Cesare",
+      "cognome": "Vettorazzi",
+      "nomeCompletoSito": "Vettorazzi Cesare",
+      "ruolo": "pivot",
+      "ruoloSito": "Pivot",
+      "numero": 7
+    },
+    {
+      "id": "damiano-loperfido",
+      "nome": "Damiano",
+      "cognome": "Loperfido",
+      "nomeCompletoSito": "Loperfido Damiano",
+      "ruolo": "pivot",
+      "ruoloSito": "Pivot",
+      "numero": 9
+    },
+    {
+      "id": "sarcletti-paolo",
+      "nome": "Paolo",
+      "cognome": "Sarcletti",
+      "nomeCompletoSito": "Sarcletti Paolo",
+      "ruolo": "pivot",
+      "ruoloSito": "Pivot",
+      "numero": 17
+    },
+    {
+      "id": "diego-conti",
+      "nome": "Diego",
+      "cognome": "Conti",
+      "nomeCompletoSito": "Conti Diego",
+      "ruolo": "pivot",
+      "ruoloSito": "Pivot",
+      "numero": 32
+    }
+  ],
+  "avversarie": [
+    "Atletico Sestu",
+    "Canottieri Belluno",
+    "Eagles Futsal",
+    "Elmas",
+    "Futsal Atesina",
+    "Futsal Conegliano",
+    "Futsal Conegliano Montello",
+    "Futsal Jesolo",
+    "Futsal Villorba",
+    "Manzano BRN 1988",
+    "Real Bubi Merano",
+    "Trento"
+  ],
+  "risultati": [
+    {
+      "data": "2026-09-19",
+      "competizione": "Coppa",
+      "casa": "Trento",
+      "trasferta": "CUS Trento",
+      "impianto": "Gardolo Palazzetto",
+      "stato": "Terminata",
+      "risultato": "4-0",
+      "golCus": 0,
+      "golAvversari": 4
+    },
+    {
+      "data": "2026-09-26",
+      "competizione": "Coppa",
+      "casa": "CUS Trento",
+      "trasferta": "Trento",
+      "impianto": "Sanbàpolis",
+      "stato": "Terminata",
+      "risultato": "1-12",
+      "golCus": 1,
+      "golAvversari": 12
+    },
+    {
+      "data": "2026-10-03",
+      "competizione": "Campionato",
+      "casa": "Futsal Villorba",
+      "trasferta": "CUS Trento",
+      "impianto": "Palateatro Villorba",
+      "stato": "Terminata",
+      "risultato": "5-0",
+      "golCus": 0,
+      "golAvversari": 5
+    },
+    {
+      "data": "2026-10-10",
+      "competizione": "Campionato",
+      "casa": "CUS Trento",
+      "trasferta": "Manzano BRN 1988",
+      "impianto": "Sanbàpolis",
+      "stato": "Terminata",
+      "risultato": "3-6",
+      "golCus": 3,
+      "golAvversari": 6
+    },
+    {
+      "data": "2026-10-17",
+      "competizione": "Campionato",
+      "casa": "Atletico Sestu",
+      "trasferta": "CUS Trento",
+      "impianto": "Palasport Comunale Sestu",
+      "stato": "Terminata",
+      "risultato": "6-1",
+      "golCus": 1,
+      "golAvversari": 6
+    },
+    {
+      "data": "2026-10-24",
+      "competizione": "Campionato",
+      "casa": "CUS Trento",
+      "trasferta": "Canottieri Belluno",
+      "impianto": "Palazzetto Trento Nord",
+      "stato": "Terminata",
+      "risultato": "0-8",
+      "golCus": 0,
+      "golAvversari": 8
+    },
+    {
+      "data": "2026-10-31",
+      "competizione": "Campionato",
+      "casa": "Real Bubi Merano",
+      "trasferta": "CUS Trento",
+      "impianto": "Palestrone School Village",
+      "stato": "Terminata",
+      "risultato": "5-1",
+      "golCus": 1,
+      "golAvversari": 5
+    },
+    {
+      "data": "2026-11-07",
+      "competizione": "Campionato",
+      "casa": "CUS Trento",
+      "trasferta": "Elmas",
+      "impianto": "Palazzetto Trento Nord",
+      "stato": "Terminata",
+      "risultato": "1-8",
+      "golCus": 1,
+      "golAvversari": 8
+    },
+    {
+      "data": "2026-11-14",
+      "competizione": "Campionato",
+      "casa": "Futsal Atesina",
+      "trasferta": "CUS Trento",
+      "impianto": "Palasport di Laives",
+      "stato": "Terminata",
+      "risultato": "12-3",
+      "golCus": 3,
+      "golAvversari": 12
+    },
+    {
+      "data": "2026-11-21",
+      "competizione": "Campionato",
+      "casa": "CUS Trento",
+      "trasferta": "Futsal Jesolo",
+      "impianto": "Sanbàpolis",
+      "stato": "Terminata",
+      "risultato": "4-8",
+      "golCus": 4,
+      "golAvversari": 8
+    },
+    {
+      "data": "2026-11-28",
+      "competizione": "Campionato",
+      "casa": "Futsal Conegliano",
+      "trasferta": "CUS Trento",
+      "impianto": "Palacicogna",
+      "stato": "Terminata",
+      "risultato": "8-1",
+      "golCus": 1,
+      "golAvversari": 8
+    },
+    {
+      "data": "2026-12-05",
+      "competizione": "Campionato",
+      "casa": "Eagles Futsal",
+      "trasferta": "CUS Trento",
+      "impianto": "Palasport Cividale del Friuli",
+      "stato": "Da giocare"
+    },
+    {
+      "data": "2026-12-11",
+      "competizione": "Campionato",
+      "casa": "CUS Trento",
+      "trasferta": "Trento",
+      "impianto": "Sanbàpolis",
+      "stato": "Da giocare"
+    },
+    {
+      "data": "2026-12-19",
+      "competizione": "Campionato",
+      "casa": "CUS Trento",
+      "trasferta": "Futsal Villorba",
+      "impianto": "Sanbàpolis",
+      "stato": "Da giocare"
+    },
+    {
+      "data": "2027-01-09",
+      "competizione": "Campionato",
+      "casa": "Manzano BRN 1988",
+      "trasferta": "CUS Trento",
+      "impianto": "Palestra Comunale di Manzano",
+      "stato": "Da giocare"
+    },
+    {
+      "data": "2027-01-16",
+      "competizione": "Campionato",
+      "casa": "CUS Trento",
+      "trasferta": "Atletico Sestu",
+      "impianto": "Sanbàpolis",
+      "stato": "Da giocare"
+    },
+    {
+      "data": "2027-01-23",
+      "competizione": "Campionato",
+      "casa": "Canottieri Belluno",
+      "trasferta": "CUS Trento",
+      "impianto": "Palaricolt",
+      "stato": "Da giocare"
+    },
+    {
+      "data": "2027-01-30",
+      "competizione": "Campionato",
+      "casa": "CUS Trento",
+      "trasferta": "Real Bubi Merano",
+      "impianto": "Sanbàpolis",
+      "stato": "Da giocare"
+    },
+    {
+      "data": "2027-02-06",
+      "competizione": "Campionato",
+      "casa": "Elmas",
+      "trasferta": "CUS Trento",
+      "impianto": "Palasport Roberto Melis",
+      "stato": "Da giocare"
+    },
+    {
+      "data": "2027-02-13",
+      "competizione": "Campionato",
+      "casa": "CUS Trento",
+      "trasferta": "Futsal Atesina",
+      "impianto": "Sanbàpolis",
+      "stato": "Da giocare"
+    },
+    {
+      "data": "2027-02-20",
+      "competizione": "Campionato",
+      "casa": "Futsal Jesolo",
+      "trasferta": "CUS Trento",
+      "impianto": "Palestra Rodari",
+      "stato": "Da giocare"
+    },
+    {
+      "data": "2027-02-27",
+      "competizione": "Campionato",
+      "casa": "CUS Trento",
+      "trasferta": "Futsal Conegliano Montello",
+      "impianto": "Palazzetto Trento Nord",
+      "stato": "Da giocare"
+    },
+    {
+      "data": "2027-03-06",
+      "competizione": "Campionato",
+      "casa": "CUS Trento",
+      "trasferta": "Eagles Futsal",
+      "impianto": "Sanbàpolis",
+      "stato": "Da giocare"
+    },
+    {
+      "data": "2027-03-13",
+      "competizione": "Campionato",
+      "casa": "Trento",
+      "trasferta": "CUS Trento",
+      "impianto": "Palazzetto Trento Nord",
+      "stato": "Da giocare"
+    }
+  ],
+  "classifica": [
+    {
+      "pos": 1,
+      "squadra": "CONEGLIANOMONTELLO",
+      "punti": 21,
+      "giocate": 9,
+      "vinte": 7,
+      "pari": 0,
+      "perse": 2,
+      "golFatti": 35,
+      "golSubiti": 20
+    },
+    {
+      "pos": 2,
+      "squadra": "VILLORBA",
+      "punti": 20,
+      "giocate": 9,
+      "vinte": 6,
+      "pari": 2,
+      "perse": 1,
+      "golFatti": 38,
+      "golSubiti": 20
+    },
+    {
+      "pos": 3,
+      "squadra": "FUTSAL ATESINA",
+      "punti": 19,
+      "giocate": 9,
+      "vinte": 6,
+      "pari": 1,
+      "perse": 2,
+      "golFatti": 49,
+      "golSubiti": 26
+    },
+    {
+      "pos": 4,
+      "squadra": "EAGLES",
+      "punti": 17,
+      "giocate": 9,
+      "vinte": 5,
+      "pari": 2,
+      "perse": 2,
+      "golFatti": 42,
+      "golSubiti": 31
+    },
+    {
+      "pos": 5,
+      "squadra": "ELMAS",
+      "punti": 16,
+      "giocate": 9,
+      "vinte": 5,
+      "pari": 1,
+      "perse": 3,
+      "golFatti": 40,
+      "golSubiti": 26
+    },
+    {
+      "pos": 6,
+      "squadra": "JESOLO",
+      "punti": 15,
+      "giocate": 9,
+      "vinte": 5,
+      "pari": 0,
+      "perse": 4,
+      "golFatti": 28,
+      "golSubiti": 31
+    },
+    {
+      "pos": 7,
+      "squadra": "CANOTTIERI BELLUNO",
+      "punti": 13,
+      "giocate": 9,
+      "vinte": 4,
+      "pari": 1,
+      "perse": 4,
+      "golFatti": 31,
+      "golSubiti": 21
+    },
+    {
+      "pos": 8,
+      "squadra": "REAL BUBI MERANO",
+      "punti": 13,
+      "giocate": 9,
+      "vinte": 4,
+      "pari": 1,
+      "perse": 4,
+      "golFatti": 26,
+      "golSubiti": 25
+    },
+    {
+      "pos": 9,
+      "squadra": "ATLETICO SESTU",
+      "punti": 10,
+      "giocate": 9,
+      "vinte": 3,
+      "pari": 1,
+      "perse": 5,
+      "golFatti": 32,
+      "golSubiti": 43
+    },
+    {
+      "pos": 10,
+      "squadra": "MANZANO BRN",
+      "punti": 8,
+      "giocate": 9,
+      "vinte": 2,
+      "pari": 2,
+      "perse": 5,
+      "golFatti": 26,
+      "golSubiti": 34
+    },
+    {
+      "pos": 11,
+      "squadra": "TRENTO",
+      "punti": 4,
+      "giocate": 9,
+      "vinte": 1,
+      "pari": 1,
+      "perse": 7,
+      "golFatti": 25,
+      "golSubiti": 43
+    },
+    {
+      "pos": 12,
+      "squadra": "CUS TRENTO",
+      "punti": 0,
+      "giocate": 9,
+      "vinte": 0,
+      "pari": 0,
+      "perse": 9,
+      "golFatti": 14,
+      "golSubiti": 66
+    }
+  ],
+  "coppa": {
+    "nome": "Coppa Trentino Alto Adige",
+    "edizione": "2026/27"
+  },
+  "storico": {
+    "gare": 411,
+    "vittorie": 178,
+    "pareggi": 55,
+    "sconfitte": 178
+  }
+}
