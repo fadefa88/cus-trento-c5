@@ -52,8 +52,6 @@ export const config = {
    */
   ticPersonalizzati: {} as Record<string, string>,
 
-  /** quintetto proposto alla prima partita (id dei giocatori) */
-  quintettoIniziale: ['safi-saif-edine', 'tesser-alvise', 'davide-filippi', 'mattia-vaia', 'damiano-loperfido'],
 
   /**
    * Avversarie tra cui si sorteggia (nomi come in cus.json → avversarie).

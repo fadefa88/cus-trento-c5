@@ -122,7 +122,6 @@ export function schermataQuintetto(rosa: Giocatore[], iniziale: string[], onOk: 
   };
   ok.onclick = () => {
     const q = [portiere()!, ...movimento()].map((id) => rosa.find((x) => x.id === id)!);
-    scrivi((s) => (s.quintetto = q.map((g) => g.id)));
     onOk(q);
   };
   aggiorna();

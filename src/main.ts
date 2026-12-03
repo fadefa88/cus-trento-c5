@@ -79,8 +79,8 @@ $('#b-ach-chiudi').addEventListener('click', titolo);
 
 // ---------- flusso: una partita alla volta, avversaria a caso ----------
 function scegliQuintetto() {
-  const salvato = quintetto.length ? quintetto.map((g) => g.id) : leggi().quintetto ?? config.quintettoIniziale;
-  schermataQuintetto(rosa, salvato, (q) => {
+  // nessuno preselezionato: il quintetto lo sceglie sempre chi gioca
+  schermataQuintetto(rosa, [], (q) => {
     quintetto = q;
     gioca();
   });
