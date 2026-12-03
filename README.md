@@ -1,0 +1,116 @@
+# CUS Trento – Si riparte dallo 0-3
+
+Gioco browser satirico del CUS Trento C5 su se stesso. Vista dall'alto, futsal 5 contro 5,
+si parte sempre da 0-3 e la porta avversaria scappa.
+
+Vite + TypeScript + Canvas 2D. Nessun game engine, nessun backend, audio sintetizzato con WebAudio.
+
+## Comandi
+
+```bash
+npm install        # una volta sola
+npm run dev        # server di sviluppo: http://localhost:5173
+npm run build      # build statica in dist/
+npm run preview    # prova la build in locale
+npm run sim        # simula 300 partite headless: durata, risultati, schivate (bilanciamento)
+```
+
+Per provare il layout da telefono durante lo sviluppo apri `http://localhost:5173/dev/frame380.html`:
+mostra il gioco in un riquadro largo 380 px. Questa pagina non finisce nella build.
+
+## Pubblicare nel sito (es. `/gioco`)
+
+La build usa percorsi relativi (`base: './'` in `vite.config.ts`), quindi funziona in qualsiasi sottocartella.
+
+1. `npm run build`
+2. copia **tutto il contenuto** di `dist/` nella cartella `gioco/` del sito
+3. apri `https://calcioa5.custrento.it/gioco/`
+
+Non serve configurare il server: sono solo file statici.
+
+## Come si gioca
+
+- **Tocca un compagno** (o cliccalo): la palla va da lui. Gli avversari intercettano le linee di passaggio.
+- **Trascina verso la porta** per tirare. Più sei vicino, più la porta è nervosa e scappa.
+- **Tiki-taka-metro:** 5 passaggi riusciti di fila e la porta resta stordita per 2 secondi. È l'unica vera occasione.
+- Se tieni palla troppo a lungo te la rubano. Palla persa = contropiede (e gol, quasi sempre).
+- Partita da 90 secondi, stagione da 5 partite.
+
+## Aggiornare i dati
+
+### Rosa, mister, risultati: `src/data/cus.json`
+
+Il file viene da `https://calcioa5.custrento.it/content/data.json`, il JSON che alimenta il sito, e contiene
+solo i campi che servono al gioco. Per aggiornarlo a mano:
+
+- **giocatori** in `rosa`: `id` (slug del sito), `nome`, `cognome`, `ruolo` (`portiere` | `centrale` |
+  `laterale` | `pivot` | `universale`), `numero`;
+- **mister** in `mister`;
+- **risultati reali** in `risultati` (usati solo per il "precedente reale" nella schermata prepartita);
+- **classifica reale** in `classifica` (serve a dare la forza alle avversarie nella classifica simulata).
+
+Se un giocatore nuovo entra nel quintetto proposto, aggiorna anche `quintettoIniziale` in `config.ts`.
+
+### Escludere un giocatore, soprannomi, tic: `src/data/config.ts`
+
+```ts
+usaNomiReali: true,                 // false = tutti con soprannome
+esclusi: ['tesser-alvise', 27],     // per id (slug) o numero di maglia: compaiono con un soprannome
+soprannomi: ['Il Fuorisede', ...],  // pool dei soprannomi inventati
+tic: [...],                         // elenco dei tic (descrizione, fumetto, riga del cronista)
+ticPersonalizzati: { 'davide-filippi': 'treno' },  // tic fisso per un giocatore; gli altri sono a caso
+quintettoIniziale: [...],           // quintetto proposto la prima volta
+stagione: ['Trento', ...],          // le 5 avversarie, in ordine di difficoltà
+durataPartita: 90,
+```
+
+I tic vengono riassegnati a caso a ogni stagione. Regola: solo gioco o vita universitaria,
+mai aspetto fisico, origini, genere o vita privata.
+
+### Testi: `src/data/testi.ts`
+
+Tutti i testi sono qui: imprevisti (33, ognuno con il suo effetto sul gioco), gag dei contropiedi (13),
+battute del cronista e del mister, titoli di giornale (40), scuse del mister (26), pagelle, achievement,
+testi di condivisione e footer.
+Segnaposto: `{giocatore}`, `{portiere}`, `{mister}`, `{marcatore}`, `{avversario}`, `{gf}`, `{gs}`,
+`{campo}`, `{passaggi}`, `{dignita}`. Vengono riempiti con i dati veri.
+
+Per aggiungere un imprevisto scegli un `effetto` già esistente: `esce`, `fermo`, `vaga`,
+`palla_persa`, `palla_sgonfia`, `cono`, `cane`, `porta_piccola`, `porta_grande`, `metro_zero`,
+`metro_bonus`, `buio`, `cronometro`, `avversari_fermi`, `al_portiere`, `scambio`.
+
+### Asset grafici: `public/assets/cus/`
+
+- `logo.webp`: il logo del sito (`/img/logo.webp`, 84×59: il sito non ha una versione più grande).
+  Se ne hai una in SVG o PNG grande, sostituisci il file mantenendo il nome, oppure cambia il
+  percorso in `src/main.ts`, `src/ui/schermate.ts` e `index.html`.
+- `favicon.webp`: la favicon del sito (è lo stesso logo).
+- Il font Barlow Condensed (licenza OFL, lo stesso del sito) è in `src/assets/fonts/`.
+- Palette in `src/style.css` (`:root`), presa dalle variabili CSS del sito. I colori della divisa
+  sono in `cus.json` → `divisa`.
+
+## Struttura
+
+```
+src/
+  data/cus.json        dati reali (rosa, mister, risultati, classifica)
+  data/config.ts       nomi reali, esclusi, tic, quintetto, stagione
+  data/testi.ts        tutti i testi
+  data/roster.ts       costruisce la rosa dai dati + config
+  game/match.ts        simulazione della partita (nessun DOM, testabile)
+  game/goal.ts         la porta con vita propria: 12 schivate ed espressioni
+  game/render.ts       disegno su canvas
+  game/rng.ts          random con seme
+  ui/gioco.ts          schermata di gioco, input touch/mouse, tabellone, cronaca
+  ui/schermate.ts      quintetto, prepartita, dopo partita, fine stagione, achievement, condivisione
+  stagione.ts          stagione, Dignitometro, pagelle, classifica
+  audio.ts             fischio, pallone, pubblico di 3 persone (WebAudio)
+  storage.ts           record e achievement in localStorage (sempre in try/catch)
+scripts/sim-test.ts    simulazione headless per il bilanciamento
+```
+
+## Note
+
+- Tono: autoironia affettuosa. Avversarie e arbitri senza nomi di persone, trattati con rispetto.
+- La classifica di fine stagione è del gioco: le partite tra le altre squadre sono simulate, e la UI lo dice.
+- Footer: "Gioco satirico del CUS Trento C5 su se stesso".

@@ -152,7 +152,6 @@ export class SchermataGioco {
     const p = this.pos(e);
     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
     this.drag = { sx: p.x, sy: p.y, x: p.x, y: p.y, t0: performance.now(), id: e.pointerId };
-    this.hooks?.onEvento?.({ tipo: 'suono', id: 'calcio' } as Evento, this.m!); // sblocca l'audio al primo tocco
   }
   private move(e: PointerEvent) {
     if (!this.drag || e.pointerId !== this.drag.id) return;
