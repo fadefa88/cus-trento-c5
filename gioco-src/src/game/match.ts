@@ -33,6 +33,8 @@ export interface Omino {
   dir: number; // -1 sinistra, 1 destra
   slot: number;
   rumore: { x: number; y: number; t: number };
+  /** >0: aspetta fermo un passaggio in arrivo */
+  attende: number;
 }
 
 export interface Palla {
@@ -58,7 +60,9 @@ export type Scena =
   | { tipo: 'festa'; t: number; dur: number; marcatore: Giocatore; sbaglia: boolean; corretto: boolean }
   | { tipo: 'timeout'; t: number; dur: number; testo: string }
   | { tipo: 'recupero'; t: number; dur: number }
-  | { tipo: 'palla_ferma'; t: number; dur: number; contropiede: boolean };
+  | { tipo: 'palla_ferma'; t: number; dur: number; contropiede: boolean }
+  // calcio d'inizio degli avversari: qualche passaggio tra loro, il giocatore può rubare palla toccandola
+  | { tipo: 'possesso_avv'; t: number; passaggi: number; max: number; tentato: boolean; da: Omino; a: Omino | null; k: number; dur: number; pausa: number };
 
 export type Evento =
   | { tipo: 'cronaca'; testo: string; stile?: 'normale' | 'imprevisto' | 'gol' | 'male' | 'mister' }
@@ -140,7 +144,10 @@ export class Partita {
   timeoutFatto = false;
   recuperoFatto = false;
   private pressione = 0;
+  private sogliaPressione = 1.6;
   private grazia = 0;
+  /** palla al centro: tutti fermi (e cronometro fermo) finché il CUS non passa o tira */
+  attesaCalcio = false;
   private cooldownImprevisto = 2;
   private prossimoTic = 4;
   private deckImprevisti: Deck<Imprevisto>;
@@ -163,7 +170,7 @@ export class Partita {
     };
     const mk = (team: Team, idx: number, portiere: boolean, g?: Giocatore): Omino => ({
       team, idx, x: 10, y: 20, tx: 10, ty: 20, portiere, g, fermo: 0, fuori: 0, vaga: 0, cono: 0,
-      fumetto: null, passo: this.rng.range(0, 6), dir: 1, slot: idx, rumore: { x: 0, y: 0, t: 0 },
+      fumetto: null, passo: this.rng.range(0, 6), dir: 1, slot: idx, rumore: { x: 0, y: 0, t: 0 }, attende: 0,
     });
     cfg.quintetto.forEach((g, i) => {
       this.noi.push(mk('cus', i, i === 0, g));
@@ -171,7 +178,7 @@ export class Partita {
     });
     this.assegnaSlot();
     for (let i = 0; i < 5; i++) this.loro.push(mk('avv', i, i === 0));
-    this.calcioDInizio(true);
+    this.calcioDInizio('cus', true);
   }
 
   // ---------- utilità ----------
@@ -212,29 +219,47 @@ export class Partita {
     this.noi[0].slot = 0;
   }
 
-  private calcioDInizio(prima = false) {
-    const pos: [number, number][] = [[10, 38.6], [10, 25], [4, 22], [16, 22], [10, 19]];
+  /** calcio d'inizio come nel calcio a 5: palla al centro, ogni squadra nella sua metà, avversari a 3 m.
+   *  Inizia il CUS; dopo un gol riparte la squadra che l'ha subito. */
+  private calcioDInizio(chi: Team = 'cus', prima = false, muto = false) {
+    const pos: [number, number][] = chi === 'cus'
+      ? [[10, 38.6], [10, 25], [4, 23.5], [16, 23.5], [10, 20.5]]
+      : [[10, 38.6], [10, 30], [5, 25], [15, 25], [10, 23.4]];
     for (const o of this.noi) {
       const [x, y] = pos[o.slot];
       if (o.fuori <= 0) {
         o.x = x; o.y = y;
       }
       o.tx = o.x; o.ty = o.y;
+      o.attende = 0;
     }
-    const posA: [number, number][] = [[10, 1], [10, 9], [5, 13], [15, 13], [10, 16]];
+    const posA: [number, number][] = chi === 'avv'
+      ? [[10, 1], [10, 9], [5, 15], [15, 15], [10, 19.5]]
+      : [[10, 1], [10, 9], [5, 15], [15, 15], [10, 16.6]];
     this.loro.forEach((o, i) => {
       o.x = posA[i][0]; o.y = posA[i][1]; o.tx = o.x; o.ty = o.y;
     });
-    const partenza = this.noi.find((o) => o.slot === 1 && o.fuori <= 0 && o.cono <= 0) ?? this.attivi('cus').find((o) => !o.portiere) ?? this.noi[0];
-    this.daiPalla(partenza);
     this.palla.volo = null;
+    this.palla.z = 0;
     this.tiki = 0;
-    this.grazia = 1.2;
     this.pressione = 0;
     this.porta.stordita = 0;
-    this.scena = { tipo: 'calcio_inizio', t: 0, dur: prima ? 1.8 : 0.5 };
+    if (chi === 'cus') {
+      const partenza = this.noi.find((o) => o.slot === 4 && o.fuori <= 0 && o.cono <= 0)
+        ?? this.attivi('cus').find((o) => !o.portiere && o.cono <= 0) ?? this.noi[0];
+      partenza.x = 10; partenza.y = 20.5;
+      this.daiPalla(partenza);
+      this.attesaCalcio = true;
+      this.grazia = 1.5;
+    } else {
+      this.palla.owner = this.loro[4];
+      this.palla.x = 10; this.palla.y = 20;
+      this.attesaCalcio = false;
+    }
+    this.scena = { tipo: 'calcio_inizio', t: 0, dur: prima ? 1.8 : chi === 'avv' ? 1.1 : 0.6 };
     this.fase = 'scena';
     if (prima) this.say(cronaca.inizio, 'normale');
+    if (!muto) this.say(fill(chi === 'cus' ? cronaca.calcioInizioCus : cronaca.calcioInizioAvv, this.nomi()));
     this.emit({ tipo: 'suono', id: 'fischio' });
   }
 
@@ -252,7 +277,7 @@ export class Partita {
     if (this.fase !== 'gioco' || !this.palla.owner || this.palla.volo) return false;
     const from = this.palla.owner;
     let best: Omino | null = null;
-    let bd = 3.4;
+    let bd = 4.5;
     for (const o of this.noi) {
       if (o === from || o.fuori > 0) continue;
       const d = Math.hypot(o.x - x, o.y - y);
@@ -262,6 +287,7 @@ export class Partita {
       }
     }
     if (!best) return false;
+    this.attesaCalcio = false;
     this.passa(from, best);
     return true;
   }
@@ -276,6 +302,7 @@ export class Partita {
       this.say(fill(cronaca.tiroIndietro, this.nomi(tir)));
       return false;
     }
+    this.attesaCalcio = false;
     this.tira(tir, dx / len, dy / len, len);
     return true;
   }
@@ -291,24 +318,12 @@ export class Partita {
     const vel = VEL_PASSAGGIO * (this.pallaSgonfia > 0 ? 0.5 : 1);
     const dur = Math.max(0.18, dist / vel);
     if (this.pallaSgonfia > 0) this.pallaSgonfia--;
-    // intercetto: il primo avversario abbastanza vicino alla linea di passaggio
-    let intercetto: Omino | null = null;
+    // intercetto: deciso solo dalla posizione degli avversari, la stessa che si vede in campo
+    // (cerchio verde = linea libera, rosso = coperta)
+    const linea = this.intercettore(sx, sy, ex, ey);
+    let intercetto = linea?.o ?? null;
     let cane = false;
-    let bestS = 2;
-    const raggio = 0.55 + 0.07 * this.livello + (this.pallaSgonfia > 0 ? 0.45 : 0);
-    for (const o of this.attivi('avv')) {
-      if (this.avversariFermi > 0) break;
-      const { s, d } = segDist(sx, sy, ex, ey, o.x, o.y);
-      if (s * dist < 1.6 || s > 0.95) continue; // chi è attaccato al portatore non intercetta
-      let p = 0;
-      if (d < raggio) p = 0.2 + 0.035 * this.livello;
-      else if (d < raggio + 0.7) p = 0.06;
-      if (p > 0) p += Math.max(0, dist - 14) * 0.008; // i lanci lunghi sono più rischiosi
-      if (p > 0 && this.rng.chance(p) && s < bestS) {
-        bestS = s;
-        intercetto = o;
-      }
-    }
+    let bestS = linea?.s ?? 2;
     if (this.cane && !intercetto) {
       const { s, d } = segDist(sx, sy, ex, ey, this.cane.x, this.cane.y);
       if (d < 1.3 && s > 0.1 && s < 0.95) {
@@ -324,9 +339,36 @@ export class Partita {
     }
     this.palla.owner = null;
     this.palla.volo = { tipo: 'passaggio', sx, sy, ex: fx, ey: fy, t: 0, dur: fdur, target: to, intercetto, cane };
+    to.attende = dur + 0.1; // il compagno aspetta il pallone dove l'hai visto
     from.dir = ex > sx ? 1 : -1;
     this.emit({ tipo: 'suono', id: 'calcio' });
     if (to.g?.tic.id === 'dammela' && this.rng.chance(0.5)) this.fumetto(to, to.g.tic.fumetto);
+  }
+
+  /** l'avversario che taglia la linea di passaggio (il primo lungo la linea), se c'è */
+  private intercettore(sx: number, sy: number, ex: number, ey: number): { o: Omino; s: number } | null {
+    if (this.avversariFermi > 0) return null;
+    const dist = Math.hypot(ex - sx, ey - sy);
+    const raggio = 0.7 + 0.06 * this.livello + (this.pallaSgonfia > 0 ? 0.4 : 0);
+    let best: { o: Omino; s: number } | null = null;
+    for (const o of this.attivi('avv')) {
+      const { s, d } = segDist(sx, sy, ex, ey, o.x, o.y);
+      if (s * dist < 1.6 || s > 0.95) continue; // chi è attaccato al portatore non intercetta
+      if (d < raggio && (!best || s < best.s)) best = { o, s };
+    }
+    return best;
+  }
+
+  /** per il disegno: la linea di passaggio dal portatore a questo compagno è coperta? */
+  lineaCoperta(to: Omino): boolean {
+    const p = this.palla.owner;
+    if (!p || p.team !== 'cus') return false;
+    return this.intercettore(this.palla.x, this.palla.y, to.x, to.y - 0.4) !== null;
+  }
+
+  /** per il disegno: quanto manca al pallone rubato (0..1) */
+  get pressioneFrazione() {
+    return clamp(this.pressione / this.sogliaPressione, 0, 1);
   }
 
   private tira(o: Omino, nx: number, ny: number, len: number) {
@@ -403,6 +445,11 @@ export class Partita {
       return;
     }
     // --- gioco ---
+    if (this.attesaCalcio) {
+      // palla al centro: fermi tutti, cronometro fermo, finché non si passa
+      this.muoviPalla(dt);
+      return;
+    }
     this.tempo -= dt;
     this.timers(dt);
     this.muoviCus(dt);
@@ -423,6 +470,7 @@ export class Partita {
       if (this.portaEffetto <= 0) this.porta.larghezzaBase = 3;
     }
     for (const o of this.noi) {
+      o.attende = Math.max(0, o.attende - dt);
       o.fermo = Math.max(0, o.fermo - dt);
       o.vaga = Math.max(0, o.vaga - dt);
       if (o.cono > 0) {
@@ -459,7 +507,7 @@ export class Partita {
         this.muoviVerso(o, -1.4, 16 + o.idx * 1.3, 4, dt);
         continue;
       }
-      if (o.fermo > 0 || o.cono > 0) continue;
+      if (o.fermo > 0 || o.cono > 0 || o.attende > 0) continue;
       if (o.vaga > 0) {
         this.muoviVerso(o, o.x < 10 ? 0.3 : 19.7, o.y + 0.5, 2.2, dt);
         continue;
@@ -477,14 +525,14 @@ export class Partita {
       // smarcamento automatico (male): slot relativo al pallone + rumore + a volte verso un avversario
       o.rumore.t -= dt;
       if (o.rumore.t <= 0) {
-        o.rumore.t = this.rng.range(1.0, 2.4);
-        if (this.rng.chance(0.25)) {
+        o.rumore.t = this.rng.range(1.6, 3.2);
+        if (this.rng.chance(0.12)) {
           const av = this.vicino(this.loro, o.x, o.y);
           o.rumore.x = av ? av.x - o.tx + this.rng.range(-0.6, 0.6) : 0;
           o.rumore.y = av ? av.y - o.ty + this.rng.range(-0.6, 0.6) : 0;
         } else {
-          o.rumore.x = this.rng.range(-3, 3);
-          o.rumore.y = this.rng.range(-3, 3);
+          o.rumore.x = this.rng.range(-1.8, 1.8);
+          o.rumore.y = this.rng.range(-1.8, 1.8);
         }
       }
       const by = ref.y;
@@ -495,8 +543,15 @@ export class Partita {
         case 3: sx = 16.5; sy = by - 2.5; break;
         case 4: sx = 10 + (ref.x - 10) * -0.4; sy = by - 8; break;
       }
-      o.tx = clamp(sx + o.rumore.x, 1.2, 18.8);
-      o.ty = clamp(sy + o.rumore.y, 3.5, 37);
+      // si allontana un po' dall'avversario più vicino per offrire una linea libera
+      const av = this.vicino(this.loro, o.x, o.y);
+      let ax = 0, ay = 0;
+      if (av) {
+        const dx = o.x - av.x, dy = o.y - av.y, d = Math.hypot(dx, dy) || 1;
+        if (d < 2.6) { ax = (dx / d) * (2.6 - d) * 1.2; ay = (dy / d) * (2.6 - d) * 1.2; }
+      }
+      o.tx = clamp(sx + o.rumore.x + ax, 1.2, 18.8);
+      o.ty = clamp(sy + o.rumore.y + ay, 3.5, 37);
       this.muoviVerso(o, o.tx, o.ty, 3.3, dt);
     }
   }
@@ -535,7 +590,7 @@ export class Partita {
         marcati.add(c);
         // marcatura imperfetta: oscilla attorno alla linea, così le linee si aprono e si chiudono
         const f = 0.5 + 0.15 * Math.sin(this.tempoTotale * 0.9 + o.idx * 2);
-        const lat = 1.6 * Math.sin(this.tempoTotale * 1.3 + o.idx * 1.7);
+        const lat = (2.1 - 0.12 * this.livello) * Math.sin(this.tempoTotale * 1.3 + o.idx * 1.7);
         const lx = c.x - ref.x, ly = c.y - ref.y, ll = Math.hypot(lx, ly) || 1;
         this.muoviVerso(o, ref.x + lx * f + (-ly / ll) * lat, ref.y + ly * f + (lx / ll) * lat, v * 0.65, dt);
       } else {
@@ -545,9 +600,10 @@ export class Partita {
     // pressione sul portatore: troppo tempo con la palla = palla persa
     if (p && presser && this.grazia <= 0 && this.avversariFermi <= 0) {
       const d = Math.hypot(presser.x - p.x, presser.y - p.y);
-      if (d < 0.95) this.pressione += dt;
+      if (d < 1.1) this.pressione += dt;
       else this.pressione = Math.max(0, this.pressione - dt * 0.5);
-      const soglia = (p.portiere ? 1.4 : 1.05) - 0.06 * this.livello + (p.cono > 0 ? -0.3 : 0);
+      const soglia = (p.portiere ? 2.0 : 1.6) - 0.08 * this.livello + (p.cono > 0 ? -0.3 : 0);
+      this.sogliaPressione = soglia;
       if (this.pressione > soglia) {
         this.pressione = 0;
         this.say(fill(this.rng.pick(cronaca.palloneRubato), this.nomi(p)), 'male');
@@ -627,7 +683,7 @@ export class Partita {
   private ricevuto(t: Omino) {
     const da = this.ultimoPassatore;
     this.daiPalla(t);
-    this.grazia = 0.55;
+    this.grazia = 0.8;
     this.pressione = 0;
     this.stat.passaggiRiusciti++;
     if (da?.g) this.stat.perGiocatore[da.g.id].passaggi++;
@@ -656,9 +712,16 @@ export class Partita {
     this.stat.palloniPersi++;
     if (chi?.g) this.stat.perGiocatore[chi.g.id].persi++;
     this.tiki = 0;
-    this.palla.owner = null;
     this.palla.volo = null;
-    this.avviaContropiede(avv ?? this.loro[4], chi, false);
+    const att = avv ?? this.loro[4];
+    // metà delle volte ripartono subito in contropiede, metà fanno girare palla e si può provare a rubarla
+    if (this.rng.chance(0.5)) {
+      this.palla.owner = att;
+      this.avviaPossessoAvv(2);
+    } else {
+      this.palla.owner = null;
+      this.avviaContropiede(att, chi, false);
+    }
   }
 
   private esitoTiro(bx: number) {
@@ -747,8 +810,15 @@ export class Partita {
     this.tempo -= dt; // il cronometro non si ferma mai: la partita dura 90 secondi veri
     switch (sc.tipo) {
       case 'calcio_inizio':
+        this.tempo += dt; // palla al centro: il cronometro è fermo
         this.muoviPalla(dt);
-        if (sc.t >= sc.dur) this.riprendi();
+        if (sc.t >= sc.dur) {
+          if (this.palla.owner?.team === 'avv') this.avviaPossessoAvv();
+          else this.riprendi();
+        }
+        break;
+      case 'possesso_avv':
+        this.animaPossessoAvv(sc, dt);
         break;
       case 'palla_ferma':
         if (sc.t >= sc.dur) {
@@ -784,13 +854,118 @@ export class Partita {
         break;
       case 'timeout':
         if (sc.t >= sc.dur) {
-          this.tiki = 2;
-          this.calcioDInizio();
+          this.calcioDInizio('cus');
+          this.tiki = 2; // il mister regala due passaggi al tiki-taka-metro
         }
         break;
       case 'recupero':
         if (sc.t >= sc.dur) this.avviaContropiede(this.loro[4], null, true);
         break;
+    }
+  }
+
+  // ---------- calcio d'inizio degli avversari ----------
+  private avviaPossessoAvv(max = 3 + (this.livello >= 3 ? 1 : 0)) {
+    const da = this.palla.owner?.team === 'avv' ? this.palla.owner : this.loro[4];
+    this.palla.owner = da;
+    this.scena = { tipo: 'possesso_avv', t: 0, passaggi: 0, max, tentato: false, da, a: null, k: 0, dur: 0, pausa: 0.35 };
+    this.fase = 'scena';
+  }
+
+  /** in campo per il disegno e il bot: la palla degli avversari si può rubare adesso? */
+  get pallaRubabile() {
+    const sc = this.scena;
+    return sc?.tipo === 'possesso_avv' && !sc.tentato;
+  }
+
+  /** tocco durante il possesso avversario: il nostro più vicino prova a rubare palla */
+  rubaPalla(x: number, y: number): boolean {
+    const sc = this.scena;
+    if (this.fase !== 'scena' || sc?.tipo !== 'possesso_avv' || sc.tentato) return false;
+    const b = this.palla;
+    if (Math.hypot(x - b.x, y - b.y) > 3.2) return false;
+    sc.tentato = true;
+    const nostri = this.attivi('cus').filter((o) => !o.portiere && o.cono <= 0 && o.fermo <= 0);
+    const chi = this.vicino(nostri, b.x, b.y);
+    const d = chi ? Math.hypot(chi.x - b.x, chi.y - b.y) : 99;
+    // a palla in volo basta arrivarci vicino; sul portatore bisogna essere addosso
+    const serve = (sc.a ? 3.6 : 1.8) - 0.15 * this.livello;
+    if (!chi || d > serve) {
+      this.say(fill(this.rng.pick(cronaca.rubataFallita), this.nomi(chi)), 'male');
+      return true;
+    }
+    this.say(fill(this.rng.pick(cronaca.rubata), this.nomi(chi)), 'gol');
+    this.emit({ tipo: 'suono', id: 'tiki' });
+    this.emit({ tipo: 'achievement', id: 'rubata' });
+    b.z = 0;
+    this.daiPalla(chi);
+    this.grazia = 1;
+    this.pressione = 0;
+    this.riprendi();
+    return true;
+  }
+
+  private animaPossessoAvv(sc: Extract<Scena, { tipo: 'possesso_avv' }>, dt: number) {
+    const b = this.palla;
+    if (this.tempo <= 0) {
+      this.fischioFinale();
+      return;
+    }
+    // loro avanzano verso la nostra porta (y = 40)
+    const avanti = Math.min(30, 19 + sc.passaggi * 3.5);
+    this.loro.forEach((o, i) => {
+      if (o.portiere || o === sc.da || o === sc.a) return;
+      const tx = [10, 10, 4.5, 15.5, 10][i];
+      this.muoviVerso(o, tx, avanti + (i === 1 ? -4 : i === 4 ? 2 : 0), 3.2, dt);
+    });
+    this.muoviVerso(this.loro[0], 10, 0.9, 3, dt);
+    // i nostri: il più vicino va sulla palla, gli altri sugli avversari
+    const nostri = this.attivi('cus').filter((o) => !o.portiere && o.cono <= 0 && o.fermo <= 0);
+    const pressa = this.vicino(nostri, b.x, b.y);
+    const liberi = this.loro.filter((o) => !o.portiere && o !== sc.da);
+    for (const o of nostri) {
+      if (o === pressa) {
+        this.muoviVerso(o, b.x, b.y + 0.6, 3.8, dt);
+        continue;
+      }
+      const av = this.vicino(liberi, o.x, o.y);
+      if (av) this.muoviVerso(o, av.x + (b.x - av.x) * 0.3, av.y + 1.4, 3.4, dt);
+    }
+    this.muoviVerso(this.noi[0], clamp(10 + (b.x - 10) * 0.15, 8.6, 11.4), 38.6, 3, dt);
+
+    if (!sc.a) {
+      // palla ferma tra i piedi di chi l'ha
+      sc.pausa -= dt;
+      b.x += (sc.da.x - b.x) * Math.min(1, dt * 14);
+      b.y += (sc.da.y + 0.55 - b.y) * Math.min(1, dt * 14);
+      if (sc.pausa > 0) return;
+      if (sc.passaggi >= sc.max) {
+        // hanno fatto girare palla abbastanza: attaccano
+        this.avviaContropiede(sc.da, null, false);
+        return;
+      }
+      const cand = this.loro.filter((o) => !o.portiere && o !== sc.da);
+      sc.a = this.rng.pick(cand);
+      sc.k = 0;
+      sc.dur = clamp(Math.hypot(sc.a.x - sc.da.x, sc.a.y - sc.da.y) / 13, 0.5, 0.95);
+      sc.tentato = false;
+      b.owner = null;
+      this.emit({ tipo: 'suono', id: 'calcio' });
+      return;
+    }
+    sc.k += dt / sc.dur;
+    const k = Math.min(1, sc.k);
+    b.x = sc.da.x + (sc.a.x - sc.da.x) * k;
+    b.y = sc.da.y + 0.55 + (sc.a.y - sc.da.y) * k;
+    b.z = Math.sin(k * Math.PI) * 0.3;
+    if (k >= 1) {
+      b.z = 0;
+      sc.da = sc.a;
+      sc.a = null;
+      sc.passaggi++;
+      sc.pausa = 0.45;
+      sc.tentato = false;
+      b.owner = sc.da;
     }
   }
 
@@ -865,6 +1040,16 @@ export class Partita {
       this.say(fill(this.rng.pick(parateMiracolo), this.nomi()), 'gol');
       this.emit({ tipo: 'suono', id: 'pubblico' });
       this.subitiConsecutivi = 0;
+      this.palla.z = 0;
+      if (this.tempo <= 0) {
+        this.fischioFinale();
+        return;
+      }
+      // para il nostro portiere: si riparte da lui, senza calcio d'inizio
+      this.daiPalla(this.noi[0]);
+      this.grazia = 1.2;
+      this.riprendi();
+      return;
     } else {
       this.punteggio.avv++;
       this.tabellone.avv++;
@@ -890,7 +1075,7 @@ export class Partita {
       this.emit({ tipo: 'suono', id: 'fischio' });
       return;
     }
-    this.calcioDInizio();
+    this.calcioDInizio('cus'); // gol subito: riparte il CUS
   }
 
   private dopoGolCus() {
@@ -911,12 +1096,12 @@ export class Partita {
       this.fischioFinale();
       return;
     }
-    this.calcioDInizio();
+    this.calcioDInizio('avv'); // gol del CUS: riparte l'avversaria
   }
 
   private calcioDInizioPosizioni() {
     const s = this.scena;
-    this.calcioDInizio();
+    this.calcioDInizio('avv', false, true);
     this.scena = s;
     this.fase = 'scena';
   }
@@ -1033,7 +1218,7 @@ export class Partita {
         this.emit({ tipo: 'suono', id: 'gol_loro' });
         this.emit({ tipo: 'fx', id: 'gol_loro' });
         this.fumetto(chi, fumetti.autogol, 2.5);
-        if (this.tempo > 0) this.calcioDInizio();
+        if (this.tempo > 0) this.calcioDInizio('cus');
         else this.fischioFinale();
         break;
     }

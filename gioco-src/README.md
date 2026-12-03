@@ -31,11 +31,20 @@ La build usa percorsi relativi (`base: './'`), quindi funziona in qualsiasi sott
 
 ## Come si gioca
 
-- **Tocca un compagno** (o cliccalo): la palla va da lui. Gli avversari intercettano le linee di passaggio.
-- **Trascina verso la porta** per tirare. Più sei vicino, più la porta è nervosa e scappa.
+- **Calcio d'inizio come nel calcio a 5:** palla al centro e tutti fermi (cronometro compreso) finché non
+  tocchi un compagno. Inizia il CUS; dopo un gol riparte la squadra che l'ha subito.
+- **Tocca un compagno** (o cliccalo): la palla va da lui, e lui la aspetta fermo. Il cerchio sotto ai compagni
+  dice come andrà: **verde** = linea libera, il passaggio arriva; **rosso** = c'è un avversario sulla linea,
+  lo intercettano. Nessun tiro di dado: decide solo la posizione degli avversari, che si muovono e aprono e chiudono le linee.
+- Chi ha la palla ha un **anello giallo**. Se un avversario gli sta addosso si riempie un **arco arancione/rosso**:
+  quando è pieno ti rubano palla. Passa prima.
+- **Trascina verso la porta** per tirare (almeno 30 px: un tocco un po' mosso resta un passaggio).
+  Più sei vicino, più la porta è nervosa e scappa.
 - **Tiki-taka-metro:** 5 passaggi riusciti di fila e la porta resta stordita per 2 secondi. È l'unica vera occasione.
-- Se tieni palla troppo a lungo te la rubano. Palla persa = contropiede (e gol, quasi sempre).
-- Partita da 90 secondi contro una squadra della Serie B sorteggiata a caso (mai la stessa due volte di fila).
+- **Quando hanno palla loro** (il loro calcio d'inizio, o metà delle palle perse) se la passano un po' prima di attaccare:
+  la palla ha un cerchio giallo tratteggiato, **toccala** mentre viaggia e il nostro più vicino prova a rubarla
+  (ci riesce se è abbastanza vicino; un tentativo per passaggio). Altrimenti contropiede.
+- Partita da 90 secondi di gioco (il cronometro si ferma solo sui calci d'inizio) contro una squadra della Serie B sorteggiata a caso (mai la stessa due volte di fila).
   Finita la partita, "Gioca ancora" ne fa partire subito un'altra. La porta è più furba contro le squadre più in alto nella classifica reale.
 
 ## L'Aquila e le animazioni

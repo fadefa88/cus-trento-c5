@@ -126,6 +126,18 @@ export const schivate: Record<string, string[]> = {
 
 export const cronaca = {
   inizio: 'Si riparte dal consueto 0-3.',
+  calcioInizioCus: 'Palla al centro, tutti fermi. Tocca un compagno per il calcio d’inizio.',
+  calcioInizioAvv: 'Calcio d’inizio per {avversario}. Tocca la palla quando se la passano: proviamo a rubarla.',
+  rubata: [
+    '{giocatore} intercetta! Palla nostra. Increduli anche loro.',
+    'Palla rubata da {giocatore}. Il pubblico (3 persone) si alza.',
+    '{giocatore} legge il passaggio e se lo prende. Chi l’ha allenato?',
+  ],
+  rubataFallita: [
+    'Troppo lontani: nessuno dei nostri arriva sulla palla.',
+    '{giocatore} ci prova, ma il pallone è già passato.',
+    'Tentativo di pressing. Gli avversari ringraziano per la compagnia.',
+  ],
   caneIntercetta: 'Il cane intercetta! Poi la restituisce. È dei nostri.',
   respintaPorta: 'Respinta della porta. Si è parata da sola.',
   portaNascosta: 'Para il portiere, con la porta nascosta dietro.',
@@ -179,7 +191,7 @@ export const sovraimpressioni = {
   recupero: 'PAREGGIO!',
   recuperoSotto: "+5' di recupero (per loro)",
   tempoRecupero: "+5' (loro)",
-  hint: 'Tocca un compagno per passare · Trascina verso la porta per tirare',
+  hint: 'Tocca un compagno col cerchio verde per passare · Trascina verso la porta per tirare',
   erroreSistema: 'errore di sistema?',
 };
 
@@ -444,6 +456,7 @@ export const achievements: AchievementDef[] = [
   { id: 'aquila', titolo: "Giro d'onore", descrizione: "Tocca l'Aquila 10 volte di fila.", segreto: true },
   { id: 'primo_sorriso', titolo: 'Primo sorriso stagionale', descrizione: 'Segna il tuo primo gol.' },
   { id: 'tiki_completo', titolo: 'Tiki-taka completo', descrizione: 'Riempi il tiki-taka-metro.' },
+  { id: 'rubata', titolo: 'Palla rubata', descrizione: 'Ruba palla agli avversari durante il loro calcio d’inizio.' },
   { id: 'porta_ferma', titolo: 'Ho visto la porta ferma', descrizione: 'Tira quando la porta è stordita.' },
   { id: 'palo_caffe', titolo: 'Palo-traversa-caffè', descrizione: 'Fai uscire la porta per il caffè 3 volte.' },
   { id: 'otto_schivate', titolo: 'Collezionista di schivate', descrizione: 'Vedi 8 schivate diverse della porta.' },
