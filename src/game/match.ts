@@ -65,7 +65,11 @@ export type Evento =
   | { tipo: 'suono'; id: 'fischio' | 'fischio_lungo' | 'calcio' | 'gol_noi' | 'gol_loro' | 'tiki' | 'stordita' | 'boing' | 'imprevisto' | 'pubblico' | 'cane' | 'triste' }
   | { tipo: 'achievement'; id: string }
   | { tipo: 'tabellone' }
-  | { tipo: 'fine' };
+  | { tipo: 'fine' }
+  // solo grafica: non cambiano nulla nella partita
+  | { tipo: 'fx'; id: 'tiro'; forte: boolean }
+  | { tipo: 'fx'; id: 'palo' | 'gol_noi' | 'gol_loro' | 'tiki5' }
+  | { tipo: 'imprevisto'; giocatore: string };
 
 export interface StatGiocatore {
   passaggi: number;
@@ -350,6 +354,7 @@ export class Partita {
     this.palla.volo = { tipo: 'tiro', sx, sy, ex: sx + nx * vel * dur, ey: sy + ny * vel * dur, t: 0, dur, target: null, intercetto: null, cane: false, vx: nx * vel, vy: ny * vel };
     this.tiki = this.porta.stordita > 0 ? this.tiki : 0;
     this.emit({ tipo: 'suono', id: 'calcio' });
+    this.emit({ tipo: 'fx', id: 'tiro', forte: vel > 21 });
     if (o.g?.tic.id === 'esulta') this.fumetto(o, fumetti.esultaPresto);
 
     if (this.porta.stordita > 0) {
@@ -638,6 +643,7 @@ export class Partita {
     this.stat.stordite++;
     this.say(cronaca.stordita, 'gol');
     this.emit({ tipo: 'suono', id: 'stordita' });
+    this.emit({ tipo: 'fx', id: 'tiki5' });
     this.emit({ tipo: 'achievement', id: 'tiki_completo' });
     this.tiki = 5;
   }
@@ -671,6 +677,10 @@ export class Partita {
       this.golCus(tir);
       return;
     }
+    // "palo": etichetta solo grafica su un tiro già deciso (respinta o fuori di pochissimo)
+    const s = this.porta.s;
+    const vicinoPalo = Math.min(Math.abs(bx - (s.x - s.w / 2)), Math.abs(bx - (s.x + s.w / 2))) < 0.45 && s.alpha > 0.5;
+    if (esito === 'respinta' || (esito === 'fuori' && vicinoPalo)) this.emit({ tipo: 'fx', id: 'palo' });
     if (esito === 'respinta') this.say(cronaca.respintaPorta, 'male');
     else if (esito === 'nascosta') this.say(cronaca.portaNascosta, 'male');
     else this.say(fill(this.rng.pick(cronaca.tiroFuori), this.nomi(tir)), 'male');
@@ -705,6 +715,7 @@ export class Partita {
     this.say(fill(this.rng.pick(cronaca.gol), { marcatore: g.completo.toUpperCase() }), 'gol');
     if (sbaglia) this.say(cronaca.tabelloneSbaglia, 'male');
     this.emit({ tipo: 'suono', id: 'gol_noi' });
+    this.emit({ tipo: 'fx', id: 'gol_noi' });
     this.emit({ tipo: 'achievement', id: 'primo_sorriso' });
     if (this.noi.some((o) => o.fuori > 0 || o.cono > 0)) this.emit({ tipo: 'achievement', id: 'in_quattro' });
     this.scena = { tipo: 'festa', t: 0, dur: 2.8, marcatore: g, sbaglia, corretto: false };
@@ -855,6 +866,7 @@ export class Partita {
       this.subitiConsecutivi++;
       this.emit({ tipo: 'tabellone' });
       this.emit({ tipo: 'suono', id: 'gol_loro' });
+      this.emit({ tipo: 'fx', id: 'gol_loro' });
     }
     this.palla.z = 0;
     if (this.tempo <= 0) {
@@ -941,6 +953,7 @@ export class Partita {
     if (chi.g) this.stat.perGiocatore[chi.g.id].imprevisti++;
     this.say(fill(imp.testo, this.nomi(chi)), 'imprevisto');
     this.emit({ tipo: 'suono', id: 'imprevisto' });
+    this.emit({ tipo: 'imprevisto', giocatore: this.nomi(chi).giocatore });
     switch (imp.effetto) {
       case 'esce':
         chi.fuori = 15;

@@ -1,5 +1,6 @@
 // Disegno del campo su Canvas 2D. Legge lo stato della Partita, non lo modifica.
-import type { Partita, Omino } from './match';
+import type { Partita, Omino, Evento } from './match';
+import { motion, easeOutBack, clamp01 } from '../anim/motion';
 import type { Faccia } from './goal';
 import { divisa, mister } from '../data/roster';
 
@@ -31,11 +32,130 @@ export interface Trascinamento {
   sx: number; sy: number; x: number; y: number;
 }
 
+interface Particella {
+  tipo: 'scintilla' | 'sudore' | 'polvere' | 'zeta';
+  x: number; y: number; vx: number; vy: number;
+  vita: number; max: number; c: string; r: number;
+}
+
+type Esultanza = 'salti' | 'aeroplano' | 'giravolta' | 'scivolata' | 'cuore';
+const ESULTANZE: Esultanza[] = ['salti', 'aeroplano', 'giravolta', 'scivolata', 'cuore'];
+
+interface Posa {
+  braccia: 'corsa' | 'su' | 'ali' | 'testa' | 'cuore';
+  rot: number; dy: number; sx: number; sy: number; testaGiu: number;
+}
+
+/** hash stabile di una stringa: per scegliere cose "a caso" senza toccare il random della partita */
+const hash = (str: string) => {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+  return h >>> 0;
+};
+const MAX_PARTICELLE = 80;
+
+// la folla che compare solo quando segna il CUS: posizioni fisse a bordo campo
+const FOLLA = Array.from({ length: 22 }, (_, i) => {
+  const h = hash('folla' + i);
+  const lato = i % 3 === 0 ? 'sopra' : 'destra';
+  return {
+    x: lato === 'destra' ? 21 + (h % 3) * 0.75 : 1 + ((h >> 3) % 18),
+    y: lato === 'destra' ? 3 + ((h >> 5) % 33) : -2.2 - ((h >> 9) % 2) * 0.8,
+    c: ['#b91c1c', '#e7bd45', '#1e3a8a', '#f6f2ec', '#334155', '#7f1d1d'][h % 6],
+    fase: (h % 100) / 16,
+    ritardo: ((h >> 11) % 10) / 40,
+  };
+});
+
 export class Renderer {
   ctx: CanvasRenderingContext2D;
   vista: Vista = { scale: 1, ox: 0, oy: 0, cssW: 0, cssH: 0 };
   logo: HTMLImageElement | null = null;
   private t = 0;
+  // effetti solo grafici (non toccano la partita)
+  private fx = { shake: 0, shakeAmp: 0, flash: 0, ralenti: 0, delusione: 0, folla: 0, sfotto: 0, tiroForte: false, palo: 0 };
+  private particelle: Particella[] = [];
+  private scia: { x: number; y: number }[] = [];
+  private passi = new WeakMap<Omino, number>();
+  private festaT = 0;
+  private scintillePalo = false;
+
+  /** reazioni grafiche agli eventi della partita */
+  evento(e: Evento) {
+    const rid = motion.ridotte;
+    if (e.tipo !== 'fx') return;
+    switch (e.id) {
+      case 'tiro':
+        this.fx.tiroForte = e.forte;
+        if (!rid) this.fx.flash = 0.16;
+        break;
+      case 'palo':
+        this.fx.palo = 1.1;
+        this.scintillePalo = true;
+        if (!rid) {
+          this.fx.ralenti = 0.5;
+          this.scuoti(0.18);
+        }
+        break;
+      case 'gol_noi':
+        this.fx.folla = 2.8;
+        this.festaT = 0;
+        if (!rid) this.scuoti(0.4);
+        break;
+      case 'gol_loro':
+        this.fx.delusione = 2.6;
+        this.fx.sfotto = 2.4;
+        if (!rid) this.scuoti(0.22);
+        break;
+      case 'tiki5':
+        break;
+    }
+  }
+
+  /** fattore di velocità per la partita: < 1 durante il ralenti sui pali */
+  get scalaTempo() {
+    return this.fx.ralenti > 0 ? 0.3 : 1;
+  }
+
+  private scuoti(amp: number) {
+    this.fx.shake = 0.45;
+    this.fx.shakeAmp = amp;
+  }
+
+  private emetti(tipo: Particella['tipo'], x: number, y: number, n: number, c = '#fff') {
+    const cap = motion.ridotte ? 12 : MAX_PARTICELLE;
+    for (let i = 0; i < n && this.particelle.length < cap; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const v = tipo === 'scintilla' ? 3 + Math.random() * 4 : tipo === 'polvere' ? 0.6 + Math.random() * 0.8 : 0.4;
+      const max = tipo === 'zeta' ? 1.6 : tipo === 'sudore' ? 0.7 : 0.45;
+      this.particelle.push({
+        tipo, x, y, c, max, vita: max,
+        vx: tipo === 'sudore' ? (Math.random() - 0.5) * 1.2 : tipo === 'zeta' ? 0.35 : Math.cos(a) * v,
+        vy: tipo === 'sudore' ? -1.5 : tipo === 'zeta' ? -0.9 : Math.sin(a) * v,
+        r: tipo === 'scintilla' ? 0.12 : tipo === 'polvere' ? 0.14 : 0.09,
+      });
+    }
+  }
+
+  private aggiornaFx(dt: number) {
+    const f = this.fx;
+    for (const k of ['shake', 'flash', 'ralenti', 'delusione', 'folla', 'sfotto', 'palo'] as const) f[k] = Math.max(0, f[k] - dt);
+    for (let i = this.particelle.length - 1; i >= 0; i--) {
+      const p = this.particelle[i];
+      p.vita -= dt;
+      if (p.vita <= 0) {
+        this.particelle.splice(i, 1);
+        continue;
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.tipo === 'sudore') p.vy += 6 * dt;
+      if (p.tipo === 'scintilla' || p.tipo === 'polvere') {
+        p.vx *= 1 - 4 * dt;
+        p.vy *= 1 - 4 * dt;
+      }
+    }
+  }
 
   constructor(public canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext('2d')!;
@@ -63,13 +183,22 @@ export class Renderer {
     return { x: (px - v.ox) / v.scale, y: (py - v.oy) / v.scale };
   }
 
-  draw(m: Partita, dt: number, drag: Trascinamento | null) {
+  /** dt: tempo di gioco (rallentato nel ralenti); dtReale: tempo vero, per far finire gli effetti */
+  draw(m: Partita, dt: number, drag: Trascinamento | null, dtReale = dt) {
     this.t += dt;
+    this.aggiornaFx(dtReale);
+    if (m.scena?.tipo === 'festa') this.festaT += dt;
     const ctx = this.ctx;
     const v = this.vista;
     ctx.save();
     ctx.fillStyle = C.esterno;
     ctx.fillRect(0, 0, v.cssW, v.cssH);
+    // screen shake leggero, dentro il canvas (l'input usa le coordinate del canvas, che non si muove)
+    if (this.fx.shake > 0 && !motion.ridotte) {
+      const k = this.fx.shake / 0.45;
+      const a = this.fx.shakeAmp * k * v.scale;
+      ctx.translate(Math.sin(this.t * 71) * a, Math.cos(this.t * 57) * a);
+    }
     ctx.translate(v.ox, v.oy);
     ctx.scale(v.scale, v.scale);
 
@@ -129,7 +258,8 @@ export class Renderer {
       }
     }
 
-    for (const c of m.coriandoli) {
+    this.disegnaParticelle();
+    if (!motion.ridotte) for (const c of m.coriandoli) {
       ctx.save();
       ctx.translate(c.x, c.y);
       ctx.rotate(c.r);
@@ -143,6 +273,69 @@ export class Renderer {
       ctx.fillStyle = `rgba(0,0,0,${Math.min(0.94, m.buio * 1.4)})`;
       ctx.fillRect(0, 0, v.cssW, v.cssH);
     }
+    // flash bianco sul tiro
+    if (this.fx.flash > 0) {
+      ctx.fillStyle = `rgba(255,255,255,${(this.fx.flash / 0.16) * 0.35})`;
+      ctx.fillRect(0, 0, v.cssW, v.cssH);
+    }
+    // ralenti e scritta PALO!
+    if (this.fx.ralenti > 0) {
+      const g = ctx.createRadialGradient(v.cssW / 2, v.cssH / 2, v.cssW * 0.3, v.cssW / 2, v.cssH / 2, v.cssW * 0.9);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(1, 'rgba(0,0,0,0.45)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, v.cssW, v.cssH);
+    }
+    if (this.fx.palo > 0) {
+      const k = 1 - this.fx.palo / 1.1;
+      const sc = motion.ridotte ? 1 : easeOutBack(Math.min(1, k * 4));
+      ctx.save();
+      ctx.translate(v.cssW / 2, v.oy + 6 * v.scale);
+      ctx.scale(sc, sc);
+      ctx.rotate(-0.08);
+      ctx.globalAlpha = Math.min(1, this.fx.palo * 3);
+      ctx.font = `600 ${Math.round(v.cssW * 0.14)}px "Barlow Condensed", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = C.ink;
+      ctx.strokeText('PALO!', 0, 0);
+      ctx.fillStyle = C.oro;
+      ctx.fillText('PALO!', 0, 0);
+      ctx.restore();
+    }
+  }
+
+  private disegnaParticelle() {
+    const ctx = this.ctx;
+    for (const p of this.particelle) {
+      const a = p.vita / p.max;
+      ctx.globalAlpha = Math.min(1, a * 1.5);
+      ctx.fillStyle = p.c;
+      ctx.strokeStyle = p.c;
+      if (p.tipo === 'scintilla') {
+        ctx.lineWidth = 0.08;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x - p.vx * 0.06, p.y - p.vy * 0.06);
+        ctx.stroke();
+      } else if (p.tipo === 'sudore') {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y - p.r * 1.8);
+        ctx.quadraticCurveTo(p.x + p.r * 1.3, p.y, p.x, p.y + p.r);
+        ctx.quadraticCurveTo(p.x - p.r * 1.3, p.y, p.x, p.y - p.r * 1.8);
+        ctx.fill();
+      } else if (p.tipo === 'zeta') {
+        ctx.font = '600 0.6px "Barlow Condensed", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('z', p.x, p.y);
+      } else {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * (1.6 - a * 0.6), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
   }
 
   // ---------- campo ----------
@@ -231,15 +424,92 @@ export class Renderer {
       ctx.arc(21.1, 5.2, 0.5, 0, Math.PI * 2);
       ctx.fill();
     }
-    // il pubblico: 3 persone
-    const cols = ['#b91c1c', '#e7bd45', '#334155'];
-    for (let i = 0; i < 3; i++) {
-      const salta = m.scena?.tipo === 'festa' ? Math.abs(Math.sin(this.t * 10 + i)) * 0.5 : 0;
-      this.tifoso(21.7, 24 + i * 1.5 - salta, cols[i], false);
-    }
+    this.pubblico(m);
     ctx.fillStyle = 'rgba(255,255,255,0.55)';
     ctx.font = '600 0.5px "Barlow Condensed", sans-serif';
+    ctx.textAlign = 'center';
     ctx.fillText('PUBBLICO', 21.7, 28.6);
+    if (this.fx.folla > 0) this.folla();
+  }
+
+  /** i 3 spettatori: uno sventola la bandiera, uno mangia, uno dorme (e si sveglia solo sui gol del CUS) */
+  private pubblico(m: Partita) {
+    const ctx = this.ctx;
+    const festa = m.scena?.tipo === 'festa';
+    const rid = motion.ridotte;
+    // 1. bandiera del CUS
+    const s1 = festa && !rid ? Math.abs(Math.sin(this.t * 10)) * 0.5 : 0;
+    const x1 = 21.7, y1 = 24 - s1;
+    this.persona(x1, y1, '#b91c1c', '#27272a', false);
+    const sv = Math.sin(this.t * (festa ? 9 : 3.5));
+    ctx.strokeStyle = '#d4d4d8';
+    ctx.lineWidth = 0.08;
+    ctx.beginPath();
+    ctx.moveTo(x1 + 0.4, y1 - 1.1);
+    ctx.lineTo(x1 + 0.4 + sv * 0.25, y1 - 2.9);
+    ctx.stroke();
+    const px = x1 + 0.4 + sv * 0.25, py = y1 - 2.9;
+    ctx.fillStyle = '#b91c1c';
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.quadraticCurveTo(px + 0.7, py - 0.15 + sv * 0.12, px + 1.4, py + sv * 0.1);
+    ctx.lineTo(px + 1.4, py + 0.8 + sv * 0.1);
+    ctx.quadraticCurveTo(px + 0.7, py + 0.65 + sv * 0.12, px, py + 0.8);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = '600 0.42px "Barlow Condensed", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('CUS', px + 0.7, py + 0.4 + sv * 0.08);
+    // 2. mangia i popcorn
+    const s2 = festa && !rid ? Math.abs(Math.sin(this.t * 10 + 1)) * 0.5 : 0;
+    const x2 = 21.7, y2 = 25.5 - s2;
+    this.persona(x2, y2, '#e7bd45', '#27272a', false);
+    const morso = (Math.sin(this.t * 2.2) + 1) / 2;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(x2 + 0.35, y2 - 1.05, 0.4, 0.45);
+    ctx.fillStyle = '#b91c1c';
+    ctx.fillRect(x2 + 0.43, y2 - 1.05, 0.08, 0.45);
+    ctx.fillRect(x2 + 0.59, y2 - 1.05, 0.08, 0.45);
+    ctx.strokeStyle = '#e7bd45';
+    ctx.lineWidth = 0.18;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x2 - 0.38, y2 - 1.15);
+    ctx.lineTo(x2 - 0.25 + morso * 0.15, y2 - 1.2 - morso * 0.4);
+    ctx.stroke();
+    // 3. dorme
+    const s3 = festa && !rid ? Math.abs(Math.sin(this.t * 12 + 2)) * 0.6 : 0;
+    const x3 = 21.7, y3 = 27 - s3;
+    if (festa) this.persona(x3, y3, '#334155', '#27272a', true);
+    else {
+      ctx.save();
+      ctx.translate(x3, y3);
+      ctx.rotate(0.18);
+      this.persona(0, 0, '#334155', '#27272a', false);
+      ctx.restore();
+      if (!rid && Math.random() < 0.012) this.emetti('zeta', x3 + 0.3, y3 - 2, 1, 'rgba(255,255,255,0.8)');
+    }
+  }
+
+  /** folla improvvisa al gol del CUS: arriva tutta insieme e sparisce subito dopo */
+  private folla() {
+    const ctx = this.ctx;
+    const t = 2.8 - this.fx.folla;
+    for (const f of FOLLA) {
+      const k = t - f.ritardo;
+      if (k <= 0) continue;
+      const entra = motion.ridotte ? 1 : easeOutBack(Math.min(1, k / 0.3));
+      const esce = clamp01(this.fx.folla / 0.35);
+      const sc = Math.max(0, entra * esce);
+      if (sc <= 0.01) continue;
+      const salta = motion.ridotte ? 0 : Math.abs(Math.sin(this.t * 11 + f.fase)) * 0.5;
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.scale(sc, sc);
+      this.persona(0, -salta, f.c, '#27272a', true);
+      ctx.restore();
+    }
   }
 
   private persona(x: number, y: number, maglia: string, pant: string, braccia: boolean) {
@@ -321,6 +591,11 @@ export class Renderer {
   private portaLoro(m: Partita) {
     const ctx = this.ctx;
     const s = m.porta.s;
+    if (this.scintillePalo) {
+      this.scintillePalo = false;
+      const lato = m.palla.x < s.x ? -1 : 1;
+      this.emetti('scintilla', s.x + lato * s.w / 2, s.y - 0.6, motion.ridotte ? 3 : 14, '#e7bd45');
+    }
     ctx.save();
     ctx.globalAlpha = s.alpha;
     // ombra (resta a terra quando salta)
@@ -348,7 +623,17 @@ export class Renderer {
       ctx.fillRect(-s.w / 2, -0.15, s.w, 1);
       rete(ctx, -s.w / 2, -0.15, s.w, 1);
     }
-    this.faccia(s.faccia, 1.7 * Math.min(1, Math.max(0.5, s.w / 3)), m);
+    // espressione: ansia se il CUS si avvicina, sfottò dopo un gol subito, sonno quando è stordita
+    let faccia = s.faccia;
+    const port = m.palla.owner;
+    if (m.porta.stordita > 0) faccia = 'stordita';
+    else if (faccia === 'calma' && this.fx.sfotto > 0) faccia = 'beffarda';
+    else if (faccia === 'calma' && port?.team === 'cus' && port.y < 13) faccia = port.y < 8 ? 'panico' : 'nervosa';
+    this.faccia(faccia, 1.7 * Math.min(1, Math.max(0.5, s.w / 3)), m);
+    if (m.porta.stordita > 0) {
+      this.uccellini();
+      if (!motion.ridotte && Math.random() < 0.05) this.emetti('zeta', 1.2, -2.2, 1, '#fff');
+    }
     if (s.tazzina) {
       ctx.fillStyle = '#fff';
       roundRect(ctx, s.w / 2 + 0.2, -1.4, 0.55, 0.5, 0.1);
@@ -396,6 +681,14 @@ export class Renderer {
       ctx.fill();
     };
     const chiuso = (x: number, su: boolean) => {
+      // base bianca: sopra la porta lo sfondo è scuro, senza non si vedrebbe
+      ctx.fillStyle = '#fff';
+      ctx.strokeStyle = C.ink;
+      ctx.lineWidth = 0.07;
+      ctx.beginPath();
+      ctx.ellipse(x, -0.35, 0.26, 0.3, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
       ctx.strokeStyle = C.ink;
       ctx.lineWidth = 0.09;
       ctx.beginPath();
@@ -442,15 +735,16 @@ export class Renderer {
         for (const x of [-0.42, 0.42]) { ctx.beginPath(); ctx.ellipse(x, -0.35, 0.25, 0.29, 0, Math.PI, Math.PI * 2); ctx.fill(); }
         ctx.strokeStyle = C.ink; ctx.lineWidth = 0.07; ctx.beginPath(); ctx.moveTo(-0.7, -0.35); ctx.lineTo(-0.15, -0.35); ctx.moveTo(0.15, -0.35); ctx.lineTo(0.7, -0.35); ctx.stroke();
         bocca('ghigno'); break;
-      case 'stordita':
-        for (const x of [-0.42, 0.42]) {
-          ctx.strokeStyle = C.ink; ctx.lineWidth = 0.06; ctx.fillStyle = '#fff';
-          ctx.beginPath(); ctx.ellipse(x, -0.35, 0.27, 0.3, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath();
-          for (let a = 0; a < 12; a += 0.3) ctx.lineTo(x + Math.cos(a + this.t * 8) * a * 0.02, -0.35 + Math.sin(a + this.t * 8) * a * 0.02);
-          ctx.stroke();
-        }
-        bocca('onda'); break;
+      case 'stordita': {
+        // dorme: occhi chiusi, bocca che russa
+        chiuso(-0.42, false); chiuso(0.42, false);
+        const r = 0.1 + (Math.sin(this.t * 3) + 1) * 0.05;
+        ctx.fillStyle = C.ink;
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 0.06;
+        ctx.beginPath(); ctx.ellipse(0, 0.42, r, r * 1.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        break;
+      }
       case 'caffe': chiuso(-0.42, true); chiuso(0.42, true); bocca('sorriso'); break;
       case 'fiera': occhio(-0.42, 0.24, 0.1); occhio(0.42, 0.24, 0.1);
         ctx.strokeStyle = C.ink; ctx.lineWidth = 0.09; ctx.beginPath(); ctx.moveTo(-0.7, -0.8); ctx.lineTo(-0.2, -0.65); ctx.moveTo(0.7, -0.8); ctx.lineTo(0.2, -0.65); ctx.stroke();
@@ -466,7 +760,63 @@ export class Renderer {
     ctx.restore();
   }
 
+  /** uccellini che girano sopra la porta addormentata */
+  private uccellini() {
+    const ctx = this.ctx;
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 0.07;
+    for (let i = 0; i < 2; i++) {
+      const a = -this.t * 2.6 + i * Math.PI;
+      const x = Math.cos(a) * 1.9, y = -2.5 + Math.sin(a) * 0.45;
+      const ali = Math.sin(this.t * 18 + i) * 0.16;
+      ctx.beginPath();
+      ctx.moveTo(x - 0.28, y - ali);
+      ctx.quadraticCurveTo(x - 0.12, y - 0.12, x, y);
+      ctx.quadraticCurveTo(x + 0.12, y - 0.12, x + 0.28, y - ali);
+      ctx.stroke();
+    }
+  }
+
   // ---------- omini ----------
+  private posa(m: Partita, o: Omino): Posa {
+    const p: Posa = { braccia: 'corsa', rot: 0, dy: 0, sx: 1, sy: 1, testaGiu: 0 };
+    const rid = motion.ridotte;
+    const prima = this.passi.get(o) ?? o.passo;
+    const muove = o.passo !== prima;
+    this.passi.set(o, o.passo);
+    // squash & stretch nella corsa; fiatone (respiro più ampio) verso fine partita
+    const fatica = clamp01(1 - m.tempo / m.cfg.durata);
+    if (!rid) {
+      if (muove) {
+        const k = Math.sin(o.passo * 6) * 0.07;
+        p.sy = 1 + k;
+        p.sx = 1 - k * 0.6;
+      } else if (o.team === 'cus') {
+        const k = Math.sin(this.t * (3 + fatica * 4) + o.idx) * 0.025 * (0.5 + fatica * 1.5);
+        p.sy = 1 + k;
+        p.sx = 1 - k * 0.5;
+      }
+    }
+    if (o.team !== 'cus') return p;
+    const sc = m.scena;
+    if (sc?.tipo === 'festa') {
+      // ogni giocatore ha la sua esultanza
+      const tipo = ESULTANZE[hash(o.g?.id ?? String(o.idx)) % ESULTANZE.length];
+      const t = this.festaT * (sc.marcatore.id === o.g?.id ? 1.25 : 1);
+      if (rid) return { ...p, braccia: 'su' };
+      switch (tipo) {
+        case 'salti': return { ...p, braccia: 'su', dy: Math.abs(Math.sin(t * 9 + o.idx)) * 0.5 };
+        case 'aeroplano': return { ...p, braccia: 'ali', rot: Math.sin(t * 4 + o.idx) * 0.35 };
+        case 'giravolta': return { ...p, braccia: 'ali', rot: t * 7 };
+        case 'scivolata': return { ...p, braccia: 'su', rot: 0.3, sx: 1.12, sy: 0.88 };
+        case 'cuore': return { ...p, braccia: 'cuore', dy: Math.abs(Math.sin(t * 5)) * 0.2 };
+      }
+    }
+    if (this.fx.delusione > 0) return { ...p, braccia: 'testa', testaGiu: 0.14 };
+    return p;
+  }
+
+
   private omino(m: Partita, o: Omino) {
     const ctx = this.ctx;
     const x = o.x, y = o.y;
@@ -480,9 +830,8 @@ export class Renderer {
     const calze = cus ? (o.portiere ? C.portiere : C.rosso) : '#e4e4e7';
     const corre = Math.sin(o.passo * 3);
     const fermi = o.fermo > 0 || (o.team === 'avv' && m.avversariFermi > 0);
-    const salta = m.scena?.tipo === 'festa' && cus ? Math.abs(Math.sin(this.t * 9 + o.idx)) * 0.4 : 0;
-    const yy = y - salta;
-    // ombra
+    const P = this.posa(m, o);
+    // ombra (resta a terra)
     ctx.fillStyle = 'rgba(0,0,0,0.25)';
     ctx.beginPath();
     ctx.ellipse(x, y + 0.08, 0.5, 0.22, 0, 0, Math.PI * 2);
@@ -494,64 +843,98 @@ export class Renderer {
       ctx.ellipse(x, y + 0.08, 0.75, 0.38, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
-    // gambe
-    const g = fermi ? 0 : corre * 0.18;
+    ctx.save();
+    ctx.translate(x, y - P.dy);
+    ctx.rotate(P.rot);
+    ctx.scale(P.sx, P.sy);
+    // da qui coordinate locali: piedi in (0, 0)
+    const g = fermi || P.braccia !== 'corsa' ? 0 : corre * 0.18;
     ctx.fillStyle = calze;
-    ctx.fillRect(x - 0.3, yy - 0.45 + g, 0.22, 0.45);
-    ctx.fillRect(x + 0.08, yy - 0.45 - g, 0.22, 0.45);
+    ctx.fillRect(-0.3, -0.45 + g, 0.22, 0.45);
+    ctx.fillRect(0.08, -0.45 - g, 0.22, 0.45);
     ctx.fillStyle = '#111';
-    ctx.fillRect(x - 0.32, yy - 0.05 + g, 0.26, 0.12);
-    ctx.fillRect(x + 0.06, yy - 0.05 - g, 0.26, 0.12);
-    // pantaloncini
+    ctx.fillRect(-0.32, -0.05 + g, 0.26, 0.12);
+    ctx.fillRect(0.06, -0.05 - g, 0.26, 0.12);
     ctx.fillStyle = pant;
-    roundRect(ctx, x - 0.36, yy - 0.75, 0.72, 0.38, 0.08);
+    roundRect(ctx, -0.36, -0.75, 0.72, 0.38, 0.08);
     ctx.fill();
-    // maglia
     ctx.fillStyle = maglia;
-    roundRect(ctx, x - 0.45, yy - 1.45, 0.9, 0.78, 0.2);
+    roundRect(ctx, -0.45, -1.45, 0.9, 0.78, 0.2);
     ctx.fill();
     // braccia
     ctx.strokeStyle = maglia;
     ctx.lineWidth = 0.2;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    const br = fermi ? 0 : corre * 0.2;
-    ctx.moveTo(x - 0.42, yy - 1.3);
-    ctx.lineTo(x - 0.62, yy - 0.85 - br);
-    ctx.moveTo(x + 0.42, yy - 1.3);
-    ctx.lineTo(x + 0.62, yy - 0.85 + br);
+    const hy = -1.75 + P.testaGiu;
+    switch (P.braccia) {
+      case 'corsa': {
+        const br = fermi ? 0 : corre * 0.2;
+        ctx.moveTo(-0.42, -1.3); ctx.lineTo(-0.62, -0.85 - br);
+        ctx.moveTo(0.42, -1.3); ctx.lineTo(0.62, -0.85 + br);
+        break;
+      }
+      case 'su': {
+        const w = Math.sin(this.t * 14 + o.idx) * 0.12;
+        ctx.moveTo(-0.4, -1.3); ctx.lineTo(-0.75 + w, -2.3);
+        ctx.moveTo(0.4, -1.3); ctx.lineTo(0.75 - w, -2.3);
+        break;
+      }
+      case 'ali':
+        ctx.moveTo(-0.4, -1.25); ctx.lineTo(-1.15, -1.3);
+        ctx.moveTo(0.4, -1.25); ctx.lineTo(1.15, -1.3);
+        break;
+      case 'testa': // mani nei capelli
+        ctx.moveTo(-0.4, -1.3); ctx.lineTo(-0.5, hy - 0.1); ctx.lineTo(-0.2, hy - 0.3);
+        ctx.moveTo(0.4, -1.3); ctx.lineTo(0.5, hy - 0.1); ctx.lineTo(0.2, hy - 0.3);
+        break;
+      case 'cuore':
+        ctx.moveTo(-0.4, -1.3); ctx.lineTo(-0.55, -2.15); ctx.lineTo(0, -2.35);
+        ctx.moveTo(0.4, -1.3); ctx.lineTo(0.55, -2.15); ctx.lineTo(0, -2.35);
+        break;
+    }
     ctx.stroke();
-    // numero (CUS: visto di spalle, si legge il numero)
     if (cus && o.g) {
       ctx.fillStyle = '#fff';
       ctx.font = '600 0.62px "Barlow Condensed", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(String(o.g.numero), x, yy - 1.04);
+      ctx.fillText(String(o.g.numero), 0, -1.04);
     }
-    // testa
+    // testa (bassa quando sono delusi)
     ctx.fillStyle = C.pelle;
     ctx.beginPath();
-    ctx.arc(x, yy - 1.75, 0.36, 0, Math.PI * 2);
+    ctx.arc(0, hy, 0.36, 0, Math.PI * 2);
     ctx.fill();
     if (!cus) {
-      // avversari ci guardano: due puntini
       ctx.fillStyle = C.ink;
       ctx.beginPath();
-      ctx.arc(x - 0.12, yy - 1.75, 0.05, 0, Math.PI * 2);
-      ctx.arc(x + 0.12, yy - 1.75, 0.05, 0, Math.PI * 2);
+      ctx.arc(-0.12, hy, 0.05, 0, Math.PI * 2);
+      ctx.arc(0.12, hy, 0.05, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      // capelli/nuca stilizzati, neutri
       ctx.fillStyle = 'rgba(40,30,20,0.55)';
       ctx.beginPath();
-      ctx.arc(x, yy - 1.82, 0.33, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.arc(0, hy - 0.07, 0.33, Math.PI * 1.05, Math.PI * 1.95);
       ctx.fill();
     }
     if (o.fermo > 0) {
-      // libro o telefono in mano
       ctx.fillStyle = '#fff';
-      ctx.fillRect(x + 0.4, yy - 1.2, 0.4, 0.3);
+      ctx.fillRect(0.4, -1.2, 0.4, 0.3);
+    }
+    ctx.restore();
+    // fiatone e sudore: crescono durante la partita
+    if (cus && o.fuori <= 0 && !o.portiere) {
+      const fatica = clamp01(1 - m.tempo / m.cfg.durata);
+      if (fatica > 0.35 && !motion.ridotte) {
+        const k = (Math.sin(this.t * (4 + fatica * 4) + o.idx * 1.7) + 1) / 2;
+        ctx.fillStyle = `rgba(255,255,255,${0.35 * k * fatica})`;
+        ctx.beginPath();
+        ctx.arc(x + 0.55, y - 1.85 - P.dy, 0.12 + 0.12 * k, 0, Math.PI * 2);
+        ctx.arc(x + 0.8, y - 1.95 - P.dy, 0.08 + 0.08 * k, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (Math.random() < fatica * fatica * 0.02) this.emetti('sudore', x + (Math.random() - 0.5) * 0.5, y - 2.1 - P.dy, 1, '#7dd3fc');
     }
     // nome
     if (cus && o.g) {
@@ -597,24 +980,59 @@ export class Renderer {
   private palla(m: Partita) {
     const ctx = this.ctx;
     const b = m.palla;
+    const v = b.volo;
+    // rimbalzi: piccoli salti durante i passaggi (solo grafica)
+    let h = 0;
+    if (v && !motion.ridotte) {
+      const k = clamp01(v.t / v.dur);
+      h = v.tipo === 'tiro' ? Math.abs(Math.sin(k * Math.PI * 2)) * 0.18 * (1 - k) : Math.abs(Math.sin(k * Math.PI * 2)) * 0.45 * (1 - k * 0.6);
+      if (h < 0.02 && Math.random() < 0.3) this.emetti('polvere', b.x, b.y + 0.1, 1, 'rgba(255,255,255,0.5)');
+    }
+    // scia
+    if (v && !motion.ridotte) {
+      this.scia.push({ x: b.x, y: b.y - b.z - h });
+      if (this.scia.length > 9) this.scia.shift();
+    } else this.scia.length = 0;
+    const tiro = v?.tipo === 'tiro';
+    this.scia.forEach((p, i) => {
+      const a = (i + 1) / this.scia.length;
+      ctx.fillStyle = tiro ? `rgba(231,189,69,${a * 0.45})` : `rgba(255,255,255,${a * 0.3})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 0.24 * a, 0, Math.PI * 2);
+      ctx.fill();
+    });
     ctx.fillStyle = 'rgba(0,0,0,0.3)';
     ctx.beginPath();
-    ctx.ellipse(b.x, b.y + 0.1, 0.26, 0.12, 0, 0, Math.PI * 2);
+    ctx.ellipse(b.x, b.y + 0.1, 0.26 - h * 0.15, 0.12, 0, 0, Math.PI * 2);
     ctx.fill();
-    const r = 0.26 * (1 + b.z * 0.12) * (m.pallaSgonfia > 0 ? 0.8 : 1);
-    const yy = b.y - b.z;
+    const spaventata = tiro && this.fx.tiroForte && !motion.ridotte;
+    const r = 0.26 * (1 + b.z * 0.12) * (m.pallaSgonfia > 0 ? 0.8 : 1) * (spaventata ? 1.35 : 1);
+    const yy = b.y - b.z - h;
+    const schiaccia = v && h < 0.04 && !motion.ridotte ? 0.82 : 1;
     ctx.fillStyle = '#fff';
     ctx.strokeStyle = C.ink;
     ctx.lineWidth = 0.05;
     ctx.beginPath();
     if (m.pallaSgonfia > 0) ctx.ellipse(b.x, yy, r * 1.2, r * 0.75, 0, 0, Math.PI * 2);
-    else ctx.arc(b.x, yy, r, 0, Math.PI * 2);
+    else ctx.ellipse(b.x, yy, r / schiaccia, r * schiaccia, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = C.rosso;
-    ctx.beginPath();
-    ctx.arc(b.x, yy, r * 0.4, 0, Math.PI * 2);
-    ctx.fill();
+    if (spaventata) {
+      // faccina spaventata nei tiri forti
+      ctx.fillStyle = C.ink;
+      ctx.beginPath();
+      ctx.arc(b.x - r * 0.35, yy - r * 0.2, r * 0.16, 0, Math.PI * 2);
+      ctx.arc(b.x + r * 0.35, yy - r * 0.2, r * 0.16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(b.x, yy + r * 0.38, r * 0.17, r * 0.24, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = C.rosso;
+      ctx.beginPath();
+      ctx.arc(b.x, yy, r * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
   private fumetto(x: number, y: number, testo: string, maxW = 7) {

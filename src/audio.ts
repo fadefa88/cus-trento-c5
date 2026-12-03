@@ -1,7 +1,7 @@
 // Audio sintetizzato con WebAudio: fischio, pallone, pubblico di 3 persone. Nessun file audio.
 import { leggi, scrivi } from './storage';
 
-type Suono = 'fischio' | 'fischio_lungo' | 'calcio' | 'gol_noi' | 'gol_loro' | 'tiki' | 'stordita' | 'boing' | 'imprevisto' | 'pubblico' | 'cane' | 'triste' | 'errore';
+type Suono = 'fischio' | 'fischio_lungo' | 'calcio' | 'gol_noi' | 'gol_loro' | 'tiki' | 'stordita' | 'boing' | 'imprevisto' | 'pubblico' | 'cane' | 'triste' | 'errore' | 'palo' | 'tasto' | 'timbro' | 'whoosh';
 
 class Audio {
   private ctx: AudioContext | null = null;
@@ -55,7 +55,60 @@ class Audio {
       case 'cane': this.slide(t, 700, 500, 0.09, 'square', 0.12); this.slide(t + 0.15, 720, 480, 0.09, 'square', 0.12); break;
       case 'triste': [392, 370, 349, 330].forEach((f, i) => this.slide(t + i * 0.35, f, f - 12, i === 3 ? 0.9 : 0.3, 'sawtooth', 0.12)); break;
       case 'errore': this.tono(t, 160, 0.4, 'square', 0.2); this.tono(t + 0.45, 120, 0.6, 'square', 0.2); break;
+      case 'palo': [1320, 1980, 2640].forEach((f) => this.tono(t, f, 0.6, 'sine', 0.09)); this.tonfo(t); break;
+      case 'tasto': this.click(t); break;
+      case 'timbro': this.tonfo(t); this.slide(t, 90, 45, 0.18, 'sine', 0.35); break;
+      case 'whoosh': this.soffio(t, 0.45); break;
     }
+  }
+
+  /**
+   * Voce dell'Aquila: un verso corto per lettera, con l'altezza che dipende dalla lettera
+   * (stile animaletti parlanti). Vocali più lunghe e più "aperte".
+   */
+  voce(ch: string) {
+    if (this.muto) return;
+    const c = this.ctx;
+    if (!c || !this.master || c.state !== 'running') return;
+    const t = c.currentTime;
+    const l = ch.toLowerCase();
+    const vocale = 'aeiouàèéìòù'.includes(l);
+    const scala = [0, 2, 4, 7, 9, 12, 14];
+    const passo = scala[(l.charCodeAt(0) * 7) % scala.length];
+    const f = 520 * Math.pow(2, passo / 12) * (0.96 + Math.random() * 0.08);
+    const dur = vocale ? 0.075 : 0.05;
+    const o = c.createOscillator();
+    o.type = 'square';
+    o.frequency.setValueAtTime(f * 1.12, t);
+    o.frequency.exponentialRampToValueAtTime(f, t + dur);
+    const bp = c.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = vocale ? 1100 : 1800;
+    bp.Q.value = 2.5;
+    o.connect(bp).connect(this.out(0.16, t, dur));
+    o.start(t);
+    o.stop(t + dur + 0.02);
+  }
+
+  private click(t: number) {
+    const s = this.rumore(0.015);
+    const f = this.ctx!.createBiquadFilter();
+    f.type = 'highpass';
+    f.frequency.value = 2500;
+    s.connect(f).connect(this.out(0.12, t, 0.015));
+    s.start(t);
+  }
+
+  private soffio(t: number, dur: number) {
+    const c = this.ctx!;
+    const s = this.rumore(dur);
+    const f = c.createBiquadFilter();
+    f.type = 'bandpass';
+    f.Q.value = 1.2;
+    f.frequency.setValueAtTime(300, t);
+    f.frequency.exponentialRampToValueAtTime(2400, t + dur);
+    s.connect(f).connect(this.out(0.2, t, dur));
+    s.start(t);
   }
 
   private out(gain: number, t: number, dur: number) {

@@ -1,6 +1,8 @@
 import type { Giocatore } from '../data/roster';
 import { divisa, mister, squadra } from '../data/roster';
-import { achievements, errore, condivisione, footer, interfaccia as T } from '../data/testi';
+import { achievements, errore, condivisione, footer, interfaccia as T, aquila as testiAquila } from '../data/testi';
+import { aquila } from './aquila';
+import { motion } from '../anim/motion';
 import type { EsitoPartita } from '../sessione';
 import { leggi, scrivi } from '../storage';
 import { audio } from '../audio';
@@ -159,6 +161,7 @@ export function schermataPost(e: EsitoPartita, nuovi: string[], testoShare: stri
         </div>
       </div>
       <div class="card-pad">
+        <span class="timbro ${e.vinta ? 'vinta' : ''}">${esc(e.vinta ? testiAquila.timbri.vittoria : e.gf === e.gs ? testiAquila.timbri.pareggio : testiAquila.timbri.sconfitta)}</span>
         <span class="badge">Serie B · ${esc(squadra.campoCasa)}</span>
         <h2>${esc(e.titolo)}</h2>
         <p class="news-meta"><i class="fa-solid fa-futbol"></i> ${e.marcatori.length ? esc(T.marcatori + e.marcatori.join(', ')) : esc(T.marcatoriVuoto)}</p>
@@ -179,13 +182,14 @@ export function schermataPost(e: EsitoPartita, nuovi: string[], testoShare: stri
     </section>
     <section class="card card-pad">
       <p class="kicker">Le parole del mister</p>
+      <div class="slot-aquila" id="slot-post"></div>
       <p class="scuse">“${esc(e.scusa)}”</p>
       <p class="firma">${esc(mister.completo)}<small>Allenatore Prima Squadra</small></p>
     </section>
     <section class="card card-pad">
       <p class="kicker">Pagelle</p>
       <ul class="pagelle">${e.pagelle
-        .map((p) => `<li><span class="metric voto ${p.voto >= 6 ? 'alto' : ''}"><b>${voto(p.voto)}</b></span><div><div class="player-card-id"><span class="player-card-number">${esc(p.g.numero)}</span><span class="player-card-name"><span class="player-card-surname">${esc(p.g.display)}</span></span></div><p class="news-meta">${esc(p.g.tic.descrizione)}</p><p>${esc(p.testo)}</p></div></li>`)
+        .map((p) => `<li><span class="metric voto ${p.voto >= 6 ? 'alto' : ''}"><b>${voto(p.voto)}</b></span><div><div class="player-card-id"><span class="player-card-number">${esc(p.g.numero)}</span><span class="player-card-name"><span class="player-card-surname">${esc(p.g.display)}</span></span></div><p class="news-meta">${esc(p.g.tic.descrizione)}</p><p class="tw"><span class="tw-ombra">${esc(p.testo)}</span><span class="tw-testo" data-testo="${esc(p.testo)}"></span></p></div></li>`)
         .join('')}</ul>
     </section>
     <section class="card share-card">
@@ -210,7 +214,56 @@ export function schermataPost(e: EsitoPartita, nuovi: string[], testoShare: stri
   immagineCondivisione(testoShare).catch(() => null);
   $('#b-share').onclick = () => condividi(testoShare);
   mostra('s-post');
+  animaPost(e.scusa);
   requestAnimationFrame(() => requestAnimationFrame(() => (($('#post .barra-d i') as HTMLElement).style.width = e.dignita + '%')));
+}
+
+/**
+ * Animazioni del post-partita: giornale che arriva roteando, timbro che cade,
+ * pagelle scritte a macchina quando arrivano a schermo, Aquila che legge la scusa.
+ * Un tocco qualsiasi salta le animazioni; i pulsanti funzionano subito.
+ */
+function animaPost(scusa: string) {
+  const post = $('#post');
+  const righe = [...post.querySelectorAll<HTMLElement>('.tw-testo')];
+  const completa = () => {
+    post.classList.add('salta');
+    righe.forEach((r) => (r.textContent = r.dataset.testo ?? ''));
+    fermato = true;
+  };
+  let fermato = false;
+  post.classList.remove('salta');
+  if (motion.ridotte) completa();
+  else {
+    audio.play('whoosh');
+    setTimeout(() => !fermato && audio.play('timbro'), 1250);
+    post.addEventListener('pointerdown', completa, { once: true });
+  }
+  // macchina da scrivere: parte quando le pagelle entrano a schermo
+  const pagelle = post.querySelector('.pagelle');
+  if (pagelle && !fermato) {
+    const io = new IntersectionObserver((ent) => {
+      if (!ent.some((x) => x.isIntersecting)) return;
+      io.disconnect();
+      let i = 0, c = 0;
+      const passo = () => {
+        if (fermato || !post.isConnected || i >= righe.length) return;
+        const r = righe[i], tutto = r.dataset.testo ?? '';
+        c += 2;
+        r.textContent = tutto.slice(0, c);
+        if (c % 6 === 0) audio.play('tasto');
+        if (c >= tutto.length) {
+          i++;
+          c = 0;
+        }
+        setTimeout(passo, 28);
+      };
+      passo();
+    }, { threshold: 0.2 });
+    io.observe(pagelle);
+  }
+  aquila.monta($('#slot-post'), 'post');
+  setTimeout(() => aquila.leggiScusa(scusa), motion.ridotte ? 0 : 900);
 }
 
 let immaginePronta: File | null = null;

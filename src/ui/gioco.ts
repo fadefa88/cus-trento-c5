@@ -3,6 +3,8 @@ import { Partita, type Evento, type ConfigPartita } from '../game/match';
 import { Renderer, type Trascinamento } from '../game/render';
 import { $ } from './dom';
 import { sovraimpressioni as S } from '../data/testi';
+import { aquila } from './aquila';
+import { motion } from '../anim/motion';
 
 export interface Hooks {
   onEvento?: (e: Evento, m: Partita) => void;
@@ -20,11 +22,14 @@ export class SchermataGioco {
   private cronaca = $('#cronaca');
   private hintVisto = false;
   private fineChiamata = false;
+  /** durata degli ultimi frame (ms), per misurare gli fps */
+  frameMs: number[] = [];
 
   constructor(logo: HTMLImageElement) {
     const canvas = $('#campo') as HTMLCanvasElement;
     this.r = new Renderer(canvas);
     this.r.logo = logo;
+    $('#tb-errore').textContent = S.erroreSistema;
     new ResizeObserver(() => this.resize()).observe(this.wrap);
     canvas.addEventListener('pointerdown', (e) => this.down(e));
     canvas.addEventListener('pointermove', (e) => this.move(e));
@@ -52,7 +57,11 @@ export class SchermataGioco {
     $('#festa').className = 'festa';
     this.overlay = '';
     $('#hint').textContent = S.hint;
+    this.ultimoTab = '';
+    $('#tabellone').classList.remove('crepa-1', 'crepa-2', 'sfarfalla');
     this.aggiornaTabellone(false);
+    aquila.monta($('#slot-gioco'), 'gioco');
+    setTimeout(() => this.m && aquila.fischio(), 350);
     this.resize();
     this.last = performance.now();
     cancelAnimationFrame(this.raf);
@@ -64,14 +73,20 @@ export class SchermataGioco {
   }
 
   private loop(t: number) {
-    const dt = Math.min(0.05, (t - this.last) / 1000);
+    const ms = t - this.last;
+    const dt = Math.min(0.05, ms / 1000);
     this.last = t;
+    this.frameMs.push(ms);
+    if (this.frameMs.length > 600) this.frameMs.shift();
     const m = this.m!;
-    m.update(dt);
+    // ralenti sui pali: la partita va più piano per mezzo secondo (solo un effetto, le regole non cambiano)
+    const dtGioco = dt * this.r.scalaTempo;
+    m.update(dtGioco);
     for (const e of m.eventi) this.evento(e);
     m.eventi.length = 0;
     this.hud(m);
-    this.r.draw(m, dt, this.drag);
+    this.r.draw(m, dtGioco, this.drag, dt);
+    aquila.guarda((m.palla.x - 2) / 10);
     if (m.fase === 'finita' && !this.fineChiamata) {
       this.fineChiamata = true;
       setTimeout(() => this.hooks?.onFine(m), 1400);
@@ -83,6 +98,13 @@ export class SchermataGioco {
     const m = this.m!;
     if (e.tipo === 'cronaca') this.scrivi(e.testo, e.stile ?? 'normale');
     if (e.tipo === 'tabellone') this.aggiornaTabellone(true);
+    this.r.evento(e);
+    if (e.tipo === 'fx') {
+      if (e.id === 'gol_loro') aquila.golSubito();
+      if (e.id === 'gol_noi') aquila.golCus();
+      if (e.id === 'tiki5') aquila.tiki();
+    }
+    if (e.tipo === 'imprevisto') aquila.imprevisto(e.giocatore);
     this.hooks?.onEvento?.(e, m);
   }
 
@@ -105,18 +127,32 @@ export class SchermataGioco {
     const noi = $('#sc-noi'), loro = $('#sc-loro');
     const key = `${m.tabellone.cus}-${m.tabellone.avv}`;
     if (key === this.ultimoTab) return;
-    if (flash) {
-      const [pc, pa] = this.ultimoTab.split('-').map(Number);
-      const el = m.tabellone.cus !== pc ? noi : m.tabellone.avv !== pa ? loro : null;
-      if (el) {
-        el.classList.remove('flash');
-        void el.offsetWidth;
-        el.classList.add('flash');
-      }
-    }
+    const [pc, pa] = this.ultimoTab ? this.ultimoTab.split('-').map(Number) : [NaN, NaN];
     this.ultimoTab = key;
-    noi.textContent = String(m.tabellone.cus);
-    loro.textContent = String(m.tabellone.avv);
+    // cifre a paletta: la paletta gira e a metà giro cambia il numero
+    const gira = (el: HTMLElement, v: number, prima: number) => {
+      if (!flash || v === prima || motion.ridotte) {
+        el.textContent = String(v);
+        return;
+      }
+      el.classList.remove('flip');
+      void el.offsetWidth;
+      el.classList.add('flip');
+      setTimeout(() => (el.textContent = String(v)), 160);
+    };
+    gira(noi, m.tabellone.cus, pc);
+    gira(loro, m.tabellone.avv, pa);
+    const tab = $('#tabellone');
+    // quando segna il CUS il tabellone sfarfalla: "errore di sistema?"
+    if (flash && m.scena?.tipo === 'festa' && !motion.ridotte) {
+      tab.classList.remove('sfarfalla');
+      void tab.offsetWidth;
+      tab.classList.add('sfarfalla');
+    }
+    // sul passivo pesante il tabellone si incrina
+    const passivo = m.tabellone.avv - m.tabellone.cus;
+    tab.classList.toggle('crepa-1', passivo >= 5);
+    tab.classList.toggle('crepa-2', passivo >= 8);
   }
 
   private hud(m: Partita) {

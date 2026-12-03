@@ -1,9 +1,21 @@
 export const $ = (sel: string) => document.querySelector(sel) as HTMLElement;
 
+import { motion } from '../anim/motion';
+
+let primaSchermata = true;
+
+/** cambia schermata subito; poi una tendina nei colori sociali si alza e la scopre */
 export function mostra(id: string) {
   document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('attiva', s.id === id));
   const s = document.getElementById(id);
   if (s?.classList.contains('scroll')) s.scrollTop = 0;
+  const t = document.getElementById('tendina');
+  if (t && !motion.ridotte && !primaSchermata) {
+    t.classList.remove('via');
+    void t.offsetWidth;
+    t.classList.add('via');
+  }
+  primaSchermata = false;
 }
 
 /** escape per inserire testi in innerHTML */

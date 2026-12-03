@@ -167,6 +167,78 @@ export const sovraimpressioni = {
   recuperoSotto: "+5' di recupero (per loro)",
   tempoRecupero: "+5' (loro)",
   hint: 'Tocca un compagno per passare · Trascina verso la porta per tirare',
+  erroreSistema: 'errore di sistema?',
+};
+
+/**
+ * L'Aquila del CUS, la mascotte. Segnaposto: {giocatore}, {mister}.
+ * Stesso tono del resto: autoironia, mai battute su fisico, origini, genere o vita privata.
+ */
+export const aquila = {
+  /** schermata iniziale: si presenta e si scusa in anticipo */
+  presentazione: [
+    "Ciao! Sono l'Aquila del CUS Trento. Vi chiedo scusa in anticipo per lo 0-3.",
+    "Benvenuti! Sono la mascotte. Lo 0-3 non è colpa mia: c'era già quando sono arrivata.",
+    'Piacere, Aquila. Volo alto, segno poco. Come la squadra.',
+    'Prima che chiediate: sì, si parte da 0-3. No, non so perché. Scusate.',
+    "Sono l'Aquila del CUS. Porto fortuna. Più o meno. Soprattutto meno.",
+  ],
+  /** fischio d'inizio */
+  fischio: [
+    'Tranquilli, è solo 0-3.',
+    'Tranquilli, è solo 0-3. Ne abbiamo visti di peggiori.',
+    'Tranquilli, è solo 0-3. Respiriamo tutti insieme.',
+    'Tranquilli, è solo 0-3. Si riparte da qui!',
+  ],
+  /** gol subito: si copre gli occhi con le ali */
+  golSubito: [
+    'Non guardo. Non guardo!',
+    'Ditemi quando è finita.',
+    'Ho gli occhi chiusi: per me è ancora 0-3.',
+    'Bravi loro. Davvero. Che rabbia.',
+    'Questo lo chiamiamo "gol didattico".',
+  ],
+  /** tiki-taka a 5: tifo e saltelli */
+  tiki: [
+    'Tiki-taka! Cinque passaggi! Mamma, guarda!',
+    'Passaggio, passaggio, passaggio... TIRA!',
+    'La porta dorme: è il momento!',
+    'Cinque di fila! Chiamate il telegiornale!',
+  ],
+  /** gol del CUS: piange di gioia, perde piume, fa la ola da sola */
+  golCus: [
+    'GOOOL! Sto piangendo. Di gioia. Credo.',
+    "Abbiamo segnato! Perdo le piume dall'emozione!",
+    'Faccio la ola. Da sola. Non importa!',
+    'GOL! Qualcuno avvisi il tabellone.',
+    'Non ci credo! Pizzicatemi le penne!',
+  ],
+  /** imprevisto: commenta con il nome del giocatore coinvolto */
+  imprevisto: [
+    'Ehm... {giocatore}? Tutto bene?',
+    '{giocatore}, il campo è da questa parte!',
+    'Classico {giocatore}. Gli vogliamo bene lo stesso.',
+    'Me lo segno sul taccuino: {giocatore}, imprevisto numero tanti.',
+    'Niente paura: {giocatore} ha tutto sotto controllo. Credo.',
+    'Applausi per {giocatore}, che comunque ci ha provato.',
+  ],
+  /** fine partita: legge la scusa del mister con aria solenne */
+  fine: [
+    'Ehm ehm. Comunicato ufficiale di {mister}.',
+    'Silenzio, prego. Leggo le parole di {mister}.',
+    'Con la dovuta solennità, il pensiero di {mister}:',
+    'Mi sistemo le piume. Parla {mister}:',
+  ],
+  /** tocco sull'Aquila */
+  tocco: {
+    starnuto: ['Etciù! Scusate, sono allergica alle sconfitte.', 'Etciù! Sono le piume, giuro.'],
+    offesa: ['Ehi! Le penne non si toccano.', 'Hmpf. Non vi parlo più. Per due secondi.', 'Sono una mascotte seria, io.'],
+    svenuta: ['Ah... troppa emozione...', 'Un tocco così... non me lo aspettavo...'],
+  },
+  /** dopo 10 tocchi */
+  easterEgg: ["Dieci tocchi! Ecco il mio giro d'onore. Non ditelo al mister.", 'Hai trovato il giro segreto. Ora sai volare anche tu. Quasi.'],
+  /** timbro sul giornale del post-partita */
+  timbri: { sconfitta: 'SCONFITTA', pareggio: 'PAREGGIO', vittoria: 'VITTORIA?!' },
 };
 
 /** schermate fuori dal campo */
@@ -357,6 +429,7 @@ export interface AchievementDef {
 }
 
 export const achievements: AchievementDef[] = [
+  { id: 'aquila', titolo: "Giro d'onore", descrizione: "Tocca l'Aquila 10 volte di fila.", segreto: true },
   { id: 'primo_sorriso', titolo: 'Primo sorriso stagionale', descrizione: 'Segna il tuo primo gol.' },
   { id: 'tiki_completo', titolo: 'Tiki-taka completo', descrizione: 'Riempi il tiki-taka-metro.' },
   { id: 'porta_ferma', titolo: 'Ho visto la porta ferma', descrizione: 'Tira quando la porta è stordita.' },

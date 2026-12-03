@@ -13,7 +13,7 @@
     <!-- schermata iniziale -->
     <section id="s-titolo" class="screen attiva">
       <div class="titolo-wrap">
-        <span class="avatar logo-grande"><img src="./assets/cus/logo.webp" alt="Logo CUS Trento C5" width="84" height="59" /></span>
+        <div class="slot-aquila" id="slot-titolo"></div>
         <p class="eyebrow">CUS Trento C5 · Serie B 2026/27</p>
         <h1 class="titolo">Si riparte<br /><span>dallo 0-3</span></h1>
         <p class="sotto" id="sottotitolo"></p>
@@ -58,6 +58,11 @@
           <span id="avv-nome">Avversario</span>
         </div>
         <button class="b-muto mini" aria-label="Audio"></button>
+        <span class="tb-errore" id="tb-errore"></span>
+        <svg class="crepa" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+          <path class="c1" d="M300,0 L292,14 L301,22 L288,38 L296,46 L290,60 M292,14 L276,18 M288,38 L272,44" />
+          <path class="c2" d="M96,0 L104,12 L94,24 L108,34 L98,48 L104,60 M94,24 L80,28 M108,34 L124,40 M200,60 L206,50 L198,42 L210,36" />
+        </svg>
       </div>
       <div class="tiki" id="tiki">
         <span class="tiki-label">Tiki-taka-metro</span>
@@ -67,6 +72,7 @@
         <canvas id="campo"></canvas>
         <div class="hint" id="hint"></div>
         <div class="festa" id="festa"></div>
+        <div class="slot-aquila" id="slot-gioco"></div>
       </div>
       <div class="cronaca" id="cronaca"></div>
     </section>
@@ -96,6 +102,7 @@
       </div>
     </section>
 
+    <div id="tendina" class="tendina" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
   <script type="module" src="./src/main.ts"></script>

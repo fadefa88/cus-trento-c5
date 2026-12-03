@@ -129,7 +129,6 @@ h1 { line-height: 0.86; }
 #s-titolo .eyebrow { background: rgba(9, 9, 11, 0.35); border: 1px solid rgba(255, 255, 255, 0.2); }
 #s-titolo .footer { color: rgba(255, 255, 255, 0.55); }
 .titolo-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 16px; }
-.logo-grande { width: 112px; height: 112px; border-radius: 30px; }
 .titolo { font-size: clamp(58px, 18vw, 92px); color: #fff; }
 .titolo span { color: #fca5a5; }
 .sotto { margin: 0; color: rgba(255, 255, 255, 0.74); max-width: 30ch; line-height: 1.45; }
@@ -180,11 +179,40 @@ h1 { line-height: 0.86; }
 .tb-centro { text-align: center; }
 .tb-score { font-family: var(--font-display); font-weight: 600; font-size: 34px; line-height: 1; display: flex; gap: 6px; justify-content: center; }
 .tb-score i { font-style: normal; color: var(--red2); }
-.tb-score span.flash { animation: flash 0.5s ease 3; }
+/* cifre a paletta */
+.tb-score span {
+  position: relative; display: inline-block; min-width: 1.15ch; padding: 2px 5px 0; border-radius: 6px; text-align: center;
+  background: linear-gradient(#1f1f23 50%, #141417 50%); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+.tb-score span::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0, 0, 0, 0.7); }
+.tb-score span.flip { animation: paletta 0.32s cubic-bezier(.5, 0, .5, 1); }
+@keyframes paletta {
+  0% { transform: perspective(160px) rotateX(0); }
+  50% { transform: perspective(160px) rotateX(-90deg); color: var(--gold); }
+  100% { transform: perspective(160px) rotateX(0); color: var(--gold); }
+}
+/* sfarfallio quando segna il CUS: errore di sistema? */
+.tb-errore {
+  position: absolute; left: 50%; bottom: -1px; transform: translate(-50%, 100%); z-index: 3; padding: 2px 8px; border-radius: 0 0 8px 8px;
+  background: var(--gold); color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: 0.08em;
+  text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none;
+}
+.tabellone.sfarfalla .tb-centro { animation: sfarfalla 1.4s steps(1) both; }
+.tabellone.sfarfalla .tb-errore { animation: errore-tab 2.2s ease both; }
+@keyframes sfarfalla {
+  0%, 12%, 30%, 52%, 70% { opacity: 1; filter: none; }
+  6%, 22%, 44%, 62% { opacity: 0.15; filter: hue-rotate(90deg); }
+  36% { opacity: 1; transform: translateX(2px) skewX(-6deg); }
+  100% { opacity: 1; }
+}
+@keyframes errore-tab { 0%, 100% { opacity: 0; } 10%, 80% { opacity: 1; } }
+/* il tabellone si incrina sul passivo pesante */
+.crepa { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.crepa path { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.6; stroke-linejoin: bevel; opacity: 0; stroke-dasharray: 220; stroke-dashoffset: 220; transition: opacity 0.2s, stroke-dashoffset 0.6s ease-out; }
+.tabellone.crepa-1 .crepa .c1, .tabellone.crepa-2 .crepa .c2 { opacity: 1; stroke-dashoffset: 0; }
 .tb-tempo { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--gold); letter-spacing: 0.08em; }
 .tb-tempo.recupero { color: var(--red2); }
 .b-muto.mini { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: transparent; border: 0; color: #fff; font-size: 18px; width: 34px; height: 34px; }
-@keyframes flash { 50% { color: var(--gold); transform: scale(1.25); } }
 
 .tiki { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #111113; color: #fff; }
 .tiki-label { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
@@ -299,3 +327,106 @@ h1 { line-height: 0.86; }
 }
 .toast.on { transform: translate(-50%, 0); }
 .toast b, .toast i { color: var(--gold); }
+
+/* ================= M4: animazioni ================= */
+
+/* tendina nei colori sociali al cambio schermata (copre subito, poi si alza) */
+.tendina { position: absolute; inset: 0; z-index: 45; display: flex; pointer-events: none; visibility: hidden; }
+.tendina i { flex: 1; background: var(--red); }
+.tendina i:nth-child(2n) { background: var(--ink); }
+.tendina i:nth-child(3) { background: #fff; }
+.tendina.via { visibility: visible; }
+.tendina.via i { animation: tendina 0.34s cubic-bezier(.7, 0, .3, 1) both; }
+.tendina.via i:nth-child(2) { animation-delay: 0.03s; }
+.tendina.via i:nth-child(3) { animation-delay: 0.06s; }
+.tendina.via i:nth-child(4) { animation-delay: 0.09s; }
+.tendina.via i:nth-child(5) { animation-delay: 0.12s; }
+@keyframes tendina { from { transform: translateY(0); } to { transform: translateY(-101%); } }
+
+/* pulsanti che rimbalzano */
+.screen.attiva .btn { animation: btn-in 0.55s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+.screen.attiva .riga-btn .btn:nth-child(2), .screen.attiva .post-azioni .btn:nth-child(2) { animation-delay: 0.08s; }
+@keyframes btn-in { from { transform: scale(0.6) translateY(14px); opacity: 0; } }
+.btn:active { transform: scale(0.92); transition: transform 0.06s; }
+#s-titolo.attiva #b-gioca { animation: btn-in 0.55s 0.5s cubic-bezier(.34, 1.56, .64, 1) backwards, saltello 2.6s 1.6s ease-in-out infinite; }
+@keyframes saltello { 0%, 70%, 100% { transform: translateY(0) scale(1); } 78% { transform: translateY(-7px) scale(1.04, 0.96); } 86% { transform: translateY(0) scale(0.97, 1.03); } }
+#s-titolo.attiva .titolo { animation: titolo-in 0.7s 0.25s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes titolo-in { from { transform: scale(0.4) rotate(-6deg); opacity: 0; } }
+.screen.attiva .q-card { animation: btn-in 0.45s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+
+/* ---------- Aquila ---------- */
+.slot-aquila { position: relative; }
+.aquila-box { display: flex; align-items: center; gap: 8px; }
+.aquila { position: relative; flex: none; width: 110px; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.aquila svg { display: block; width: 100%; height: auto; overflow: visible; }
+.aquila-fumetto {
+  position: relative; flex: 1 1 auto; min-width: 0; max-width: 230px; background: #fff; color: var(--ink); border-radius: 18px; padding: 10px 13px;
+  font-size: 14px; line-height: 1.3; box-shadow: 0 12px 30px rgba(9, 9, 11, 0.22); border: 1px solid var(--line);
+  opacity: 0; transform: scale(0.6); transform-origin: left center; transition: opacity 0.15s, transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
+  pointer-events: none; text-align: left;
+}
+.aquila-fumetto::before {
+  content: ''; position: absolute; left: -7px; top: 50%; width: 14px; height: 14px; background: #fff; transform: translateY(-50%) rotate(45deg);
+  border-left: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.aquila-fumetto.on { opacity: 1; transform: scale(1); }
+.aq-piuma {
+  position: absolute; top: 30%; width: 10px; height: 18px; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; background: #fff;
+  border: 1.5px solid #1a2f4b; pointer-events: none; animation: piuma 1.6s ease-out forwards;
+}
+@keyframes piuma {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--dx), 90px) rotate(var(--r)); opacity: 0; }
+}
+/* schermata iniziale */
+#slot-titolo { width: 100%; max-width: 360px; min-height: 120px; }
+.aquila-box[data-v='titolo'] .aquila { width: 112px; }
+.aquila-box[data-v='titolo'] .aquila-fumetto { font-size: 14.5px; }
+/* in partita: piccola, a bordo campo in basso a sinistra, sopra il suggerimento */
+#slot-gioco { position: absolute; left: 2px; bottom: 44px; width: calc(100% - 4px); pointer-events: none; z-index: 4; }
+.aquila-box[data-v='gioco'] .aquila { width: 58px; pointer-events: auto; }
+.aquila-box[data-v='gioco'] .aquila-fumetto {
+  position: absolute; left: 6px; bottom: calc(100% + 8px); width: max-content; max-width: 175px; font-size: 13px; padding: 8px 11px;
+  transform-origin: left bottom; background: rgba(255, 255, 255, 0.94);
+}
+.aquila-box[data-v='gioco'] .aquila-fumetto::before { left: 20px; top: auto; bottom: -7px; transform: rotate(-45deg); }
+/* post-partita: legge la scusa del mister */
+#slot-post { margin: 4px 0 10px; }
+.aquila-box[data-v='post'] .aquila { width: 78px; }
+.aquila-box[data-v='post'] .aquila-fumetto { font-size: 14px; max-width: none; }
+
+/* ---------- post-partita ---------- */
+#s-post.attiva .giornale { animation: giornale-in 1s cubic-bezier(.15, .85, .35, 1.05) both; }
+@keyframes giornale-in {
+  0% { transform: rotate(-1080deg) scale(0.04); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: rotate(0) scale(1); }
+}
+#s-post.attiva .giornale ~ .card, #s-post.attiva .giornale ~ .btn, #s-post.attiva .giornale ~ .riga-btn { animation: sale 0.5s 0.9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes sale { from { transform: translateY(30px); opacity: 0; } }
+.giornale .card-pad { position: relative; }
+.timbro {
+  position: absolute; right: 14px; top: 12px; z-index: 2; padding: 4px 10px; border: 4px solid var(--red); border-radius: 8px;
+  color: var(--red); font-family: var(--font-display); font-weight: 600; font-size: 30px; letter-spacing: 0.06em; line-height: 1;
+  transform: rotate(-14deg); opacity: 0.85; mix-blend-mode: multiply; pointer-events: none;
+}
+.timbro.vinta { color: #15803d; border-color: #15803d; }
+#s-post.attiva .timbro { animation: timbro 0.32s 1s cubic-bezier(.55, 0, .9, .4) both; }
+@keyframes timbro {
+  from { transform: rotate(-30deg) scale(4); opacity: 0; }
+  to { transform: rotate(-14deg) scale(1); opacity: 0.85; }
+}
+#s-post.attiva .giornale .card-pad { animation: botta 0.3s 1.3s ease-out; }
+@keyframes botta { 30% { transform: translateY(3px); } 60% { transform: translateY(-1px); } }
+/* pagelle a macchina: lo spazio è già riservato, il testo si scopre */
+.tw { position: relative; }
+.tw-ombra { visibility: hidden; }
+.tw-testo { position: absolute; left: 0; top: 0; right: 0; }
+#post.salta *, #post.salta { animation: none !important; }
+
+/* ---------- animazioni ridotte (config o prefers-reduced-motion) ---------- */
+.ridotte *, .ridotte *::before, .ridotte *::after {
+  animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+.ridotte .tendina { display: none; }

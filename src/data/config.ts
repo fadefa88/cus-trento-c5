@@ -61,6 +61,12 @@ export const config = {
    */
   avversarie: [] as string[],
 
+  /**
+   * Animazioni: 'piene' oppure 'ridotte' (niente shake, flash, ralenti, tendine e coriandoli).
+   * Se il telefono chiede "riduci movimento" (prefers-reduced-motion) diventano comunque ridotte.
+   */
+  animazioni: 'piene' as 'piene' | 'ridotte',
+
   /** durata di una partita, in secondi */
   durataPartita: 90,
 };

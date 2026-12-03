@@ -38,6 +38,31 @@ Non serve configurare il server: sono solo file statici.
 - Partita da 90 secondi contro una squadra della Serie B sorteggiata a caso (mai la stessa due volte di fila).
   Finita la partita, "Gioca ancora" ne fa partire subito un'altra. La porta è più furba contro le squadre più in alto nella classifica reale.
 
+## L'Aquila e le animazioni
+
+- **L'Aquila del CUS** (`src/ui/aquila.ts`): SVG a parti separate (ali, corpo con la fascia "CUS TRENTO C5",
+  testa, sopracciglia, occhi con palpebre, becco in due pezzi) ridisegnato a mano dal logo.
+  Le ali non sono nel logo: sono un'aggiunta nello stesso stile. Con il logo in vettoriale (SVG) si può
+  rendere ancora più fedele.
+  Respira, sbatte le ciglia, gira la testa verso la palla, apre il becco a ogni lettera con una voce
+  sintetizzata (un verso per lettera, stile animaletti parlanti). Parla nella schermata iniziale, al fischio
+  d'inizio, sui gol (subiti e fatti), sul tiki-taka a 5, sugli imprevisti e nel post-partita, dove legge la
+  scusa del mister. Toccala: starnutisce, si offende o sviene. Dopo 10 tocchi c'è una sorpresa.
+  Le battute sono in `testi.ts` → `aquila`.
+- **Partita** (`src/game/render.ts`): corsa con squash & stretch, esultanza diversa per ogni giocatore,
+  mani nei capelli dopo un gol subito, sudore e fiatone che crescono col passare del tempo, porta che va
+  in ansia, sfotte e quando è stordita dorme (stelline e uccellini), palla con scia, rimbalzi e faccina
+  spaventata nei tiri forti, 3 spettatori (bandiera, popcorn, uno che dorme) e la folla che compare
+  solo sui gol del CUS, shake sui gol, flash sul tiro, ralenti di mezzo secondo sui pali.
+  Gli effetti non usano il random della partita: le regole e il bilanciamento non cambiano
+  (`npm run sim` dà gli stessi numeri di prima).
+- **Tabellone**: cifre a paletta, sfarfallio con "errore di sistema?" quando segna il CUS, crepe sul passivo pesante.
+- **Schermate**: tendina nei colori sociali a ogni cambio, pulsanti che rimbalzano, giornale che arriva roteando,
+  timbro (SCONFITTA / PAREGGIO / VITTORIA?!), pagelle scritte a macchina. Un tocco salta le animazioni.
+- **Animazioni ridotte**: `animazioni: 'ridotte'` in `config.ts`, oppure automatiche se il telefono ha
+  "riduci movimento" attivo. Niente shake, flash, ralenti, tendine e coriandoli; testi mostrati subito.
+- In sviluppo, dalla console: `__cus.forzaRidotte(true)` per provarle, `__cus.gioco.frameMs` per i tempi dei frame.
+
 ## Aggiornare i dati
 
 ### Rosa, mister, risultati: `src/data/cus.json`
@@ -64,6 +89,7 @@ tic: [...],                         // elenco dei tic (descrizione, fumetto, rig
 ticPersonalizzati: { 'davide-filippi': 'treno' },  // tic fisso per un giocatore; gli altri sono a caso
 quintettoIniziale: [...],           // quintetto proposto la prima volta
 avversarie: [],                     // vuoto = tutta la Serie B; oppure solo alcune: ['Trento', 'Elmas']
+animazioni: 'piene',               // oppure 'ridotte'
 durataPartita: 90,
 ```
 
@@ -111,7 +137,9 @@ src/
   game/render.ts       disegno su canvas
   game/rng.ts          random con seme
   ui/gioco.ts          schermata di gioco, input touch/mouse, tabellone, cronaca
-  ui/schermate.ts      quintetto, dopo partita, achievement, condivisione
+  ui/schermate.ts      quintetto, dopo partita (con animazioni), achievement, condivisione
+  ui/aquila.ts         la mascotte: SVG animato, fumetti, voce, reazioni al tocco
+  anim/motion.ts       animazioni piene/ridotte ed easing (back, elastic, molla)
   sessione.ts          sorteggio avversaria, Dignitometro, pagelle, testi post-partita
   audio.ts             fischio, pallone, pubblico di 3 persone (WebAudio)
   storage.ts           record e achievement in localStorage (sempre in try/catch)

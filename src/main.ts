@@ -12,6 +12,8 @@ import { audio } from './audio';
 import { leggi, scrivi } from './storage';
 import { Sessione } from './sessione';
 import { sblocca, listaAchievement, schermataQuintetto, schermataErrore, schermataPost } from './ui/schermate';
+import { aquila } from './ui/aquila';
+import { forzaRidotte } from './anim/motion';
 
 const rng = makeRng();
 let rosa: Giocatore[] = costruisciRosa(rng);
@@ -26,6 +28,8 @@ document.querySelectorAll('.footer').forEach((f) => (f.textContent = footer));
 $('#sottotitolo').textContent = interfaccia.sottotitolo;
 
 const gioco = new SchermataGioco(logo);
+aquila.onEasterEgg = () => ach('aquila');
+let primaVolta = true;
 
 // ---------- audio ----------
 function aggiornaMuto() {
@@ -54,6 +58,11 @@ function titolo() {
     ? `<div class="metric"><b>${r.miglioreDignita}</b><small>Record dignità</small></div><div class="metric"><b>${r.partiteGiocate}</b><small>Partite</small></div><div class="metric"><b>${n}/${achievements.length}</b><small>Achievement</small></div>`
     : '';
   mostra('s-titolo');
+  aquila.monta($('#slot-titolo'), 'titolo');
+  if (primaVolta) aquila.vola();
+  // si presenta (la voce parte solo dopo il primo tocco: prima il browser tiene l'audio bloccato)
+  setTimeout(() => aquila.presentati(), primaVolta ? 1100 : 250);
+  primaVolta = false;
 }
 
 $('#b-gioca').addEventListener('click', () => {
@@ -87,6 +96,7 @@ function gioca() {
     {
       onEvento: (e) => {
         if (e.tipo === 'suono') audio.play(e.id);
+        if (e.tipo === 'fx' && e.id === 'palo') audio.play('palo');
         if (e.tipo === 'achievement') ach(e.id);
       },
       onFine: (m) => {
@@ -139,4 +149,4 @@ function dopoPartita(m: Partita) {
 titolo();
 
 // solo in sviluppo: accesso per i test dal browser
-if (import.meta.env.DEV) (window as unknown as { __cus: unknown }).__cus = { gioco, sessione, esc };
+if (import.meta.env.DEV) (window as unknown as { __cus: unknown }).__cus = { gioco, sessione, esc, aquila, forzaRidotte };
