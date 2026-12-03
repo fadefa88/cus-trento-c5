@@ -4,7 +4,7 @@
 import type { Giocatore } from '../data/roster';
 import { mister } from '../data/roster';
 import {
-  imprevisti, gagContropiede, parateMiracolo, schivate as testiSchivate, cronaca, fill,
+  imprevisti, gagContropiede, parateMiracolo, schivate as testiSchivate, cronaca, fumetti, fill,
   type Imprevisto, type GagContropiede, type AnimContropiede,
 } from '../data/testi';
 import { Porta, SCHIVATE_PER_LIVELLO, clamp, type SchivataId } from './goal';
@@ -350,7 +350,7 @@ export class Partita {
     this.palla.volo = { tipo: 'tiro', sx, sy, ex: sx + nx * vel * dur, ey: sy + ny * vel * dur, t: 0, dur, target: null, intercetto: null, cane: false, vx: nx * vel, vy: ny * vel };
     this.tiki = this.porta.stordita > 0 ? this.tiki : 0;
     this.emit({ tipo: 'suono', id: 'calcio' });
-    if (o.g?.tic.id === 'esulta') this.fumetto(o, 'GOOOL!');
+    if (o.g?.tic.id === 'esulta') this.fumetto(o, fumetti.esultaPresto);
 
     if (this.porta.stordita > 0) {
       this.stat.tiriPortaFerma++;
@@ -385,7 +385,9 @@ export class Partita {
     if (this.fase === 'finita') return;
 
     const prevD = Math.hypot((this.palla.owner?.x ?? this.palla.x) - this.porta.s.x, this.palla.owner?.y ?? this.palla.y);
+    const eraStordita = this.porta.stordita > 0;
     this.porta.update(dt, prevD, this.palla.x, this.livello);
+    if (eraStordita && this.porta.stordita <= 0) this.tiki = 0; // finito lo stordimento, il metro riparte da zero
 
     if (this.fase === 'scena' && this.scena) {
       this.aggiornaScena(dt);
@@ -536,7 +538,7 @@ export class Partita {
       const d = Math.hypot(presser.x - p.x, presser.y - p.y);
       if (d < 0.95) this.pressione += dt;
       else this.pressione = Math.max(0, this.pressione - dt * 0.5);
-      const soglia = (p.portiere ? 0.9 : 0.62) - 0.04 * this.livello + (p.cono > 0 ? -0.3 : 0);
+      const soglia = (p.portiere ? 1.4 : 1.05) - 0.06 * this.livello + (p.cono > 0 ? -0.3 : 0);
       if (this.pressione > soglia) {
         this.pressione = 0;
         this.say(fill(this.rng.pick(cronaca.palloneRubato), this.nomi(p)), 'male');
@@ -589,7 +591,7 @@ export class Partita {
       b.z = 0;
       b.volo = null;
       if (v.cane) {
-        this.say('Il cane intercetta! Poi la restituisce. È dei nostri.', 'imprevisto');
+        this.say(cronaca.caneIntercetta, 'imprevisto');
         this.emit({ tipo: 'suono', id: 'cane' });
         const t = v.target && v.target.fuori <= 0 ? v.target : this.attivi('cus')[0];
         this.daiPalla(t);
@@ -616,7 +618,7 @@ export class Partita {
   private ricevuto(t: Omino) {
     const da = this.ultimoPassatore;
     this.daiPalla(t);
-    this.grazia = 0.35;
+    this.grazia = 0.55;
     this.pressione = 0;
     this.stat.passaggiRiusciti++;
     if (da?.g) this.stat.perGiocatore[da.g.id].passaggi++;
@@ -669,8 +671,8 @@ export class Partita {
       this.golCus(tir);
       return;
     }
-    if (esito === 'respinta') this.say('Respinta della porta. Si è parata da sola.', 'male');
-    else if (esito === 'nascosta') this.say('Para il portiere, con la porta nascosta dietro.', 'male');
+    if (esito === 'respinta') this.say(cronaca.respintaPorta, 'male');
+    else if (esito === 'nascosta') this.say(cronaca.portaNascosta, 'male');
     else this.say(fill(this.rng.pick(cronaca.tiroFuori), this.nomi(tir)), 'male');
     this.tiroFallito('fuori');
   }
@@ -725,14 +727,13 @@ export class Partita {
   private aggiornaScena(dt: number) {
     const sc = this.scena!;
     sc.t += dt;
+    this.tempo -= dt; // il cronometro non si ferma mai: la partita dura 90 secondi veri
     switch (sc.tipo) {
       case 'calcio_inizio':
-        if (sc.dur < 1) this.tempo -= dt; // solo il primo fischio ferma il cronometro
         this.muoviPalla(dt);
         if (sc.t >= sc.dur) this.riprendi();
         break;
       case 'palla_ferma':
-        this.tempo -= dt;
         if (sc.t >= sc.dur) {
           if (sc.contropiede) {
             this.avviaContropiede(this.loro[0], null, false);
@@ -747,7 +748,6 @@ export class Partita {
         }
         break;
       case 'contropiede':
-        this.tempo -= dt; // il cronometro corre anche durante il contropiede
         this.animaContropiede(sc, dt);
         if (sc.t >= sc.dur) this.fineContropiede(sc);
         break;
@@ -796,7 +796,7 @@ export class Partita {
         const tx = anim === 'corsa' && sc.gag.testo.includes('uscita') ? 10 + (k > 0.4 ? 4 : 0) : 10;
         this.muoviVerso(o, tx, 38.6, 2.5, dt);
       } else if (anim === 'passeggiata') {
-        o.fumetto = o.fumetto ?? (this.rng.chance(0.01) ? { testo: '…', t: 1 } : null);
+        o.fumetto = o.fumetto ?? (this.rng.chance(0.01) ? { testo: fumetti.guarda, t: 1 } : null);
       } else this.muoviVerso(o, o.x, Math.min(36, o.y + 2), 1.8, dt);
     }
     // gli altri avversari accompagnano
@@ -944,15 +944,15 @@ export class Partita {
     switch (imp.effetto) {
       case 'esce':
         chi.fuori = 15;
-        this.fumetto(chi, '📚 scusate!');
+        this.fumetto(chi, fumetti.esce);
         break;
       case 'fermo':
         chi.fermo = 3.5;
-        this.fumetto(chi, chi.g?.tic.fumetto ?? '…', 3);
+        this.fumetto(chi, chi.g?.tic.fumetto ?? fumetti.guarda, 3);
         break;
       case 'vaga':
         chi.vaga = 5;
-        this.fumetto(chi, '🚆', 3);
+        this.fumetto(chi, fumetti.vaga, 3);
         break;
       case 'palla_persa':
         this.persa(ricevente, this.vicino(this.loro, ricevente.x, ricevente.y));

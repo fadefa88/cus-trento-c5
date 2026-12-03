@@ -1,6 +1,6 @@
 import type { Giocatore } from '../data/roster';
 import { divisa, mister, squadra } from '../data/roster';
-import { achievements, errore, condivisione, footer } from '../data/testi';
+import { achievements, errore, condivisione, footer, interfaccia as T } from '../data/testi';
 import type { EsitoPartita, Stagione } from '../stagione';
 import { leggi, scrivi } from '../storage';
 import { audio } from '../audio';
@@ -26,7 +26,7 @@ export function listaAchievement() {
     .map((a) => {
       const ok = !!s.achievement[a.id];
       const nascosto = a.segreto && !ok;
-      return `<li class="${ok ? 'ok' : ''}"><span class="ico">${ok ? '🏆' : nascosto ? '❔' : '🔒'}</span><div><b>${esc(nascosto ? '???' : a.titolo)}</b><span>${esc(nascosto ? 'Achievement segreto. Sembra impossibile.' : a.descrizione)}</span></div></li>`;
+      return `<li class="${ok ? 'ok' : ''}"><span class="ico">${ok ? '🏆' : nascosto ? '❔' : '🔒'}</span><div><b>${esc(nascosto ? '???' : a.titolo)}</b><span>${esc(nascosto ? T.achievementSegreto : a.descrizione)}</span></div></li>`;
     })
     .join('');
 }
@@ -86,7 +86,7 @@ export function schermataQuintetto(rosa: Giocatore[], iniziale: string[], onOk: 
       const b = document.createElement('button');
       b.className = 'q-card';
       b.dataset.id = g.id;
-      b.innerHTML = `<canvas></canvas><div><div class="n">${esc(g.numero)} ${esc(g.display)}</div><div class="r">${esc(g.soprannome ? 'Soprannome' : g.nome)} · ${esc(g.ruoloSito)}</div><div class="t">Tic: ${esc(g.tic.descrizione)}</div></div>`;
+      b.innerHTML = `<canvas></canvas><div><div class="n">${esc(g.numero)} ${esc(g.display)}</div><div class="r">${esc(g.soprannome ? 'Soprannome' : g.nomeSito)} · ${esc(g.ruoloSito)}</div><div class="t">Tic: ${esc(g.tic.descrizione)}</div></div>`;
       disegnaOmino(b.querySelector('canvas')!, g);
       b.addEventListener('click', () => {
         audio.sblocca();
@@ -95,7 +95,7 @@ export function schermataQuintetto(rosa: Giocatore[], iniziale: string[], onOk: 
           if (g.ruolo === 'portiere') {
             for (const id of [...sel]) if (rosa.find((x) => x.id === id)!.ruolo === 'portiere') sel.delete(id);
           } else if (movimento().length >= 4) {
-            toast('Massimo 4 di movimento: togline uno prima.');
+            toast(T.max4);
             return;
           }
           sel.add(g.id);
@@ -126,15 +126,15 @@ export function schermataQuintetto(rosa: Giocatore[], iniziale: string[], onOk: 
 // ---------- prepartita ----------
 export function schermataPrepartita(st: Stagione, q: Giocatore[], colore: string, onGioca: () => void, onCambia: () => void) {
   const av = st.avversaria;
-  const prec = av.precedenti[0];
+  const prec = av.precedenti[av.precedenti.length - 1];
   $('#pre').innerHTML = `
     <p class="kicker">Giornata ${st.giornata + 1} di 5 · ${esc(squadra.campoCasa)}</p>
     <div class="vs"><img src="${LOGO()}" alt="CUS Trento" /> CUS Trento <span style="color:var(--red)">vs</span>
       <span style="display:inline-flex;align-items:center;gap:6px"><span class="tb-avv-dot" style="background:${colore};border-color:var(--ink)"></span>${esc(av.nome)}</span></div>
-    <p class="meta">Si parte, come sempre, da 0-3. Porta avversaria: livello di furbizia ${'★'.repeat(av.difficolta + 1)}${'☆'.repeat(4 - av.difficolta)}</p>
-    ${prec ? `<p class="precedente">📎 Precedente reale in stagione: <b>${esc(prec.casa)} – ${esc(prec.trasferta)} ${esc(prec.risultato)}</b></p>` : ''}
+    <p class="meta">${esc(T.furbizia)}: ${'★'.repeat(av.difficolta + 1)}${'☆'.repeat(4 - av.difficolta)}</p>
+    ${prec ? `<p class="precedente">📎 ${esc(T.precedente)}: <b>${esc(prec.casa)} – ${esc(prec.trasferta)} ${esc(prec.risultato)}</b></p>` : ''}
     <div class="q-mini">${q.map((g) => `<span><b>${esc(g.numero)}</b>${esc(g.display)}</span>`).join('')}</div>
-    <p class="meta">In panchina: Mister ${esc(mister.completo)}</p>
+    <p class="meta">${esc(T.panchina)}${esc(mister.completo)}</p>
     <button class="btn btn-rosso" id="b-fischio">Fischio d'inizio</button>
     <button class="btn btn-ghost" id="b-cambia">Cambia quintetto</button>`;
   $('#b-fischio').onclick = () => {
@@ -162,10 +162,10 @@ export function schermataPost(e: EsitoPartita, nuovi: string[], ultima: boolean,
   const voto = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', ','));
   $('#post').innerHTML = `
     <article class="giornale">
-      <div class="testata"><b>Il Corriere dello 0-3</b><small>Giornata ${e.giornata} · edizione straordinaria</small></div>
+      <div class="testata"><b>${esc(T.testata)}</b><small>Giornata ${e.giornata} · ${esc(T.edizione)}</small></div>
       <h2>${esc(e.titolo)}</h2>
       <div class="risultato"><img src="${LOGO()}" alt="" /> CUS Trento <span class="s">${e.gf}-${e.gs}</span> ${esc(e.avversario)}</div>
-      <div class="marcatori">${e.marcatori.length ? 'Marcatori CUS: ' + esc(e.marcatori.join(', ')) : 'Marcatori CUS: nessuno (la porta era in pausa caffè)'} · si partiva da 0-3</div>
+      <div class="marcatori">${e.marcatori.length ? esc(T.marcatori + e.marcatori.join(', ')) : esc(T.marcatoriVuoto)}</div>
     </article>
     <section class="card">
       <p class="kicker">Dignitometro</p>
@@ -211,12 +211,12 @@ export function schermataFine(st: Stagione, onNuova: () => void) {
       <table class="classifica"><thead><tr><th>#</th><th>Squadra</th><th>G</th><th>GF</th><th>GS</th><th>Pt</th></tr></thead><tbody>
       ${cl.map((r, i) => `<tr class="${r.nome === 'CUS Trento' ? 'cus' : ''}"><td>${i + 1}</td><td>${esc(r.nome)}</td><td>${r.g}</td><td>${r.gf}</td><td>${r.gs}</td><td>${r.pt}</td></tr>`).join('')}
       </tbody></table>
-      <p class="dignita-voci">Classifica del gioco: le partite tra le altre squadre sono simulate.</p>
+      <p class="dignita-voci">${esc(T.classificaNota)}</p>
     </section>
     <section class="card">
       <h2 class="h-sezione">La stagione del CUS</h2>
       ${st.esiti.map((e) => `<div class="stat-riga"><span>G${e.giornata} · ${esc(e.avversario)}</span><b>${e.gf}-${e.gs}</b></div>`).join('')}
-      <div class="stat-riga"><span>Capocannoniere CUS</span><b>${cap ? `${esc(cap.g.display)} (${cap.gol})` : 'nessuno, ma con stile'}</b></div>
+      <div class="stat-riga"><span>Capocannoniere CUS</span><b>${cap ? `${esc(cap.g.display)} (${cap.gol})` : esc(T.capocannoniereVuoto)}</b></div>
       <div class="stat-riga"><span>Gol fatti / subiti</span><b>${gf} / ${gs}</b></div>
       <div class="stat-riga"><span>Dignità media</span><b>${media}/100</b></div>
       <div class="stat-riga"><span>Record personale (stagione)</span><b>${s.record.miglioreDignitaStagione}/100</b></div>
@@ -224,17 +224,23 @@ export function schermataFine(st: Stagione, onNuova: () => void) {
     </section>
     <button class="btn btn-rosso btn-full" id="b-nuova">Nuova stagione (si riparte dallo 0-3)</button>
     <p class="footer">${esc(footer)}</p>`;
+  // l'immagine si prepara subito: al tocco su Condividi deve essere già pronta,
+  // altrimenti sui telefoni l'attesa fa perdere il gesto dell'utente
+  immaginePronta = null;
+  immagineCondivisione(testo).catch(() => null);
   $('#b-share').onclick = () => condividi(testo);
   $('#b-nuova').onclick = onNuova;
   mostra('s-fine');
 }
+
+let immaginePronta: File | null = null;
 
 async function condividi(testo: string) {
   const url = location.href.split('#')[0];
   const completo = `${testo}\n${condivisione.coda}\n${url}`;
   try {
     if (navigator.share) {
-      const file = await immagineCondivisione(testo).catch(() => null);
+      const file = immaginePronta;
       const data: ShareData = { title: 'CUS Trento – Si riparte dallo 0-3', text: `${testo}\n${condivisione.coda}`, url };
       if (file && navigator.canShare?.({ files: [file] })) data.files = [file];
       await navigator.share(data);
@@ -245,7 +251,7 @@ async function condividi(testo: string) {
   }
   try {
     await navigator.clipboard.writeText(completo);
-    toast('Testo copiato: incollalo dove vuoi.');
+    toast(T.copiato);
   } catch {
     // ultimo tentativo: textarea temporanea
     const ta = document.createElement('textarea');
@@ -254,7 +260,7 @@ async function condividi(testo: string) {
     ta.select();
     try {
       document.execCommand('copy');
-      toast('Testo copiato: incollalo dove vuoi.');
+      toast(T.copiato);
     } catch {
       toast(esc(completo), 6000);
     }
@@ -263,7 +269,7 @@ async function condividi(testo: string) {
 }
 
 /** card PNG con il logo, per le app che accettano immagini */
-async function immagineCondivisione(testo: string): Promise<File> {
+export async function immagineCondivisione(testo: string): Promise<File> {
   const c = document.createElement('canvas');
   c.width = 1080;
   c.height = 1080;
@@ -295,5 +301,6 @@ async function immagineCondivisione(testo: string): Promise<File> {
   x.font = '600 40px "Barlow Condensed", sans-serif';
   x.fillText('CUS TRENTO C5 · SI RIPARTE DALLO 0-3', 540, 990);
   const blob: Blob = await new Promise((ok, ko) => c.toBlob((b) => (b ? ok(b) : ko()), 'image/png'));
-  return new File([blob], 'cus-trento-0-3.png', { type: 'image/png' });
+  immaginePronta = new File([blob], 'cus-trento-0-3.png', { type: 'image/png' });
+  return immaginePronta;
 }

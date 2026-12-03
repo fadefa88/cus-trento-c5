@@ -2,7 +2,7 @@
 import type { Partita } from './game/match';
 import type { Giocatore } from './data/roster';
 import { avversarieStagione, mister, squadra, classificaReale } from './data/roster';
-import { titoli, scuse, scuseVittoria, pagelle, condivisione, fill } from './data/testi';
+import { titoli, scuse, scuseVittoria, scusePareggio, pagelle, condivisione, fill } from './data/testi';
 import { Deck, type Rng } from './game/rng';
 
 /** colori neutri e generici per le avversarie (nessun riferimento a divise reali) */
@@ -76,7 +76,9 @@ export class Stagione {
     const migliore = quintetto.slice(1).reduce((a, b) => ((m.stat.perGiocatore[a.id].passaggi >= m.stat.perGiocatore[b.id].passaggi) ? a : b));
 
     let cat: keyof typeof titoli;
+    const pari = gf === gs;
     if (vinta) cat = 'vittoria';
+    else if (pari) cat = 'pareggioFinale';
     else if (m.stat.pareggio && this.rng.chance(0.6)) cat = 'pareggio';
     else if (gf > 0 && this.rng.chance(0.5)) cat = 'conGol';
     else if (gf === 0 && this.rng.chance(0.4)) cat = 'senzaGol';
@@ -87,10 +89,10 @@ export class Stagione {
       campo: squadra.campoCasa, passaggi: m.stat.passaggiRiusciti, dignita: d.totale,
     };
     const titolo = fill(this.titolo(cat), vars);
-    const scusa = vinta ? this.rng.pick(scuseVittoria) : this.deckScuse.draw(this.rng);
+    const scusa = vinta ? this.rng.pick(scuseVittoria) : pari ? this.rng.pick(scusePareggio) : this.deckScuse.draw(this.rng);
 
     const pag = this.pagelle(m, quintetto);
-    const prec = av.precedenti[0];
+    const prec = av.precedenti[av.precedenti.length - 1];
     const esito: EsitoPartita = {
       giornata: this.giornata + 1,
       avversario: av.nome,

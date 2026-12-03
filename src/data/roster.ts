@@ -12,6 +12,8 @@ export interface Giocatore {
   display: string;
   /** nome completo per i titoli a tutto schermo */
   completo: string;
+  /** nome esattamente come lo scrive il sito (Cognome Nome) */
+  nomeSito: string;
   numero: number;
   ruolo: Ruolo;
   ruoloSito: string;
@@ -47,7 +49,9 @@ export function costruisciRosa(rng: Rng): Giocatore[] {
       nome: nasc ? '' : p.nome,
       cognome: nasc ? sopr : p.cognome,
       display: nasc ? sopr : p.cognome,
-      completo: nasc ? sopr : `${p.nome} ${p.cognome}`,
+      // se la divisione nome/cognome è incerta si usa il nome come lo scrive il sito
+      completo: nasc ? sopr : 'divisioneNomeIncerta' in p && p.divisioneNomeIncerta ? p.nomeCompletoSito : `${p.nome} ${p.cognome}`,
+      nomeSito: nasc ? sopr : p.nomeCompletoSito,
       numero: p.numero,
       ruolo: p.ruolo as Ruolo,
       ruoloSito: p.ruoloSito,
@@ -57,10 +61,19 @@ export function costruisciRosa(rng: Rng): Giocatore[] {
   });
 }
 
+const norm = (x: string) => x.toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+/** stessa squadra anche se il sito la chiama in due modi (es. "Futsal Conegliano" / "Futsal Conegliano Montello") */
+const stessaSquadra = (a: string, b: string) => {
+  const x = norm(a), y = norm(b);
+  return x === y || x.includes(y) || y.includes(x);
+};
+
 export const avversarieStagione = config.stagione.map((nome, i) => {
-  const precedente = cus.risultati.filter(
-    (r) => (r.casa === nome || r.trasferta === nome) && 'risultato' in r && r.risultato,
-  ) as Array<(typeof cus.risultati)[number] & { risultato: string }>;
+  const precedente = cus.risultati.filter((r) => {
+    const avv = r.casa === 'CUS Trento' ? r.trasferta : r.casa;
+    return stessaSquadra(avv, nome) && 'risultato' in r && r.risultato;
+  }) as Array<(typeof cus.risultati)[number] & { risultato: string }>;
   return { nome, difficolta: i, precedenti: precedente };
 });
 

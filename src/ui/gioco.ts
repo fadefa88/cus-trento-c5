@@ -2,6 +2,7 @@
 import { Partita, type Evento, type ConfigPartita } from '../game/match';
 import { Renderer, type Trascinamento } from '../game/render';
 import { $ } from './dom';
+import { sovraimpressioni as S } from '../data/testi';
 
 export interface Hooks {
   onEvento?: (e: Evento, m: Partita) => void;
@@ -49,6 +50,8 @@ export class SchermataGioco {
     ($('#avv-dot') as HTMLElement).style.background = cfg.coloreAvv;
     $('#hint').classList.toggle('via', this.hintVisto);
     $('#festa').className = 'festa';
+    this.overlay = '';
+    $('#hint').textContent = S.hint;
     this.aggiornaTabellone(false);
     this.resize();
     this.last = performance.now();
@@ -120,28 +123,31 @@ export class SchermataGioco {
     const t = Math.max(0, Math.ceil(m.tempo));
     const tempo = $('#tempo');
     const rec = m.scena?.tipo === 'recupero' || (m.scena?.tipo === 'contropiede' && m.scena.recupero);
-    tempo.textContent = rec ? "+5' (loro)" : `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+    tempo.textContent = rec ? S.tempoRecupero : `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
     tempo.classList.toggle('recupero', rec);
     const segs = $('#tiki').querySelectorAll('i');
     segs.forEach((s, i) => s.classList.toggle('on', i < m.tiki));
     $('#tiki').classList.toggle('stordita', m.porta.stordita > 0);
-    const festa = $('#festa');
+    // scritta a tutto schermo: si ridisegna quando cambia il tipo di scena
     const sc = m.scena;
-    if (sc?.tipo === 'festa') {
-      if (!festa.classList.contains('on')) {
-        festa.className = 'festa on';
-        festa.innerHTML = `<small>GOL DI</small><strong></strong>`;
-        festa.querySelector('strong')!.textContent = sc.marcatore.completo;
+    const chiave = sc?.tipo === 'festa' ? `festa-${sc.marcatore.id}-${m.punteggio.cus}` : sc?.tipo === 'timeout' || sc?.tipo === 'recupero' ? sc.tipo : '';
+    if (chiave !== this.overlay) {
+      this.overlay = chiave;
+      const festa = $('#festa');
+      if (!chiave) festa.className = 'festa';
+      else {
+        festa.className = sc!.tipo === 'festa' ? 'festa on' : 'festa on mister';
+        festa.innerHTML = '<small></small><strong></strong>';
+        const [sopra, sotto] =
+          sc!.tipo === 'festa' ? [S.gol, sc!.marcatore.completo]
+          : sc!.tipo === 'timeout' ? [S.timeout, S.timeoutSotto]
+          : [S.recupero, S.recuperoSotto];
+        festa.querySelector('small')!.textContent = sopra;
+        festa.querySelector('strong')!.textContent = sotto;
       }
-    } else if (sc?.tipo === 'timeout' || sc?.tipo === 'recupero') {
-      if (!festa.classList.contains('on')) {
-        festa.className = 'festa on mister';
-        festa.innerHTML = `<small></small><strong></strong>`;
-        festa.querySelector('small')!.textContent = sc.tipo === 'timeout' ? 'TIME-OUT' : 'PAREGGIO!';
-        festa.querySelector('strong')!.textContent = sc.tipo === 'timeout' ? 'Parla il mister' : "+5' di recupero (per loro)";
-      }
-    } else if (festa.classList.contains('on')) festa.className = 'festa';
+    }
   }
+  private overlay = '';
 
   // ---------- input ----------
   private pos(e: PointerEvent) {

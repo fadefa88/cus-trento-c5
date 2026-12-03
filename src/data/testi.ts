@@ -108,12 +108,15 @@ export const schivate: Record<string, string[]> = {
   tuffo: ['La porta si tuffa e para da sola.', 'La porta si tuffa. Il loro portiere applaude.'],
   teletrasporto: ['La porta si teletrasporta dall\'altra parte.', 'La porta sparisce e ricompare altrove. Magia, o regolamento.'],
   svenuta: ['La porta finge uno svenimento. L\'arbitro lascia correre.', 'La porta si sdraia. Il pallone le passa sopra.'],
-  nascosta: ['La porta si nasconde dietro il portiere.', 'La porta si fa piccola dietro al portiere. Che è grande.'],
+  nascosta: ['La porta si nasconde dietro il portiere.', 'La porta si fa piccola dietro al portiere. Tattica difensiva raffinata.'],
   paralizzata: ['La porta resta paralizzata dalla paura!', 'La porta si blocca: non se l\'aspettava.'],
 };
 
 export const cronaca = {
   inizio: 'Si riparte dal consueto 0-3.',
+  caneIntercetta: 'Il cane intercetta! Poi la restituisce. È dei nostri.',
+  respintaPorta: 'Respinta della porta. Si è parata da sola.',
+  portaNascosta: 'Para il portiere, con la porta nascosta dietro.',
   stordita: 'TIKI-TAKA! La porta è stordita: ferma 2 secondi!',
   passaggioIntercettato: [
     'Passaggio intercettato. Linea di passaggio letta da loro, non da noi.',
@@ -145,6 +148,42 @@ export const cronaca = {
   gol: ['GOOOOL! {marcatore}! Non è un errore di stampa!', 'GOL DI {marcatore}! Il palazzetto (3 persone) esplode!', 'RETE DEL CUS! {marcatore}! Qualcuno avverta la segreteria!'],
   tabelloneSbaglia: 'Il tabellone assegna il gol agli altri. Per abitudine.',
   tabelloneCorregge: 'Il tabellone corregge. Controvoglia.',
+};
+
+/** fumetti sopra gli omini (oltre a quelli dei tic in config.ts) */
+export const fumetti = {
+  esultaPresto: 'GOOOL! (forse)',
+  guarda: '…',
+  esce: '📚 scusate!',
+  vaga: '🚆 il treno!',
+};
+
+/** scritte a tutto schermo durante la partita */
+export const sovraimpressioni = {
+  gol: 'GOL DI',
+  timeout: 'TIME-OUT',
+  timeoutSotto: 'Parla il mister',
+  recupero: 'PAREGGIO!',
+  recuperoSotto: "+5' di recupero (per loro)",
+  tempoRecupero: "+5' (loro)",
+  hint: 'Tocca un compagno per passare · Trascina verso la porta per tirare',
+};
+
+/** schermate fuori dal campo */
+export const interfaccia = {
+  sottotitolo: 'Stagione 2026/27. Cinque partite. Una porta che scappa.',
+  testata: 'Il Corriere dello 0-3',
+  edizione: 'edizione straordinaria',
+  marcatoriVuoto: 'Marcatori CUS: nessuno (la porta era in pausa caffè)',
+  marcatori: 'Marcatori CUS: ',
+  furbizia: 'Furbizia della porta avversaria',
+  precedente: 'Precedente reale in stagione',
+  panchina: 'In panchina: Mister ',
+  classificaNota: 'Classifica del gioco: le partite tra le altre squadre sono simulate.',
+  capocannoniereVuoto: 'nessuno, ma con stile',
+  copiato: 'Testo copiato: incollalo dove vuoi.',
+  achievementSegreto: 'Achievement segreto. Sembra impossibile.',
+  max4: 'Massimo 4 di movimento: togline uno prima.',
 };
 
 /** titoli di giornale satirici dopo la partita (almeno 40 in totale) */
@@ -192,6 +231,10 @@ export const titoli = {
     'Nessun gol, ma {passaggi} passaggi riusciti: è un record? Chiediamo',
     'Il CUS non segna: la porta era impegnata altrove, a prendere un caffè',
   ],
+  pareggioFinale: [
+    'Pareggio {gf}-{gs}! Il recupero per loro non è bastato: incredulità al {campo}',
+    '{gf}-{gs}: il CUS non perde. La segreteria verifica il regolamento',
+  ],
   pareggio: [
     'PAREGGIO! Poi il recupero. Poi la realtà',
     'Il CUS pareggia e l\'arbitro concede 5 minuti agli altri: "Era giusto così"',
@@ -231,6 +274,11 @@ export const scuse = [
   'Ai ragazzi ho detto: testa alta. Così si vede meglio il tabellone.',
   'Questa sconfitta ci servirà. Ne abbiamo già una collezione, ma questa ci servirà.',
   'Domani tutti in palestra. Prima però la lezione delle 8:30.',
+];
+
+export const scusePareggio = [
+  'Un punto. Non so cosa farne, ma lo teniamo stretto.',
+  'Pareggio. Lo avevamo preparato così, ma per sicurezza avevo scritto anche le scuse.',
 ];
 
 export const scuseVittoria = [

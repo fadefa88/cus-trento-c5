@@ -13,6 +13,7 @@ npm run dev        # server di sviluppo: http://localhost:5173
 npm run build      # build statica in dist/
 npm run preview    # prova la build in locale
 npm run sim        # simula 300 partite headless: durata, risultati, schivate (bilanciamento)
+LENTO=1 npm run sim  # come sopra, con un giocatore lento e distratto
 ```
 
 Per provare il layout da telefono durante lo sviluppo apri `http://localhost:5173/dev/frame380.html`:
@@ -69,9 +70,11 @@ mai aspetto fisico, origini, genere o vita privata.
 
 ### Testi: `src/data/testi.ts`
 
-Tutti i testi sono qui: imprevisti (33, ognuno con il suo effetto sul gioco), gag dei contropiedi (13),
-battute del cronista e del mister, titoli di giornale (40), scuse del mister (26), pagelle, achievement,
-testi di condivisione e footer.
+Tutti i testi del gioco sono qui: imprevisti (33, ognuno con il suo effetto sul gioco), gag dei contropiedi (13),
+battute del cronista e del mister, schivate della porta, fumetti, scritte a tutto schermo, titoli di giornale (42),
+scuse del mister (26 + pareggio e vittoria), pagelle, achievement, testi delle schermate, condivisione e footer.
+I tic dei giocatori sono in `config.ts`. Restano in `index.html` solo le etichette fisse dei pulsanti
+e dei titoli delle schermate (es. "Gioca la stagione", "Conferma quintetto").
 Segnaposto: `{giocatore}`, `{portiere}`, `{mister}`, `{marcatore}`, `{avversario}`, `{gf}`, `{gs}`,
 `{campo}`, `{passaggi}`, `{dignita}`. Vengono riempiti con i dati veri.
 

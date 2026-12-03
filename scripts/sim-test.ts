@@ -5,6 +5,8 @@ import { costruisciRosa } from '../src/data/roster';
 import { makeRng } from '../src/game/rng';
 
 const N = Number(process.env.N ?? 300);
+/** LENTO=1: giocatore lento e distratto (reazioni 0.8-1.5 s, guarda le linee solo metà delle volte) */
+const LENTO = process.env.LENTO === '1';
 const rosa = costruisciRosa(makeRng(1));
 const q = ['safi-saif-edine', 'tesser-alvise', 'davide-filippi', 'mattia-vaia', 'damiano-loperfido'].map((id) => rosa.find((g) => g.id === id)!);
 
@@ -36,7 +38,7 @@ for (let i = 0; i < N; i++) {
       if (m.fase !== 'gioco' || !m.palla.owner || m.palla.volo) continue;
       pensiero -= dt;
       if (pensiero > 0) continue;
-      pensiero = bot.range(0.25, 0.6); // tempo di reazione umano
+      pensiero = LENTO ? bot.range(0.8, 1.5) : bot.range(0.25, 0.6); // tempo di reazione umano
       const p = m.palla.owner;
       if (m.porta.stordita > 0 || (p.y < 12 && bot.chance(0.25))) {
         const dx = m.porta.s.x - p.x + bot.range(-1.2, 1.2), dy = -p.y;
@@ -48,7 +50,7 @@ for (let i = 0; i < N; i++) {
       const compagni = m.attivi('cus').filter((o) => o !== p);
       const libero = (o: (typeof compagni)[number]) => Math.min(...m.loro.map((a) => segD(p.x, p.y, o.x, o.y, a.x, a.y)));
       const buoni = compagni.filter((o) => libero(o) > 1.1).sort((a, b) => a.y - b.y);
-      const scelto = buoni.length && bot.chance(0.75) ? buoni[bot.int(0, Math.min(1, buoni.length - 1))] : bot.pick(compagni);
+      const scelto = buoni.length && bot.chance(LENTO ? 0.5 : 0.75) ? buoni[bot.int(0, Math.min(1, buoni.length - 1))] : bot.pick(compagni);
       if (scelto) m.tocco(scelto.x, scelto.y);
     }
   } catch (e) {

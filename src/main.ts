@@ -1,7 +1,7 @@
 import './style.css';
 import { costruisciRosa, type Giocatore } from './data/roster';
 import { config } from './data/config';
-import { achievements, footer } from './data/testi';
+import { achievements, footer, interfaccia } from './data/testi';
 import { makeRng } from './game/rng';
 import type { Partita } from './game/match';
 import { SchermataGioco } from './ui/gioco';
@@ -22,6 +22,7 @@ let nuoviAch: string[] = [];
 const logo = new Image();
 logo.src = asset('assets/cus/logo.webp');
 document.querySelectorAll('.footer').forEach((f) => (f.textContent = footer));
+$('#sottotitolo').textContent = interfaccia.sottotitolo;
 
 const gioco = new SchermataGioco(logo);
 
@@ -123,7 +124,7 @@ function dopoPartita(m: Partita) {
     x.schivateViste = [...new Set([...x.schivateViste, ...m.stat.schivateViste])];
   });
   if (e.vinta) ach('vittoria');
-  if (!e.vinta && e.gs - e.gf <= 2) ach('misura');
+  if (e.gs > e.gf && e.gs - e.gf <= 2) ach('misura');
   if (e.dignita >= 70) ach('dignita70');
   if (s.caffeTotali >= 3) ach('palo_caffe');
   if (s.schivateViste.length >= 8) ach('otto_schivate');
