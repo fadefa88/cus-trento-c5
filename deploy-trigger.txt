@@ -1,3 +1,3 @@
 Cloudflare redeploy trigger
-Timestamp UTC: 2026-09-25T14:18:00Z
-Reason: publish synchronized CMS data and updated admin player options
+Timestamp UTC: 2026-12-03T21:37:23Z
+Reason: publish game update in /game/ (previous push was not picked up by Cloudflare Pages)
