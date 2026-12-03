@@ -67,6 +67,9 @@ const FOLLA = Array.from({ length: 22 }, (_, i) => {
   };
 });
 
+/** oltre questa distanza (px) un trascinamento è un tiro; sotto è un tocco */
+export const SOGLIA_TIRO_PX = 30;
+
 export class Renderer {
   ctx: CanvasRenderingContext2D;
   vista: Vista = { scale: 1, ox: 0, oy: 0, cssW: 0, cssH: 0 };
@@ -206,16 +209,37 @@ export class Renderer {
     this.bordoCampo(m);
     this.portaNostra();
 
-    // indicatori di passaggio
+    // indicatori di passaggio: verde = linea libera (il passaggio arriva), rosso = coperta (lo intercettano)
     const p = m.palla.owner;
     if (m.fase === 'gioco' && p && p.team === 'cus' && !m.palla.volo) {
       for (const o of m.noi) {
         if (o === p || o.fuori > 0) continue;
-        const pulse = 0.55 + 0.15 * Math.sin(this.t * 6 + o.idx);
-        ctx.strokeStyle = `rgba(255,255,255,${0.55})`;
-        ctx.lineWidth = 0.09;
+        const coperta = m.lineaCoperta(o);
+        const pulse = coperta ? 0.95 : 1.0 + 0.12 * Math.sin(this.t * 6 + o.idx);
+        ctx.fillStyle = coperta ? 'rgba(220,38,38,0.22)' : 'rgba(74,222,128,0.25)';
+        ctx.strokeStyle = coperta ? 'rgba(220,38,38,0.95)' : 'rgba(134,239,172,0.95)';
+        ctx.lineWidth = coperta ? 0.12 : 0.14;
+        if (coperta) ctx.setLineDash([0.3, 0.22]);
         ctx.beginPath();
-        ctx.ellipse(o.x, o.y + 0.05, pulse + 0.25, (pulse + 0.25) * 0.55, 0, 0, Math.PI * 2);
+        ctx.ellipse(o.x, o.y + 0.05, pulse, pulse * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      // chi ha la palla: anello giallo, e l'arco del pressing che si riempie
+      ctx.fillStyle = 'rgba(250,204,21,0.28)';
+      ctx.strokeStyle = 'rgba(250,204,21,0.95)';
+      ctx.lineWidth = 0.15;
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y + 0.1, 1.1, 0.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      const fr = m.pressioneFrazione;
+      if (fr > 0.02) {
+        ctx.strokeStyle = fr > 0.7 ? '#ef4444' : '#fb923c';
+        ctx.lineWidth = 0.22;
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y + 0.1, 1.4, 0.8, 0, -Math.PI / 2, -Math.PI / 2 + fr * Math.PI * 2);
         ctx.stroke();
       }
     }
@@ -225,6 +249,17 @@ export class Renderer {
     this.portaLoro(m); // la porta sopra al portiere: deve vedersi la faccia
     if (m.cane) this.cane(m.cane.x, m.cane.y, m.cane.vx);
     this.palla(m);
+    // calcio d'inizio avversario: la palla si può rubare, cerchio tratteggiato attorno
+    if (m.pallaRubabile) {
+      const r = 1.25 + 0.15 * Math.sin(this.t * 8);
+      ctx.strokeStyle = 'rgba(250,204,21,0.9)';
+      ctx.lineWidth = 0.12;
+      ctx.setLineDash([0.35, 0.25]);
+      ctx.beginPath();
+      ctx.arc(m.palla.x, m.palla.y - m.palla.z, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
     for (const inv of m.invasori) this.tifoso(inv.x, inv.y, inv.c, true);
 
     // fumetti sopra a tutto
@@ -236,7 +271,7 @@ export class Renderer {
       const b = this.toWorld(drag.x, drag.y);
       const dx = b.x - a.x, dy = b.y - a.y;
       const len = Math.hypot(dx, dy);
-      if (len > 0.6) {
+      if (len > 0.6 && Math.hypot(drag.x - drag.sx, drag.y - drag.sy) >= SOGLIA_TIRO_PX) {
         const ok = dy < -0.25 * Math.abs(dx);
         const L = Math.min(9, len * 1.4);
         const ex = p.x + (dx / len) * L, ey = p.y + (dy / len) * L;
@@ -389,9 +424,10 @@ export class Renderer {
     }
     // logo al centro del campo
     if (this.logo?.complete && this.logo.naturalWidth) {
-      const w = 4.4, h = (w * this.logo.naturalHeight) / this.logo.naturalWidth;
+      // tenue: al centro c'è la palla del calcio d'inizio e deve vedersi lei
+      const w = 3.6, h = (w * this.logo.naturalHeight) / this.logo.naturalWidth;
       ctx.save();
-      ctx.globalAlpha = 0.85;
+      ctx.globalAlpha = 0.22;
       ctx.drawImage(this.logo, 10 - w / 2, 20 - h / 2, w, h);
       ctx.restore();
     }
@@ -980,8 +1016,10 @@ export class Renderer {
 
   private palla(m: Partita) {
     const ctx = this.ctx;
-    const b = m.palla;
-    const v = b.volo;
+    const v = m.palla.volo;
+    // con la palla tra i piedi la si disegna davanti alle scarpe, non sul corpo (solo grafica)
+    const own = m.palla.owner;
+    const b = own && !v ? { ...m.palla, x: own.x + own.dir * 0.45, y: own.y + 0.3 } : m.palla;
     // rimbalzi: piccoli salti durante i passaggi (solo grafica)
     let h = 0;
     if (v && !motion.ridotte) {
@@ -999,20 +1037,25 @@ export class Renderer {
       const a = (i + 1) / this.scia.length;
       ctx.fillStyle = tiro ? `rgba(231,189,69,${a * 0.45})` : `rgba(255,255,255,${a * 0.3})`;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, 0.24 * a, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, 0.36 * a, 0, Math.PI * 2);
       ctx.fill();
     });
     ctx.fillStyle = 'rgba(0,0,0,0.3)';
     ctx.beginPath();
-    ctx.ellipse(b.x, b.y + 0.1, 0.26 - h * 0.15, 0.12, 0, 0, Math.PI * 2);
+    ctx.ellipse(b.x, b.y + 0.18, 0.55 - h * 0.15, 0.22, 0, 0, Math.PI * 2);
     ctx.fill();
     const spaventata = tiro && this.fx.tiroForte && !motion.ridotte;
-    const r = 0.26 * (1 + b.z * 0.12) * (m.pallaSgonfia > 0 ? 0.8 : 1) * (spaventata ? 1.35 : 1);
+    const r = 0.55 * (1 + b.z * 0.12) * (m.pallaSgonfia > 0 ? 0.8 : 1) * (spaventata ? 1.35 : 1);
     const yy = b.y - b.z - h;
+    // alone chiaro: la palla si stacca dal parquet e dalle maglie
+    ctx.fillStyle = 'rgba(255,255,255,0.38)';
+    ctx.beginPath();
+    ctx.arc(b.x, yy, r * 1.55, 0, Math.PI * 2);
+    ctx.fill();
     const schiaccia = v && h < 0.04 && !motion.ridotte ? 0.82 : 1;
     ctx.fillStyle = '#fff';
     ctx.strokeStyle = C.ink;
-    ctx.lineWidth = 0.05;
+    ctx.lineWidth = 0.11;
     ctx.beginPath();
     if (m.pallaSgonfia > 0) ctx.ellipse(b.x, yy, r * 1.2, r * 0.75, 0, 0, Math.PI * 2);
     else ctx.ellipse(b.x, yy, r / schiaccia, r * schiaccia, 0, 0, Math.PI * 2);

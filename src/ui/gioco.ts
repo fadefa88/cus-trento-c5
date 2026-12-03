@@ -1,6 +1,6 @@
 // Schermata di gioco: canvas, input touch/mouse, tabellone, tiki-taka-metro, cronaca.
 import { Partita, type Evento, type ConfigPartita } from '../game/match';
-import { Renderer, type Trascinamento } from '../game/render';
+import { Renderer, SOGLIA_TIRO_PX, type Trascinamento } from '../game/render';
 import { $, asset } from './dom';
 import { sovraimpressioni as S } from '../data/testi';
 import { aquila } from './aquila';
@@ -195,7 +195,11 @@ export class SchermataGioco {
   }
   private down(e: PointerEvent) {
     const p = this.pos(e);
-    (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    try {
+      (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+    } catch {
+      // puntatore non catturabile: il tocco funziona lo stesso
+    }
     this.drag = { sx: p.x, sy: p.y, x: p.x, y: p.y, t0: performance.now(), id: e.pointerId };
   }
   private move(e: PointerEvent) {
@@ -210,12 +214,14 @@ export class SchermataGioco {
     if (!d || !this.m) return;
     const p = this.pos(e);
     const dist = Math.hypot(p.x - d.sx, p.y - d.sy);
-    const dt = performance.now() - d.t0;
-    if (dist < 14 && dt < 500) {
-      const w = this.r.toWorld(p.x, p.y);
-      // il tocco cade di solito sul corpo dell'omino, sopra i piedi
-      if (this.m.tocco(w.x, w.y + 0.8)) this.nascondiHint();
-    } else if (dist >= 14) {
+    // sotto la soglia è un tocco (anche se lungo): un dito che trema non deve diventare un tiro
+    if (dist < SOGLIA_TIRO_PX) {
+      const w = this.r.toWorld(d.sx, d.sy);
+      if (this.m.fase === 'scena') {
+        // calcio d'inizio avversario: tocca la palla per rubarla
+        if (this.m.rubaPalla(w.x, w.y + 0.3)) this.nascondiHint();
+      } else if (this.m.tocco(w.x, w.y + 0.8)) this.nascondiHint(); // il tocco cade sul corpo, sopra i piedi
+    } else {
       const a = this.r.toWorld(d.sx, d.sy), b = this.r.toWorld(p.x, p.y);
       if (this.m.swipe(b.x - a.x, b.y - a.y)) this.nascondiHint();
     }
