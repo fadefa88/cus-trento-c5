@@ -19,15 +19,15 @@ LENTO=1 npm run sim  # come sopra, con un giocatore lento e distratto
 Per provare il layout da telefono durante lo sviluppo apri `http://localhost:5173/dev/frame380.html`:
 mostra il gioco in un riquadro largo 380 px. Questa pagina non finisce nella build.
 
-## Pubblicare nel sito (es. `/gioco`)
+## Pubblicazione: https://calcioa5.custrento.it/game/
 
-La build usa percorsi relativi (`base: './'` in `vite.config.ts`), quindi funziona in qualsiasi sottocartella.
+Il gioco vive nel repository del sito (`fadefa88/cus-trento-c5`), nella cartella `gioco-src/`.
+Lo script di build del sito (`scripts/build_cloudflare_pages.sh`) lo compila e copia `dist/` in `/game/`:
+a ogni push su `main` Cloudflare Pages lo ripubblica insieme al sito. Se la build del gioco fallisce,
+il sito viene pubblicato lo stesso (senza il gioco, finché non si corregge) e nel log di Cloudflare compare un avviso.
 
-1. `npm run build`
-2. copia **tutto il contenuto** di `dist/` nella cartella `gioco/` del sito
-3. apri `https://calcioa5.custrento.it/gioco/`
-
-Non serve configurare il server: sono solo file statici.
+Per modificarlo: lavora in `gioco-src/`, prova con `npm run dev`, poi commit e push sul repository del sito.
+La build usa percorsi relativi (`base: './'`), quindi funziona in qualsiasi sottocartella.
 
 ## Come si gioca
 
