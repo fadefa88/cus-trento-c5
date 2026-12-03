@@ -1,5 +1,5 @@
 import type { Giocatore } from '../data/roster';
-import { divisa, mister } from '../data/roster';
+import { divisa, mister, squadra } from '../data/roster';
 import { achievements, errore, condivisione, footer, interfaccia as T } from '../data/testi';
 import type { EsitoPartita } from '../sessione';
 import { leggi, scrivi } from '../storage';
@@ -15,7 +15,7 @@ export function sblocca(id: string) {
   const a = achievements.find((x) => x.id === id);
   if (!a) return false;
   scrivi((x) => (x.achievement[id] = new Date().toISOString()));
-  toast(`🏆 Achievement: <b>${esc(a.titolo)}</b>`);
+  toast(`<i class="fa-solid fa-trophy"></i> Achievement: <b>${esc(a.titolo)}</b>`);
   return true;
 }
 
@@ -26,7 +26,8 @@ export function listaAchievement() {
     .map((a) => {
       const ok = !!s.achievement[a.id];
       const nascosto = a.segreto && !ok;
-      return `<li class="${ok ? 'ok' : ''}"><span class="ico">${ok ? '🏆' : nascosto ? '❔' : '🔒'}</span><div><b>${esc(nascosto ? '???' : a.titolo)}</b><span>${esc(nascosto ? T.achievementSegreto : a.descrizione)}</span></div></li>`;
+      const ico = ok ? 'fa-trophy' : nascosto ? 'fa-question' : 'fa-lock';
+      return `<li class="${ok ? 'ok' : ''}"><span class="ico"><i class="fa-solid ${ico}"></i></span><div><b>${esc(nascosto ? '???' : a.titolo)}</b><span>${esc(nascosto ? T.achievementSegreto : a.descrizione)}</span></div></li>`;
     })
     .join('');
 }
@@ -60,7 +61,7 @@ export function disegnaOmino(c: HTMLCanvasElement, g: Giocatore) {
   x.fillRect(12, 38, 6, 8);
   x.fillRect(22, 38, 6, 8);
   x.fillStyle = '#fff';
-  x.font = '800 13px "Barlow Condensed", sans-serif';
+  x.font = '600 13px "Barlow Condensed", sans-serif';
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   x.fillText(String(g.numero), 20, 25);
@@ -79,14 +80,17 @@ export function schermataQuintetto(rosa: Giocatore[], iniziale: string[], onOk: 
   lista.innerHTML = '';
   for (const [nome, f] of gruppi) {
     const h = document.createElement('p');
-    h.className = 'kicker q-gruppo';
+    h.className = 'news-meta q-gruppo';
     h.textContent = nome;
     lista.appendChild(h);
     for (const g of rosa.filter(f).sort((a, b) => a.numero - b.numero)) {
       const b = document.createElement('button');
-      b.className = 'q-card';
+      b.className = 'card player q-card';
       b.dataset.id = g.id;
-      b.innerHTML = `<canvas></canvas><div><div class="n">${esc(g.numero)} ${esc(g.display)}</div><div class="r">${esc(g.soprannome ? 'Soprannome' : g.nomeSito)} · ${esc(g.ruoloSito)}</div><div class="t">Tic: ${esc(g.tic.descrizione)}</div></div>`;
+      b.innerHTML = `<div class="player-top"><div class="player-photo" style="background-image:url('${LOGO()}')"></div><div class="avatar"><canvas></canvas></div><span class="q-check"><i class="fa-solid fa-check"></i></span></div>
+        <div class="card-pad"><span class="badge">${esc(g.soprannome ? 'Soprannome' : g.ruoloSito)}</span>
+        <div class="player-card-id"><span class="player-card-number">${esc(g.numero)}</span><h2 class="player-card-name"><span class="player-card-surname">${esc(g.cognome)}</span>${g.nome ? `<span class="player-card-given">${esc(g.nome)}</span>` : ''}</h2></div>
+        <div class="click-hint">Tic: ${esc(g.tic.descrizione)}</div></div>`;
       disegnaOmino(b.querySelector('canvas')!, g);
       b.addEventListener('click', () => {
         audio.sblocca();
@@ -145,40 +149,56 @@ export interface AzioniPost {
 export function schermataPost(e: EsitoPartita, nuovi: string[], testoShare: string, capocannoniere: string | null, az: AzioniPost) {
   const voto = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', ','));
   $('#post').innerHTML = `
-    <article class="giornale">
-      <div class="testata"><b>${esc(T.testata)}</b><small>N. ${e.numero} · ${esc(T.edizione)}</small></div>
-      <h2>${esc(e.titolo)}</h2>
-      <div class="risultato"><img src="${LOGO()}" alt="" /> CUS Trento <span class="s">${e.gf}-${e.gs}</span> ${esc(e.avversario)}</div>
-      <div class="marcatori">${e.marcatori.length ? esc(T.marcatori + e.marcatori.join(', ')) : esc(T.marcatoriVuoto)}</div>
-      ${e.precedente ? `<div class="marcatori">📎 ${esc(T.precedente)}: ${esc(e.precedente)}</div>` : ''}
+    <article class="card giornale">
+      <div class="player-top match-top">
+        <div class="testata"><b>${esc(T.testata)}</b><small>N. ${e.numero} · ${esc(T.edizione)}</small></div>
+        <div class="risultato">
+          <div class="squadra"><span class="avatar"><img src="${LOGO()}" alt="" /></span><b>CUS Trento</b></div>
+          <span class="s">${e.gf}<i>-</i>${e.gs}</span>
+          <div class="squadra"><span class="avatar avv"><i class="fa-solid fa-shield-halved"></i></span><b>${esc(e.avversario)}</b></div>
+        </div>
+      </div>
+      <div class="card-pad">
+        <span class="badge">Serie B · ${esc(squadra.campoCasa)}</span>
+        <h2>${esc(e.titolo)}</h2>
+        <p class="news-meta"><i class="fa-solid fa-futbol"></i> ${e.marcatori.length ? esc(T.marcatori + e.marcatori.join(', ')) : esc(T.marcatoriVuoto)}</p>
+        ${e.precedente ? `<div class="precedente"><small>${esc(T.precedente)}</small>${esc(e.precedente)}</div>` : ''}
+      </div>
     </article>
-    <button class="btn btn-rosso btn-full" id="b-ancora">${esc(T.giocaAncora)}</button>
-    <div class="riga-btn post-azioni"><button class="btn btn-ghost" id="b-cambia">${esc(T.cambiaQuintetto)}</button><button class="btn btn-ghost" id="b-menu">${esc(T.menu)}</button></div>
-    <section class="card">
+    <button class="btn btn-rosso btn-full" id="b-ancora"><i class="fa-solid fa-play"></i> ${esc(T.giocaAncora)}</button>
+    <div class="riga-btn post-azioni"><button class="btn soft" id="b-cambia">${esc(T.cambiaQuintetto)}</button><button class="btn soft" id="b-menu">${esc(T.menu)}</button></div>
+    <section class="card card-pad">
       <p class="kicker">Dignitometro</p>
       <div class="dignita"><div class="barra-d"><i style="width:0"></i></div><b>${e.dignita}</b></div>
-      <p class="dignita-voci">Passaggi ${e.voci.passaggi}/30 · Gol ${e.voci.gol}/30 · Passivo contenuto ${e.voci.passivo}/25 · Tiki-taka ${e.voci.tiki}/10</p>
+      <div class="metrics metrics-4">
+        <div class="metric"><b>${e.voci.passaggi}<em>/30</em></b><small>Passaggi</small></div>
+        <div class="metric"><b>${e.voci.gol}<em>/30</em></b><small>Gol</small></div>
+        <div class="metric"><b>${e.voci.passivo}<em>/25</em></b><small>Passivo</small></div>
+        <div class="metric"><b>${e.voci.tiki}<em>/10</em></b><small>Tiki-taka</small></div>
+      </div>
     </section>
-    <section class="card">
+    <section class="card card-pad">
       <p class="kicker">Le parole del mister</p>
       <p class="scuse">“${esc(e.scusa)}”</p>
       <p class="firma">${esc(mister.completo)}<small>Allenatore Prima Squadra</small></p>
     </section>
-    <section class="card">
+    <section class="card card-pad">
       <p class="kicker">Pagelle</p>
       <ul class="pagelle">${e.pagelle
-        .map((p) => `<li><span class="voto ${p.voto >= 6 ? 'alto' : ''}">${voto(p.voto)}</span><div><span class="chi">${esc(p.g.numero)} ${esc(p.g.display)} <small>· ${esc(p.g.tic.descrizione)}</small></span><p>${esc(p.testo)}</p></div></li>`)
+        .map((p) => `<li><span class="metric voto ${p.voto >= 6 ? 'alto' : ''}"><b>${voto(p.voto)}</b></span><div><div class="player-card-id"><span class="player-card-number">${esc(p.g.numero)}</span><span class="player-card-name"><span class="player-card-surname">${esc(p.g.display)}</span></span></div><p class="news-meta">${esc(p.g.tic.descrizione)}</p><p>${esc(p.testo)}</p></div></li>`)
         .join('')}</ul>
     </section>
-    <section class="share-card">
-      <img src="${LOGO()}" alt="CUS Trento C5" />
-      <p>${esc(testoShare)}</p>
-      <small>${esc(condivisione.coda)}</small>
-      ${capocannoniere ? `<small class="capo">${esc(T.capocannoniere)}: ${esc(capocannoniere)}</small>` : ''}
-      <button class="btn" id="b-share">${esc(T.condividi)}</button>
+    <section class="card share-card">
+      <div class="player-top">
+        <span class="avatar"><img src="${LOGO()}" alt="CUS Trento C5" /></span>
+        <p>${esc(testoShare)}</p>
+        <small>${esc(condivisione.coda)}</small>
+        ${capocannoniere ? `<small class="capo"><i class="fa-solid fa-futbol"></i> ${esc(T.capocannoniere)}: ${esc(capocannoniere)}</small>` : ''}
+        <button class="btn ghost" id="b-share"><i class="fa-solid fa-share-nodes"></i> ${esc(T.condividi)}</button>
+      </div>
     </section>
-    ${nuovi.length ? `<section class="card"><p class="kicker">Achievement sbloccati</p><div class="nuovi-ach">${nuovi.map((n) => `<span class="badge">🏆 ${esc(n)}</span>`).join('')}</div></section>` : ''}
-    <button class="btn btn-rosso btn-full" id="b-ancora2">${esc(T.giocaAncora)}</button>
+    ${nuovi.length ? `<section class="card card-pad"><p class="kicker">Achievement sbloccati</p><div class="badge-row">${nuovi.map((n) => `<span class="badge oro"><i class="fa-solid fa-trophy"></i> ${esc(n)}</span>`).join('')}</div></section>` : ''}
+    <button class="btn btn-rosso btn-full" id="b-ancora2"><i class="fa-solid fa-play"></i> ${esc(T.giocaAncora)}</button>
     <p class="footer">${esc(footer)}</p>`;
   $('#b-ancora').onclick = az.ancora;
   $('#b-ancora2').onclick = az.ancora;
@@ -234,7 +254,11 @@ export async function immagineCondivisione(testo: string): Promise<File> {
   c.width = 1080;
   c.height = 1080;
   const x = c.getContext('2d')!;
-  x.fillStyle = '#b91c1c';
+  const gr = x.createLinearGradient(0, 0, 1080, 1080);
+  gr.addColorStop(0, '#09090b');
+  gr.addColorStop(0.5, '#7f1d1d');
+  gr.addColorStop(1, '#dc2626');
+  x.fillStyle = gr;
   x.fillRect(0, 0, 1080, 1080);
   x.fillStyle = '#fff';
   x.beginPath();
@@ -245,7 +269,7 @@ export async function immagineCondivisione(testo: string): Promise<File> {
   await img.decode();
   x.drawImage(img, 430, 150, 220, (220 * img.naturalHeight) / img.naturalWidth);
   x.textAlign = 'center';
-  x.font = '800 84px "Barlow Condensed", sans-serif';
+  x.font = '600 84px "Barlow Condensed", sans-serif';
   const parole = testo.toUpperCase().split(' ');
   const righe: string[] = [];
   let r = '';

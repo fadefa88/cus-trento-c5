@@ -524,7 +524,7 @@ export class Renderer {
     // numero (CUS: visto di spalle, si legge il numero)
     if (cus && o.g) {
       ctx.fillStyle = '#fff';
-      ctx.font = '800 0.62px "Barlow Condensed", sans-serif';
+      ctx.font = '600 0.62px "Barlow Condensed", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(String(o.g.numero), x, yy - 1.04);
@@ -556,7 +556,7 @@ export class Renderer {
     // nome
     if (cus && o.g) {
       const testo = o.g.display.toUpperCase();
-      ctx.font = '700 0.6px "Barlow Condensed", sans-serif';
+      ctx.font = '600 0.6px "Barlow Condensed", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       const w = ctx.measureText(testo).width + 0.3;
@@ -584,7 +584,7 @@ export class Renderer {
     ctx.fill();
     ctx.fillStyle = '#fff';
     ctx.fillRect(x - 0.3, y - 0.65, 0.6, 0.16);
-    ctx.font = '700 0.55px "Barlow Condensed", sans-serif';
+    ctx.font = '600 0.55px "Barlow Condensed", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     ctx.fillStyle = 'rgba(9,9,11,0.6)';

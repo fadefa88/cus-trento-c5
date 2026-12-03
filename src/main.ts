@@ -1,3 +1,5 @@
+import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
+import '@fortawesome/fontawesome-free/css/solid.min.css';
 import './style.css';
 import { costruisciRosa, avversarieSerieB, type Giocatore, type Avversaria } from './data/roster';
 import { config } from './data/config';
@@ -29,7 +31,8 @@ const gioco = new SchermataGioco(logo);
 function aggiornaMuto() {
   document.querySelectorAll<HTMLButtonElement>('.b-muto').forEach((b) => {
     b.setAttribute('aria-pressed', String(audio.muto));
-    b.textContent = b.classList.contains('mini') ? (audio.muto ? '🔇' : '🔊') : audio.muto ? '🔇 Muto' : '🔊 Audio';
+    const ico = `<i class="fa-solid ${audio.muto ? 'fa-volume-xmark' : 'fa-volume-high'}"></i>`;
+    b.innerHTML = b.classList.contains('mini') ? ico : `${ico} ${audio.muto ? 'Muto' : 'Audio'}`;
   });
 }
 document.querySelectorAll<HTMLButtonElement>('.b-muto').forEach((b) =>
@@ -48,7 +51,7 @@ function titolo() {
   const r = s.record;
   const n = Object.keys(s.achievement).length;
   $('#record').innerHTML = r.partiteGiocate
-    ? `Record dignità: <b>${r.miglioreDignita}/100</b> · Partite: ${r.partiteGiocate} · Achievement: ${n}/${achievements.length}`
+    ? `<div class="metric"><b>${r.miglioreDignita}</b><small>Record dignità</small></div><div class="metric"><b>${r.partiteGiocate}</b><small>Partite</small></div><div class="metric"><b>${n}/${achievements.length}</b><small>Achievement</small></div>`
     : '';
   mostra('s-titolo');
 }

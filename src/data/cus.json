@@ -2,7 +2,7 @@
   "_fonte": "https://calcioa5.custrento.it/content/data.json",
   "_estratto": "2026-12-03",
   "_note": [
-    "Nomi sul sito nel formato Cognome Nome: per Safi Saif Edine e Baccaro Zeni Lucca la divisione nome/cognome e' una supposizione (divisioneNomeIncerta).",
+    "Nomi sul sito nel formato Cognome Nome; la divisione nome/cognome e' quella delle card della pagina Rosa del sito.",
     "Colori divisa ricavati dalla foto squadra 2025/26 (maglia rossa, pantaloncini bianchi; portiere verde): il sito non li dichiara in testo.",
     "Palette dal CSS del sito (variabili :root di style.css)."
   ],
@@ -56,8 +56,7 @@
       "nomeCompletoSito": "Safi Saif Edine",
       "ruolo": "portiere",
       "ruoloSito": "Portiere",
-      "numero": 1,
-      "divisioneNomeIncerta": true
+      "numero": 1
     },
     {
       "id": "baccaro-zeni-lucca",
@@ -66,8 +65,7 @@
       "nomeCompletoSito": "Baccaro Zeni Lucca",
       "ruolo": "portiere",
       "ruoloSito": "Portiere",
-      "numero": 12,
-      "divisioneNomeIncerta": true
+      "numero": 12
     },
     {
       "id": "zago-alessandro",

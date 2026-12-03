@@ -13,16 +13,16 @@
     <!-- schermata iniziale -->
     <section id="s-titolo" class="screen attiva">
       <div class="titolo-wrap">
-        <img class="logo-grande" src="./assets/cus/logo.webp" alt="Logo CUS Trento C5" width="84" height="59" />
-        <p class="kicker">CUS Trento C5 · Serie B 2026/27</p>
+        <span class="avatar logo-grande"><img src="./assets/cus/logo.webp" alt="Logo CUS Trento C5" width="84" height="59" /></span>
+        <p class="eyebrow">CUS Trento C5 · Serie B 2026/27</p>
         <h1 class="titolo">Si riparte<br /><span>dallo 0-3</span></h1>
         <p class="sotto" id="sottotitolo"></p>
-        <button id="b-gioca" class="btn btn-rosso">Gioca</button>
+        <button id="b-gioca" class="btn btn-rosso"><i class="fa-solid fa-play"></i> Gioca</button>
         <div class="riga-btn">
-          <button id="b-achievement" class="btn btn-ghost">Achievement</button>
-          <button class="btn btn-ghost b-muto" aria-pressed="false">🔊 Audio</button>
+          <button id="b-achievement" class="btn light"><i class="fa-solid fa-trophy"></i> Achievement</button>
+          <button class="btn light b-muto" aria-pressed="false">Audio</button>
         </div>
-        <div id="record" class="record"></div>
+        <div id="record" class="metrics record"></div>
       </div>
       <footer class="footer"></footer>
     </section>
@@ -30,9 +30,9 @@
     <!-- scelta del quintetto -->
     <section id="s-quintetto" class="screen">
       <header class="barra">
-        <img src="./assets/cus/logo.webp" alt="" width="34" height="24" />
+        <span class="avatar mini"><img src="./assets/cus/logo.webp" alt="" width="34" height="24" /></span>
         <div>
-          <p class="kicker">Scegli il quintetto</p>
+          <p class="news-meta">Scegli il quintetto</p>
           <h2 id="q-stato">1 portiere + 4 di movimento</h2>
         </div>
       </header>
@@ -57,7 +57,7 @@
           <span class="tb-avv-dot" id="avv-dot"></span>
           <span id="avv-nome">Avversario</span>
         </div>
-        <button class="b-muto mini" aria-label="Audio">🔊</button>
+        <button class="b-muto mini" aria-label="Audio"></button>
       </div>
       <div class="tiki" id="tiki">
         <span class="tiki-label">Tiki-taka-metro</span>
@@ -74,7 +74,7 @@
     <!-- finto errore -->
     <section id="s-errore" class="screen errore">
       <div class="errore-box">
-        <div class="errore-icona">⚠</div>
+        <div class="errore-icona"><i class="fa-solid fa-triangle-exclamation"></i></div>
         <h2 id="err-titolo"></h2>
         <code id="err-codice"></code>
         <ul id="err-righe"></ul>
@@ -89,7 +89,7 @@
 
     <!-- achievement -->
     <section id="s-ach" class="screen scroll">
-      <div class="card">
+      <div class="card card-pad">
         <h2 class="h-sezione">Achievement</h2>
         <ul id="ach-lista" class="ach-lista"></ul>
         <button id="b-ach-chiudi" class="btn btn-rosso">Indietro</button>

@@ -90,7 +90,11 @@ Per aggiungere un imprevisto scegli un `effetto` già esistente: `esce`, `fermo`
   Se ne hai una in SVG o PNG grande, sostituisci il file mantenendo il nome, oppure cambia il
   percorso in `src/main.ts`, `src/ui/schermate.ts` e `index.html`.
 - `favicon.webp`: la favicon del sito (è lo stesso logo).
-- Il font Barlow Condensed (licenza OFL, lo stesso del sito) è in `src/assets/fonts/`.
+- Font come nel sito: Barlow Condensed 600 (licenza OFL, l'unico peso che il sito carica) per titoli, pulsanti,
+  etichette e punteggi, in `src/assets/fonts/`; Helvetica Neue di sistema per il testo.
+- Icone: Font Awesome Free 6.5.2, la stessa versione del sito (pacchetto npm `@fortawesome/fontawesome-free`).
+- Card, badge, pill, pulsanti e card giocatore copiano i componenti del sito (`css/style.css`, pagina Rosa):
+  le card dei giocatori hanno l'omino disegnato al posto della foto, come richiesto.
 - Palette in `src/style.css` (`:root`), presa dalle variabili CSS del sito. I colori della divisa
   sono in `cus.json` → `divisa`.
 

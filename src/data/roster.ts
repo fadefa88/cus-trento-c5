@@ -49,8 +49,7 @@ export function costruisciRosa(rng: Rng): Giocatore[] {
       nome: nasc ? '' : p.nome,
       cognome: nasc ? sopr : p.cognome,
       display: nasc ? sopr : p.cognome,
-      // se la divisione nome/cognome è incerta si usa il nome come lo scrive il sito
-      completo: nasc ? sopr : 'divisioneNomeIncerta' in p && p.divisioneNomeIncerta ? p.nomeCompletoSito : `${p.nome} ${p.cognome}`,
+      completo: nasc ? sopr : `${p.nome} ${p.cognome}`,
       nomeSito: nasc ? sopr : p.nomeCompletoSito,
       numero: p.numero,
       ruolo: p.ruolo as Ruolo,
