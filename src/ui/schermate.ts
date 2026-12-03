@@ -8,7 +8,7 @@ import { leggi, scrivi } from '../storage';
 import { audio } from '../audio';
 import { $, esc, mostra, toast, asset } from './dom';
 
-const LOGO = () => asset('assets/cus/logo.webp');
+const LOGO = () => asset('assets/cus/logo-grande.webp');
 
 // ---------- achievement ----------
 export function sblocca(id: string) {
@@ -157,7 +157,7 @@ export function schermataPost(e: EsitoPartita, nuovi: string[], testoShare: stri
         <div class="risultato">
           <div class="squadra"><span class="avatar"><img src="${LOGO()}" alt="" /></span><b>CUS Trento</b></div>
           <span class="s">${e.gf}<i>-</i>${e.gs}</span>
-          <div class="squadra"><span class="avatar avv"><i class="fa-solid fa-shield-halved"></i></span><b>${esc(e.avversario)}</b></div>
+          <div class="squadra"><span class="avatar avv" style="background:${e.divisa.maglia};color:${e.divisa.pantaloncini}"><i class="fa-solid fa-shield-halved"></i></span><b>${esc(e.avversario)}</b></div>
         </div>
       </div>
       <div class="card-pad">
@@ -165,7 +165,6 @@ export function schermataPost(e: EsitoPartita, nuovi: string[], testoShare: stri
         <span class="badge">Serie B · ${esc(squadra.campoCasa)}</span>
         <h2>${esc(e.titolo)}</h2>
         <p class="news-meta"><i class="fa-solid fa-futbol"></i> ${e.marcatori.length ? esc(T.marcatori + e.marcatori.join(', ')) : esc(T.marcatoriVuoto)}</p>
-        ${e.precedente ? `<div class="precedente"><small>${esc(T.precedente)}</small>${esc(e.precedente)}</div>` : ''}
       </div>
     </article>
     <button class="btn btn-rosso btn-full" id="b-ancora"><i class="fa-solid fa-play"></i> ${esc(T.giocaAncora)}</button>

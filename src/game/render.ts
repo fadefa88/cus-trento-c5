@@ -827,7 +827,7 @@ export class Renderer {
     }
     const cus = o.team === 'cus';
     const maglia = cus ? (o.portiere ? C.portiere : C.rosso) : o.portiere ? '#3f3f46' : m.cfg.coloreAvv;
-    const pant = cus ? (o.portiere ? C.portiere : C.bianco) : '#27272a';
+    const pant = cus ? (o.portiere ? C.portiere : C.bianco) : o.portiere ? '#27272a' : m.cfg.pantaloncinAvv ?? '#27272a';
     const calze = cus ? (o.portiere ? C.portiere : C.rosso) : '#e4e4e7';
     const corre = Math.sin(o.passo * 3);
     const fermi = o.fermo > 0 || (o.team === 'avv' && m.avversariFermi > 0);

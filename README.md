@@ -41,9 +41,8 @@ Non serve configurare il server: sono solo file statici.
 ## L'Aquila e le animazioni
 
 - **L'Aquila del CUS** (`src/ui/aquila.ts`): SVG a parti separate (ali, corpo con la fascia "CUS TRENTO C5",
-  testa, sopracciglia, occhi con palpebre, becco in due pezzi) ridisegnato a mano dal logo.
-  Le ali non sono nel logo: sono un'aggiunta nello stesso stile. Con il logo in vettoriale (SVG) si può
-  rendere ancora più fedele.
+  testa, sopracciglia, occhi con palpebre, becco in due pezzi) ricalcato sul logo nitido del sito.
+  Le ali non sono nel logo: a riposo restano nascoste dietro lo scudo e si aprono solo per esultare e volare.
   Respira, sbatte le ciglia, gira la testa verso la palla, apre il becco a ogni lettera con una voce
   sintetizzata (un verso per lettera, stile animaletti parlanti). Parla nella schermata iniziale, al fischio
   d'inizio, sui gol (subiti e fatti), sul tiki-taka a 5, sugli imprevisti e nel post-partita, dove legge la
@@ -74,7 +73,8 @@ solo i campi che servono al gioco. Per aggiornarlo a mano:
   `laterale` | `pivot` | `universale`), `numero`;
 - **mister** in `mister`;
 - **avversarie** in `avversarie`: le squadre della Serie B tra cui si sorteggia;
-- **risultati reali** in `risultati` (usati per il "precedente reale" nel giornale dopo la partita);
+- **colori delle avversarie** in `diviseAvversarie`: maglia e pantaloncini di ogni squadra della Serie B
+  (colori sociali dalle pagine squadra di divisionecalcioa5.it o, dove mancano, dal logo; `certezza` dice quanto sono sicuri);
 - **classifica reale** in `classifica` (decide quanto è furba la porta di ogni avversaria).
 
 Se un giocatore nuovo entra nel quintetto proposto, aggiorna anche `quintettoIniziale` in `config.ts`.
@@ -98,7 +98,7 @@ mai aspetto fisico, origini, genere o vita privata.
 
 ### Testi: `src/data/testi.ts`
 
-Tutti i testi del gioco sono qui: imprevisti (33, ognuno con il suo effetto sul gioco), gag dei contropiedi (13),
+Tutti i testi del gioco sono qui: imprevisti (42, ognuno con il suo effetto sul gioco), gag dei contropiedi (13),
 battute del cronista e del mister, schivate della porta, fumetti, scritte a tutto schermo, titoli di giornale (42),
 scuse del mister (26 + pareggio e vittoria), pagelle, achievement, testi delle schermate, condivisione e footer.
 I tic dei giocatori sono in `config.ts`. Restano in `index.html` solo le etichette fisse dei pulsanti
@@ -108,13 +108,14 @@ Segnaposto: `{giocatore}`, `{portiere}`, `{mister}`, `{marcatore}`, `{avversario
 
 Per aggiungere un imprevisto scegli un `effetto` già esistente: `esce`, `fermo`, `vaga`,
 `palla_persa`, `palla_sgonfia`, `cono`, `cane`, `porta_piccola`, `porta_grande`, `metro_zero`,
-`metro_bonus`, `buio`, `cronometro`, `avversari_fermi`, `al_portiere`, `scambio`.
+`metro_bonus`, `buio`, `cronometro`, `avversari_fermi`, `al_portiere`, `scambio`, `autogol`.
+Tra gli imprevisti c'è anche il social media manager (personaggio inventato, senza nome).
 
 ### Asset grafici: `public/assets/cus/`
 
-- `logo.webp`: il logo del sito (`/img/logo.webp`, 84×59: il sito non ha una versione più grande).
-  Se ne hai una in SVG o PNG grande, sostituisci il file mantenendo il nome, oppure cambia il
-  percorso in `src/main.ts`, `src/ui/schermate.ts` e `index.html`.
+- `logo-grande.webp`: il logo nitido del sito (`/img/uploads/cus-trento.webp`, 250×236), usato ovunque nel gioco.
+  L'Aquila parlante (`src/ui/aquila.ts`) è ridisegnata in SVG ricalcando questo logo.
+- `logo.webp`: il logo piccolo (`/img/logo.webp`, 84×59), non più usato.
 - `favicon.webp`: la favicon del sito (è lo stesso logo).
 - Font come nel sito: Barlow Condensed 600 (licenza OFL, l'unico peso che il sito carica) per titoli, pulsanti,
   etichette e punteggi, in `src/assets/fonts/`; Helvetica Neue di sistema per il testo.

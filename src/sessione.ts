@@ -5,9 +5,6 @@ import { avversarieSerieB, mister, squadra, type Avversaria } from './data/roste
 import { titoli, scuse, scuseVittoria, scusePareggio, pagelle, condivisione, fill } from './data/testi';
 import { Deck, type Rng } from './game/rng';
 
-/** colori neutri e generici per le avversarie (nessun riferimento a divise reali) */
-export const COLORI_AVV = ['#64748b', '#78716c', '#475569', '#71717a', '#57534e'];
-
 export interface Pagella {
   g: Giocatore;
   voto: number;
@@ -17,6 +14,8 @@ export interface Pagella {
 export interface EsitoPartita {
   numero: number; // partita n. della sessione
   avversario: string;
+  /** colori sociali dell'avversaria, per lo scudetto nel giornale */
+  divisa: Avversaria['divisa'];
   gf: number;
   gs: number;
   vinta: boolean;
@@ -27,7 +26,6 @@ export interface EsitoPartita {
   scusa: string;
   pagelle: Pagella[];
   marcatori: string[]; // display
-  precedente: string | null;
   passaggi: number;
 }
 
@@ -56,10 +54,6 @@ export class Sessione {
     const a = this.rng.pick(pool.length ? pool : avversarieSerieB);
     this.ultima = a.nome;
     return a;
-  }
-
-  coloreAvversaria() {
-    return this.rng.pick(COLORI_AVV);
   }
 
   private titolo(cat: keyof typeof titoli) {
@@ -94,10 +88,10 @@ export class Sessione {
     const scusa = vinta ? this.rng.pick(scuseVittoria) : pari ? this.rng.pick(scusePareggio) : this.deckScuse.draw(this.rng);
 
     const pag = this.pagelle(m, quintetto);
-    const prec = av.precedenti[av.precedenti.length - 1];
     const esito: EsitoPartita = {
       numero: ++this.partite,
       avversario: av.nome,
+      divisa: av.divisa,
       gf, gs, vinta,
       pareggio: m.stat.pareggio,
       dignita: d.totale,
@@ -106,7 +100,6 @@ export class Sessione {
       scusa,
       pagelle: pag,
       marcatori: nomeMarcatori,
-      precedente: prec ? `${prec.casa} – ${prec.trasferta} ${prec.risultato} (${prec.competizione}, ${formatData(prec.data)})` : null,
       passaggi: m.stat.passaggiRiusciti,
     };
     return esito;
@@ -145,9 +138,4 @@ export class Sessione {
     const k = e.vinta ? 'vittoria' : e.gf === e.gs ? 'pareggio' : 'sconfitta';
     return fill(condivisione[k], { gf: e.gf, gs: e.gs, dignita: e.dignita });
   }
-}
-
-function formatData(iso: string) {
-  const [y, m, d] = iso.split('-');
-  return `${d}/${m}/${y}`;
 }

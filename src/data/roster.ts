@@ -73,8 +73,24 @@ export interface Avversaria {
   /** 0..4: più è in alto nella classifica reale, più la porta è furba */
   difficolta: number;
   posizione: number | null;
-  precedenti: Array<(typeof cus.risultati)[number] & { risultato: string }>;
+  /** colori sociali della squadra (cus.json → diviseAvversarie) */
+  divisa: DivisaAvversaria;
 }
+
+export interface DivisaAvversaria {
+  maglia: string;
+  pantaloncini: string;
+  colori: string;
+}
+
+type DiviseJson = Record<string, DivisaAvversaria | string>;
+const DIVISA_NEUTRA: DivisaAvversaria = { maglia: '#64748b', pantaloncini: '#27272a', colori: '' };
+const divisaDi = (nome: string): DivisaAvversaria => {
+  const tutte = cus.diviseAvversarie as DiviseJson;
+  const k = Object.keys(tutte).find((n) => !n.startsWith('_') && stessaSquadra(n, nome));
+  const d = k ? tutte[k] : null;
+  return d && typeof d === 'object' ? d : DIVISA_NEUTRA;
+};
 
 /** tutte le avversarie della Serie B dal calendario reale (o la lista in config.avversarie) */
 export const avversarieSerieB: Avversaria[] = (() => {
@@ -85,11 +101,7 @@ export const avversarieSerieB: Avversaria[] = (() => {
     const r = cus.classifica.find((c) => c.squadra !== 'CUS TRENTO' && stessaSquadra(c.squadra, nome));
     const pos = r ? r.pos : null;
     const difficolta = pos ? Math.round(((11 - Math.min(pos, 11)) / 10) * 4) : 2;
-    const precedenti = cus.risultati.filter((x) => {
-      const avv = x.casa === 'CUS Trento' ? x.trasferta : x.casa;
-      return stessaSquadra(avv, nome) && 'risultato' in x && x.risultato;
-    }) as Avversaria['precedenti'];
-    return { nome, difficolta, posizione: pos, precedenti };
+    return { nome, difficolta, posizione: pos, divisa: divisaDi(nome) };
   });
 })();
 

@@ -8,59 +8,63 @@ import { mister } from '../data/roster';
 import { audio } from '../audio';
 
 const NS = 'http://www.w3.org/2000/svg';
-const BLU = '#1a2f4b';
-const ORO = '#f2a93b';
+const BLU = '#1b2c4d';
+const ORO = '#efb035';
+const ORO_SCURO = '#c98a1f';
 
 export type PosaAquila = 'idle' | 'copre' | 'tifo' | 'gioia' | 'solenne' | 'svenuta' | 'offesa' | 'starnuto' | 'volo';
 
+// coordinate del logo originale (250×236): lo scudo è il corpo, la testa bianca è dentro lo scudo
+const ALA = `<path d="M40,150 C16,126 -10,114 -30,120 L-16,131 L-34,139 L-14,145 L-28,155 L-6,157 L-18,168 L4,167 C18,170 32,165 42,158 Z" fill="${BLU}"/>
+  <path d="M30,146 C14,132 -2,126 -14,126 M30,154 C14,146 0,144 -12,147 M32,160 C18,158 6,159 -4,161" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+
 const SVG = `
-<svg viewBox="0 0 200 230" xmlns="${NS}" aria-hidden="true">
+<svg viewBox="-45 -14 340 262" xmlns="${NS}" aria-hidden="true">
   <g class="aq-tutta">
-    <g class="aq-ala aq-ala-sx">
-      <path d="M66,146 C44,118 20,104 4,110 L16,121 L2,129 L18,135 L6,145 L24,148 L14,158 L34,158 L28,168 C46,168 60,160 70,154 Z" fill="${BLU}"/>
-      <path d="M58,140 C42,124 26,116 14,116 M58,148 C42,138 28,134 18,136 M60,154 C46,150 34,150 24,152" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
-    </g>
-    <g class="aq-ala aq-ala-dx" transform="translate(200,0) scale(-1,1)">
-      <path d="M66,146 C44,118 20,104 4,110 L16,121 L2,129 L18,135 L6,145 L24,148 L14,158 L34,158 L28,168 C46,168 60,160 70,154 Z" fill="${BLU}"/>
-      <path d="M58,140 C42,124 26,116 14,116 M58,148 C42,138 28,134 18,136 M60,154 C46,150 34,150 24,152" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
-    </g>
+    <g class="aq-ala aq-ala-sx">${ALA}</g>
+    <g class="aq-ala aq-ala-dx" transform="translate(249.2,0) scale(-1,1)">${ALA}</g>
     <g class="aq-corpo">
-      <path d="M56,140 L144,140 L152,186 L100,218 L48,186 Z" fill="${BLU}"/>
-      <path d="M66,194 L134,194 L100,212 Z" fill="#fff"/>
-      <rect x="30" y="160" width="140" height="26" rx="3" fill="${BLU}" stroke="#fff" stroke-width="2.5"/>
-      <text x="100" y="178.5" text-anchor="middle" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="600" font-size="17" letter-spacing=".6" fill="#fff">CUS TRENTO C5</text>
-      <g class="aq-foglio" opacity="0">
-        <rect x="70" y="150" width="60" height="44" rx="3" fill="#fff" stroke="${BLU}" stroke-width="2.5" transform="rotate(-4 100 172)"/>
-        <path d="M78,162 H122 M78,170 H118 M78,178 H112" stroke="#a1a1aa" stroke-width="2.5" transform="rotate(-4 100 172)"/>
-      </g>
+      <path d="M124.6,1 C166,1 190,9 196,24 L227,154 L22,154 L53,24 C59,9 83,1 124.6,1 Z" fill="${BLU}"/>
+      <path d="M20,197 L229,197 L124.6,236 Z" fill="${BLU}"/>
+      <path d="M66,197 L183,197 L124.6,224 Z" fill="#fff"/>
+      <path d="M111,213 q6.8,-5 13.6,0 q6.8,-5 13.6,0" stroke="#9ca3af" stroke-width="1.3" fill="none"/>
+      <rect x="0" y="151" width="249.2" height="47" fill="${BLU}"/>
+      <text x="124.6" y="187.5" text-anchor="middle" textLength="232" lengthAdjust="spacingAndGlyphs" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="600" font-size="36" fill="#fff" stroke="#fff" stroke-width="1.4" paint-order="stroke">CUS TRENTO C5</text>
     </g>
     <g class="aq-testa">
-      <path d="M100,20 C128,20 148,28 156,44 L162,92 C164,114 158,132 148,148 L52,148 C42,132 36,114 38,92 L44,44 C52,28 72,20 100,20 Z" fill="${BLU}"/>
-      <path d="M100,29 C123,29 139,35 147,48 L151,92 L158,114 L146,109 L142,130 L130,117 L120,140 L108,123 L100,142 L92,123 L80,140 L70,117 L58,130 L54,109 L42,114 L49,92 L53,48 C61,35 77,29 100,29 Z" fill="#fff"/>
+      <path class="aq-faccia" d="M66,25 C88,6 161,6 183,25 L201,77 L217,98 L199,104 L209,121 L189,124 L184,148 L160,129 L124.6,158 L89,129 L65,148 L60,124 L40,121 L50,104 L32,98 L48,77 L66,25 Z" fill="#fff"/>
+      <path class="aq-maschera" d="M55,29 L114,45 L124.6,47 L135,45 L194,29 L192,40 L146,55 L124.6,58 L103,55 L57,40 Z" fill="${BLU}"/>
+      <path class="aq-mento" d="M84,82 C98,70 112,60 124.6,55 C137,60 151,70 165,82 L124.6,136 Z" fill="${BLU}"/>
       <g class="aq-occhio aq-occhio-sx">
-        <ellipse cx="76" cy="83" rx="11" ry="9" fill="#d9a441" stroke="${BLU}" stroke-width="2"/>
-        <circle class="aq-pupilla" cx="77" cy="84" r="4.6" fill="#0b1220"/>
-        <rect class="aq-palpebra" x="63" y="72" width="26" height="22" fill="#fff"/>
-        <path class="aq-x" d="M68,76 L84,90 M84,76 L68,90" stroke="${BLU}" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+        <path d="M70,42 L110,54 C107,63 99,68 90,67 C80,66 73,58 70,42 Z" fill="${ORO}" stroke="${BLU}" stroke-width="3" stroke-linejoin="round"/>
+        <circle class="aq-pupilla" cx="96" cy="57" r="3.2" fill="#0b1220"/>
+        <path class="aq-palpebra" d="M70,42 L110,54 C107,63 99,68 90,67 C80,66 73,58 70,42 Z" fill="${BLU}"/>
+        <path class="aq-x" d="M82,48 L98,62 M98,48 L82,62" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
       </g>
       <g class="aq-occhio aq-occhio-dx">
-        <ellipse cx="124" cy="83" rx="11" ry="9" fill="#d9a441" stroke="${BLU}" stroke-width="2"/>
-        <circle class="aq-pupilla" cx="123" cy="84" r="4.6" fill="#0b1220"/>
-        <rect class="aq-palpebra" x="111" y="72" width="26" height="22" fill="#fff"/>
-        <path class="aq-x" d="M116,76 L132,90 M132,76 L116,90" stroke="${BLU}" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
+        <path d="M179.2,42 L139.2,54 C142.2,63 150.2,68 159.2,67 C169.2,66 176.2,58 179.2,42 Z" fill="${ORO}" stroke="${BLU}" stroke-width="3" stroke-linejoin="round"/>
+        <circle class="aq-pupilla" cx="153.2" cy="57" r="3.2" fill="#0b1220"/>
+        <path class="aq-palpebra" d="M179.2,42 L139.2,54 C142.2,63 150.2,68 159.2,67 C169.2,66 176.2,58 179.2,42 Z" fill="${BLU}"/>
+        <path class="aq-x" d="M151,48 L167,62 M167,48 L151,62" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity="0"/>
       </g>
-      <path class="aq-sopracciglia" d="M56,62 L90,72 L100,82 L110,72 L144,62 L138,78 L114,82 L100,93 L86,82 L62,78 Z" fill="${BLU}"/>
       <g class="aq-lacrime" opacity="0">
-        <path class="aq-lacrima" d="M70,96 C66,104 66,108 70,110 C74,108 74,104 70,96 Z" fill="#7dd3fc"/>
-        <path class="aq-lacrima" d="M130,96 C126,104 126,108 130,110 C134,108 134,104 130,96 Z" fill="#7dd3fc"/>
+        <path class="aq-lacrima" d="M84,70 C80,78 80,82 84,84 C88,82 88,78 84,70 Z" fill="#7dd3fc"/>
+        <path class="aq-lacrima" d="M165,70 C161,78 161,82 165,84 C169,82 169,78 165,70 Z" fill="#7dd3fc"/>
       </g>
-      <ellipse class="aq-bocca" cx="100" cy="104" rx="12" ry="7" fill="#3b0d0d"/>
-      <path class="aq-becco-giu" d="M84,100 L100,104 L116,100 L100,130 Z" fill="#e0912a" stroke="${BLU}" stroke-width="2.5" stroke-linejoin="round"/>
-      <path class="aq-becco-su" d="M100,76 L123,97 L100,106 L77,97 Z" fill="${ORO}" stroke="${BLU}" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse class="aq-bocca" cx="124.6" cy="104" rx="15" ry="8" fill="#3b0d0d"/>
+      <path class="aq-becco-giu" d="M101,96 C111,99 119,103 124.6,109 C130,103 138,99 148,96 L124.6,128 Z" fill="${ORO}" stroke="${ORO_SCURO}" stroke-width="1.5" stroke-linejoin="round"/>
+      <g class="aq-becco-su">
+        <path d="M124.6,55 C137,61 151,72 162,85 C150,90 136,96 124.6,108 C113,96 99,90 87,85 C98,72 112,61 124.6,55 Z" fill="${ORO}"/>
+        <path d="M117,64 C113,72 113,80 117,88 M132,64 C136,72 136,80 132,88 M102,84 C110,86 117,92 121,100 M147,84 C139,86 132,92 128,100" stroke="${ORO_SCURO}" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g class="aq-foglio" opacity="0">
+      <rect x="92" y="168" width="66" height="48" rx="3" fill="#fff" stroke="${BLU}" stroke-width="2.5" transform="rotate(-5 125 192)"/>
+      <path d="M100,180 H150 M100,189 H146 M100,198 H138" stroke="#a1a1aa" stroke-width="2.5" transform="rotate(-5 125 192)"/>
     </g>
     <g class="aq-mani" opacity="0">
-      <path d="M40,150 C46,118 60,96 86,88 L92,96 L84,100 L90,106 L80,110 L84,116 L72,118 C62,126 56,138 54,150 Z" fill="${BLU}"/>
-      <path d="M160,150 C154,118 140,96 114,88 L108,96 L116,100 L110,106 L120,110 L116,116 L128,118 C138,126 144,138 146,150 Z" fill="${BLU}"/>
+      <path d="M24,150 C34,104 56,72 96,58 L104,66 L94,72 L102,80 L88,84 L96,92 L78,94 C62,106 52,128 48,150 Z" fill="${BLU}" stroke="#fff" stroke-width="2"/>
+      <path d="M225.2,150 C215.2,104 193.2,72 153.2,58 L145.2,66 L155.2,72 L147.2,80 L161.2,84 L153.2,92 L171.2,94 C187.2,106 197.2,128 201.2,150 Z" fill="${BLU}" stroke="#fff" stroke-width="2"/>
     </g>
   </g>
 </svg>`;
@@ -88,6 +92,7 @@ class Aquila {
   private tocchi = 0;
   private toccoT = 0;
   private voloDentro = -1;
+  private apertura = 0;
   private timer: number[] = [];
   onEasterEgg: (() => void) | null = null;
 
@@ -324,7 +329,7 @@ class Aquila {
     const apri = p === 'gioia' || p === 'tifo' ? Math.max(this.becco, 0.6 + Math.sin(t * 12) * 0.3) : p === 'starnuto' && k < 0.4 ? 1 : this.becco;
 
     let tuttaY = 0, tuttaR = 0, tuttaS = 1, tuttaX = 0;
-    let testaR = this.guardaX * 9, testaY = rid ? 0 : Math.sin(t * 2.1) * 1.6;
+    let testaR = this.guardaX * 4, testaY = rid ? 0 : Math.sin(t * 2.1) * 1.6;
     let alaSx = rid ? 0 : Math.sin(t * 1.6) * 4, alaDx = alaSx;
     const respiro = rid ? 1 : 1 + Math.sin(t * 2.1) * 0.015;
 
@@ -341,7 +346,7 @@ class Aquila {
           alaSx = -40 + Math.sin(t * 6) * 40;
           alaDx = -40 + Math.sin(t * 6 - 1.6) * 40;
           tuttaY = -Math.abs(Math.sin(t * 6)) * 8;
-          testaR = Math.sin(t * 6) * 8;
+          testaR = Math.sin(t * 6) * 3;
         }
         break;
       case 'copre':
@@ -396,22 +401,26 @@ class Aquila {
     }
 
     const set = (el: SVGGraphicsElement, tr: string) => el.setAttribute('transform', tr);
-    set(this.q.tutta, `translate(${tuttaX.toFixed(1)} ${tuttaY.toFixed(1)}) rotate(${tuttaR.toFixed(1)} 100 200) translate(100 150) scale(${tuttaS}) translate(-100 -150)`);
-    set(this.q['ala-sx'], `rotate(${alaSx.toFixed(1)} 66 150)`);
-    set(this.q['ala-dx'], `translate(200,0) scale(-1,1) rotate(${alaDx.toFixed(1)} 66 150)`);
-    set(this.q.corpo, `translate(100 218) scale(1 ${respiro.toFixed(3)}) translate(-100 -218)`);
-    set(this.q.testa, `translate(0 ${testaY.toFixed(1)}) rotate(${testaR.toFixed(1)} 100 140)`);
+    set(this.q.tutta, `translate(${tuttaX.toFixed(1)} ${tuttaY.toFixed(1)}) rotate(${tuttaR.toFixed(1)} 125 230) translate(125 150) scale(${tuttaS}) translate(-125 -150)`);
+    // le ali (non sono nel logo) stanno nascoste dietro lo scudo e si aprono solo quando serve
+    const aperte = ['tifo', 'gioia', 'volo', 'svenuta'].includes(p) || this.voloDentro >= 0 ? 1 : 0;
+    this.apertura += (aperte - this.apertura) * Math.min(1, dt * 8);
+    const sc = (0.25 + 0.75 * this.apertura).toFixed(3);
+    set(this.q['ala-sx'], `rotate(${alaSx.toFixed(1)} 40 155) translate(40 155) scale(${sc}) translate(-40 -155)`);
+    set(this.q['ala-dx'], `translate(249.2,0) scale(-1,1) rotate(${alaDx.toFixed(1)} 40 155) translate(40 155) scale(${sc}) translate(-40 -155)`);
+    set(this.q.corpo, `translate(125 236) scale(1 ${respiro.toFixed(3)}) translate(-125 -236)`);
+    set(this.q.testa, `translate(${(this.guardaX * 4).toFixed(1)} ${testaY.toFixed(1)}) rotate(${testaR.toFixed(1)} 125 150)`);
     for (const lato of ['sx', 'dx'] as const) {
       const occ = this.q['occhio-' + lato];
       const pal = occ.querySelector('.aq-palpebra') as SVGGraphicsElement;
-      const cy = 72;
+      const cy = 43;
       set(pal, `translate(0 ${cy}) scale(1 ${palpebra.toFixed(2)}) translate(0 ${-cy})`);
       const pup = occ.querySelector('.aq-pupilla') as SVGGraphicsElement;
       set(pup, `translate(${(this.guardaX * 3.5).toFixed(1)} 0)`);
     }
-    set(this.q['becco-giu'], `translate(0 ${(apri * 9).toFixed(1)})`);
+    set(this.q['becco-giu'], `translate(0 ${(apri * 11).toFixed(1)})`);
     this.q.bocca.setAttribute('opacity', apri > 0.05 ? '1' : '0');
-    set(this.q.bocca, `translate(100 104) scale(1 ${(0.3 + apri).toFixed(2)}) translate(-100 -104)`);
+    set(this.q.bocca, `translate(125 104) scale(1 ${(0.3 + apri).toFixed(2)}) translate(-125 -104)`);
     if (p === 'gioia' && !rid) {
       this.q.lacrime.querySelectorAll('.aq-lacrima').forEach((l, i) => {
         const y = ((t * 40 + i * 13) % 26);

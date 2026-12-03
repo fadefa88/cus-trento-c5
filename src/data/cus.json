@@ -587,5 +587,85 @@
     "vittorie": 178,
     "pareggi": 55,
     "sconfitte": 178
+  },
+  "diviseAvversarie": {
+    "_nota": "Colori sociali (non foto delle divise di gara). 'fonte' dice da dove vengono, 'certezza' quanto sono sicuri: correggili qui se una squadra gioca con altri colori.",
+    "Futsal Conegliano Montello": {
+      "maglia": "#1e3a8a",
+      "pantaloncini": "#1e3a8a",
+      "colori": "blu, giallo, azzurro",
+      "fonte": "logo della società",
+      "certezza": "bassa"
+    },
+    "Futsal Villorba": {
+      "maglia": "#facc15",
+      "pantaloncini": "#1e40af",
+      "colori": "gialloblù",
+      "fonte": "https://divisionecalcioa5.it/team/futsal-villorba/",
+      "certezza": "media"
+    },
+    "Futsal Atesina": {
+      "maglia": "#ffffff",
+      "pantaloncini": "#1e40af",
+      "colori": "bianco, rosso, blu (trasferta verde)",
+      "fonte": "https://divisionecalcioa5.it/team/futsal-atesina/",
+      "certezza": "media"
+    },
+    "Eagles Futsal": {
+      "maglia": "#1e40af",
+      "pantaloncini": "#1e40af",
+      "colori": "blu e giallo",
+      "fonte": "https://divisionecalcioa5.it/team/eagles-futsal/",
+      "certezza": "media"
+    },
+    "Elmas": {
+      "maglia": "#facc15",
+      "pantaloncini": "#111111",
+      "colori": "giallo e nero",
+      "fonte": "https://divisionecalcioa5.it/team/elmas/",
+      "certezza": "media"
+    },
+    "Futsal Jesolo": {
+      "maglia": "#38bdf8",
+      "pantaloncini": "#7b1e2b",
+      "colori": "azzurro e granata",
+      "fonte": "https://divisionecalcioa5.it/team/futsal-jesolo/",
+      "certezza": "media"
+    },
+    "Canottieri Belluno": {
+      "maglia": "#ffffff",
+      "pantaloncini": "#1e40af",
+      "colori": "bianco e blu",
+      "fonte": "https://divisionecalcioa5.it/team/canottieri-belluno/",
+      "certezza": "media"
+    },
+    "Real Bubi Merano": {
+      "maglia": "#facc15",
+      "pantaloncini": "#dc2626",
+      "colori": "giallo e rosso",
+      "fonte": "https://divisionecalcioa5.it/team/real-bubi-merano/",
+      "certezza": "media"
+    },
+    "Atletico Sestu": {
+      "maglia": "#38bdf8",
+      "pantaloncini": "#ffffff",
+      "colori": "bianco e azzurro",
+      "fonte": "logo della società",
+      "certezza": "bassa"
+    },
+    "Manzano BRN 1988": {
+      "maglia": "#1e40af",
+      "pantaloncini": "#facc15",
+      "colori": "blu e giallo",
+      "fonte": "logo della società",
+      "certezza": "bassa"
+    },
+    "Trento": {
+      "maglia": "#facc15",
+      "pantaloncini": "#1e3a8a",
+      "colori": "giallo e blu",
+      "fonte": "https://divisionecalcioa5.it/team/trento-1921/",
+      "certezza": "media"
+    }
   }
 }

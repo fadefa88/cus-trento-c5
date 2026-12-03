@@ -19,7 +19,8 @@ export type EffettoImprevisto =
   | 'cronometro' // il cronometro va avanti di 5 secondi
   | 'avversari_fermi' // gli avversari si fermano per un attimo
   | 'al_portiere' // la palla torna al nostro portiere
-  | 'scambio'; // il giocatore si scambia posto con un compagno
+  | 'scambio' // il giocatore si scambia posto con un compagno
+  | 'autogol'; // il giocatore segna nella nostra porta: gol per loro
 
 export interface Imprevisto {
   testo: string;
@@ -60,6 +61,17 @@ export const imprevisti: Imprevisto[] = [
   { effetto: 'avversari_fermi', testo: 'Gli avversari si fermano a rivedere il replay del gol di prima. Comprensibile.' },
   { effetto: 'al_portiere', testo: '{giocatore} chiede palla, la riceve e la ridà subito a {portiere}. Tradizione.' },
   { effetto: 'scambio', testo: '{giocatore} e un compagno si scambiano posizione: hanno letto la lavagna al contrario.' },
+  // il social media manager (personaggio inventato: nessuna persona reale)
+  { effetto: 'fermo', testo: 'Il social media manager entra in campo: "{giocatore}, rifacciamo la storia? Era mossa."' },
+  { effetto: 'buio', testo: 'Il social media manager accende la ring light a bordo campo. Accecati tutti, soprattutto noi.' },
+  { effetto: 'palla_persa', testo: '{giocatore} si gira verso il telefono del social media manager. Ottimo profilo. Palla a loro.' },
+  { effetto: 'avversari_fermi', testo: 'Il social media manager chiede un selfie agli avversari. Accettano: che signori.' },
+  { effetto: 'metro_zero', testo: 'Il social media manager: «Ragazzi, rifate l’azione in verticale, per i reel». Tiki-taka da capo.' },
+  { effetto: 'cronometro', testo: "Il social media manager fa partire la diretta: per l'emozione il cronometrista salta 5 secondi." },
+  // autogol
+  { effetto: 'autogol', testo: 'Autogol di {giocatore}. Un tiro finalmente imparabile: peccato fosse la nostra porta.' },
+  { effetto: 'autogol', testo: '{giocatore} anticipa tutti, anche {portiere}. Autogol. Il gesto tecnico era notevole.' },
+  { effetto: 'autogol', testo: 'Retropassaggio di {giocatore} a {portiere}. Troppo preciso: autogol.' },
 ];
 
 export type AnimContropiede = 'corsa' | 'passeggiata' | 'pallonetto' | 'tiki' | 'tunnel';
@@ -156,6 +168,7 @@ export const fumetti = {
   guarda: '…',
   esce: '📚 scusate!',
   vaga: '🚆 il treno!',
+  autogol: '…ops',
 };
 
 /** scritte a tutto schermo durante la partita */
@@ -254,7 +267,6 @@ export const interfaccia = {
   marcatoriVuoto: 'Marcatori CUS: nessuno (la porta era in pausa caffè)',
   marcatori: 'Marcatori CUS: ',
   furbizia: 'Furbizia della porta avversaria',
-  precedente: 'Precedente reale in stagione',
   panchina: 'In panchina: Mister ',
   copiato: 'Testo copiato: incollalo dove vuoi.',
   achievementSegreto: 'Achievement segreto. Sembra impossibile.',

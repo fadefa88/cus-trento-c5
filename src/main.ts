@@ -23,7 +23,7 @@ let avversaria: Avversaria | null = null;
 let nuoviAch: string[] = [];
 
 const logo = new Image();
-logo.src = asset('assets/cus/logo.webp');
+logo.src = asset('assets/cus/logo-grande.webp');
 document.querySelectorAll('.footer').forEach((f) => (f.textContent = footer));
 $('#sottotitolo').textContent = interfaccia.sottotitolo;
 
@@ -92,7 +92,7 @@ function gioca() {
   avversaria = av;
   mostra('s-partita');
   gioco.avvia(
-    { avversario: av.nome, livello: av.difficolta, durata: config.durataPartita, quintetto, rng, coloreAvv: sessione.coloreAvversaria() },
+    { avversario: av.nome, livello: av.difficolta, durata: config.durataPartita, quintetto, rng, coloreAvv: av.divisa.maglia, pantaloncinAvv: av.divisa.pantaloncini },
     {
       onEvento: (e) => {
         if (e.tipo === 'suono') audio.play(e.id);

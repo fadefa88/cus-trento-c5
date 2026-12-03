@@ -104,6 +104,8 @@ export interface ConfigPartita {
   quintetto: Giocatore[]; // [portiere, 4 di movimento]
   rng: Rng;
   coloreAvv: string;
+  /** pantaloncini dell'avversaria (facoltativo) */
+  pantaloncinAvv?: string;
 }
 
 const VEL_PASSAGGIO = 17;
@@ -934,7 +936,8 @@ export class Partita {
     if (!this.rng.chance(p)) return;
     this.cooldownImprevisto = 4.5;
     let imp = this.deckImprevisti.draw(this.rng);
-    if (imp.effetto === 'porta_grande' && !this.rng.chance(0.5)) imp = this.deckImprevisti.draw(this.rng);
+    // porta grande e autogol sono rari: metà delle volte si pesca un altro imprevisto
+    if ((imp.effetto === 'porta_grande' || imp.effetto === 'autogol') && !this.rng.chance(0.5)) imp = this.deckImprevisti.draw(this.rng);
     this.applicaImprevisto(imp, ricevente);
   }
 
@@ -1018,6 +1021,19 @@ export class Partita {
         [chi.y, altro.y] = [altro.y, chi.y];
         break;
       }
+      case 'autogol':
+        // gol per loro, poi si riparte da centrocampo
+        this.punteggio.avv++;
+        this.tabellone.avv++;
+        this.stat.subiti++;
+        this.subitiConsecutivi++;
+        this.emit({ tipo: 'tabellone' });
+        this.emit({ tipo: 'suono', id: 'gol_loro' });
+        this.emit({ tipo: 'fx', id: 'gol_loro' });
+        this.fumetto(chi, fumetti.autogol, 2.5);
+        if (this.tempo > 0) this.calcioDInizio();
+        else this.fischioFinale();
+        break;
     }
   }
 

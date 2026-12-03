@@ -279,8 +279,6 @@ h1 { line-height: 0.86; }
 .giornale .card-pad h2 { margin: 12px 0 10px; }
 .giornale .news-meta { line-height: 1.4; }
 .giornale .news-meta i { color: var(--red); }
-.precedente { margin-top: 14px; background: #fafafa; border: 1px solid var(--line); border-radius: 20px; padding: 12px 14px; font-size: 14px; line-height: 1.35; }
-.precedente small { display: block; font-family: var(--font-display); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #71717a; margin-bottom: 4px; }
 .post-azioni { justify-content: center; margin: 10px 0 14px; }
 .post-azioni .btn { flex: 1; }
 #b-ancora { margin-bottom: 0; }
