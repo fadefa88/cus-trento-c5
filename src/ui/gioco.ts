@@ -61,7 +61,7 @@ export class SchermataGioco {
     $('#tabellone').classList.remove('crepa-1', 'crepa-2', 'sfarfalla');
     this.aggiornaTabellone(false);
     aquila.monta($('#slot-gioco'), 'gioco');
-    setTimeout(() => this.m && aquila.fischio(), 350);
+    aquila.dopo(350, () => aquila.fischio());
     this.resize();
     this.last = performance.now();
     cancelAnimationFrame(this.raf);

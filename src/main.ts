@@ -61,7 +61,7 @@ function titolo() {
   aquila.monta($('#slot-titolo'), 'titolo');
   if (primaVolta) aquila.vola();
   // si presenta (la voce parte solo dopo il primo tocco: prima il browser tiene l'audio bloccato)
-  setTimeout(() => aquila.presentati(), primaVolta ? 1100 : 250);
+  aquila.dopo(primaVolta ? 1100 : 250, () => aquila.presentati());
   primaVolta = false;
 }
 
@@ -149,4 +149,4 @@ function dopoPartita(m: Partita) {
 titolo();
 
 // solo in sviluppo: accesso per i test dal browser
-if (import.meta.env.DEV) (window as unknown as { __cus: unknown }).__cus = { gioco, sessione, esc, aquila, forzaRidotte };
+if (import.meta.env.DEV) (window as unknown as { __cus: unknown }).__cus = { gioco, sessione, esc, aquila, forzaRidotte, audio };

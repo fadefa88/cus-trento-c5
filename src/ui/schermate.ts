@@ -237,7 +237,8 @@ function animaPost(scusa: string) {
   else {
     audio.play('whoosh');
     setTimeout(() => !fermato && audio.play('timbro'), 1250);
-    post.addEventListener('pointerdown', completa, { once: true });
+    // click e non pointerdown: sul telefono lo scroll inizia con pointerdown e salterebbe tutto
+    post.addEventListener('click', completa, { once: true });
   }
   // macchina da scrivere: parte quando le pagelle entrano a schermo
   const pagelle = post.querySelector('.pagelle');
@@ -263,7 +264,7 @@ function animaPost(scusa: string) {
     io.observe(pagelle);
   }
   aquila.monta($('#slot-post'), 'post');
-  setTimeout(() => aquila.leggiScusa(scusa), motion.ridotte ? 0 : 900);
+  aquila.dopo(motion.ridotte ? 0 : 900, () => aquila.leggiScusa(scusa));
 }
 
 let immaginePronta: File | null = null;

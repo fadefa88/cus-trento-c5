@@ -679,7 +679,9 @@ export class Partita {
     }
     // "palo": etichetta solo grafica su un tiro già deciso (respinta o fuori di pochissimo)
     const s = this.porta.s;
-    const vicinoPalo = Math.min(Math.abs(bx - (s.x - s.w / 2)), Math.abs(bx - (s.x + s.w / 2))) < 0.45 && s.alpha > 0.5;
+    // solo se la porta è in piedi e al suo posto: se è in volo o girata non c'è un palo da prendere
+    const inPiedi = s.alpha > 0.5 && s.lift < 0.35 && Math.abs(s.rot) < Math.PI / 2 && Math.abs(s.tilt) < 0.5 && Math.abs(s.y) < 0.6;
+    const vicinoPalo = inPiedi && Math.min(Math.abs(bx - (s.x - s.w / 2)), Math.abs(bx - (s.x + s.w / 2))) < 0.9;
     if (esito === 'respinta' || (esito === 'fuori' && vicinoPalo)) this.emit({ tipo: 'fx', id: 'palo' });
     if (esito === 'respinta') this.say(cronaca.respintaPorta, 'male');
     else if (esito === 'nascosta') this.say(cronaca.portaNascosta, 'male');

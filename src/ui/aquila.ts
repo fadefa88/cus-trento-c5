@@ -88,6 +88,7 @@ class Aquila {
   private tocchi = 0;
   private toccoT = 0;
   private voloDentro = -1;
+  private timer: number[] = [];
   onEasterEgg: (() => void) | null = null;
 
   constructor() {
@@ -116,11 +117,21 @@ class Aquila {
   monta(slot: HTMLElement, variante: 'titolo' | 'gioco' | 'post') {
     this.box.dataset.v = variante;
     if (this.box.parentElement !== slot) slot.appendChild(this.box);
+    // le battute programmate per la schermata precedente non devono arrivare qui
+    this.timer.forEach(clearTimeout);
+    this.timer = [];
+    this.guardaTarget = 0;
+    this.voloDentro = -1;
     this.coda = [];
     this.battuta = null;
     this.fumetto.classList.remove('on');
     this.setPosa('idle');
     this.avvia();
+  }
+
+  /** esegue fn dopo ms, ma solo se l'Aquila nel frattempo non ha cambiato schermata */
+  dopo(ms: number, fn: () => void) {
+    this.timer.push(window.setTimeout(fn, ms));
   }
 
   /** entra in scena in volo (schermata iniziale) */

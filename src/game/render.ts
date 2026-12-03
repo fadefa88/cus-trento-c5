@@ -632,7 +632,8 @@ export class Renderer {
     this.faccia(faccia, 1.7 * Math.min(1, Math.max(0.5, s.w / 3)), m);
     if (m.porta.stordita > 0) {
       this.uccellini();
-      if (!motion.ridotte && Math.random() < 0.05) this.emetti('zeta', 1.2, -2.2, 1, '#fff');
+      // le particelle sono in coordinate del campo, non della porta
+      if (!motion.ridotte && Math.random() < 0.05) this.emetti('zeta', s.x + 1.2, s.y - 2.4, 1, '#fff');
     }
     if (s.tazzina) {
       ctx.fillStyle = '#fff';
