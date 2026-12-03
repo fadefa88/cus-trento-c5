@@ -35,7 +35,8 @@ Non serve configurare il server: sono solo file statici.
 - **Trascina verso la porta** per tirare. Più sei vicino, più la porta è nervosa e scappa.
 - **Tiki-taka-metro:** 5 passaggi riusciti di fila e la porta resta stordita per 2 secondi. È l'unica vera occasione.
 - Se tieni palla troppo a lungo te la rubano. Palla persa = contropiede (e gol, quasi sempre).
-- Partita da 90 secondi, stagione da 5 partite.
+- Partita da 90 secondi contro una squadra della Serie B sorteggiata a caso (mai la stessa due volte di fila).
+  Finita la partita, "Gioca ancora" ne fa partire subito un'altra. La porta è più furba contro le squadre più in alto nella classifica reale.
 
 ## Aggiornare i dati
 
@@ -47,8 +48,9 @@ solo i campi che servono al gioco. Per aggiornarlo a mano:
 - **giocatori** in `rosa`: `id` (slug del sito), `nome`, `cognome`, `ruolo` (`portiere` | `centrale` |
   `laterale` | `pivot` | `universale`), `numero`;
 - **mister** in `mister`;
-- **risultati reali** in `risultati` (usati solo per il "precedente reale" nella schermata prepartita);
-- **classifica reale** in `classifica` (serve a dare la forza alle avversarie nella classifica simulata).
+- **avversarie** in `avversarie`: le squadre della Serie B tra cui si sorteggia;
+- **risultati reali** in `risultati` (usati per il "precedente reale" nel giornale dopo la partita);
+- **classifica reale** in `classifica` (decide quanto è furba la porta di ogni avversaria).
 
 Se un giocatore nuovo entra nel quintetto proposto, aggiorna anche `quintettoIniziale` in `config.ts`.
 
@@ -61,11 +63,11 @@ soprannomi: ['Il Fuorisede', ...],  // pool dei soprannomi inventati
 tic: [...],                         // elenco dei tic (descrizione, fumetto, riga del cronista)
 ticPersonalizzati: { 'davide-filippi': 'treno' },  // tic fisso per un giocatore; gli altri sono a caso
 quintettoIniziale: [...],           // quintetto proposto la prima volta
-stagione: ['Trento', ...],          // le 5 avversarie, in ordine di difficoltà
+avversarie: [],                     // vuoto = tutta la Serie B; oppure solo alcune: ['Trento', 'Elmas']
 durataPartita: 90,
 ```
 
-I tic vengono riassegnati a caso a ogni stagione. Regola: solo gioco o vita universitaria,
+I tic vengono assegnati a caso a ogni apertura del gioco. Regola: solo gioco o vita universitaria,
 mai aspetto fisico, origini, genere o vita privata.
 
 ### Testi: `src/data/testi.ts`
@@ -74,7 +76,7 @@ Tutti i testi del gioco sono qui: imprevisti (33, ognuno con il suo effetto sul 
 battute del cronista e del mister, schivate della porta, fumetti, scritte a tutto schermo, titoli di giornale (42),
 scuse del mister (26 + pareggio e vittoria), pagelle, achievement, testi delle schermate, condivisione e footer.
 I tic dei giocatori sono in `config.ts`. Restano in `index.html` solo le etichette fisse dei pulsanti
-e dei titoli delle schermate (es. "Gioca la stagione", "Conferma quintetto").
+e dei titoli delle schermate (es. "Gioca", "Conferma quintetto").
 Segnaposto: `{giocatore}`, `{portiere}`, `{mister}`, `{marcatore}`, `{avversario}`, `{gf}`, `{gs}`,
 `{campo}`, `{passaggi}`, `{dignita}`. Vengono riempiti con i dati veri.
 
@@ -97,7 +99,7 @@ Per aggiungere un imprevisto scegli un `effetto` già esistente: `esce`, `fermo`
 ```
 src/
   data/cus.json        dati reali (rosa, mister, risultati, classifica)
-  data/config.ts       nomi reali, esclusi, tic, quintetto, stagione
+  data/config.ts       nomi reali, esclusi, tic, quintetto, avversarie
   data/testi.ts        tutti i testi
   data/roster.ts       costruisce la rosa dai dati + config
   game/match.ts        simulazione della partita (nessun DOM, testabile)
@@ -105,8 +107,8 @@ src/
   game/render.ts       disegno su canvas
   game/rng.ts          random con seme
   ui/gioco.ts          schermata di gioco, input touch/mouse, tabellone, cronaca
-  ui/schermate.ts      quintetto, prepartita, dopo partita, fine stagione, achievement, condivisione
-  stagione.ts          stagione, Dignitometro, pagelle, classifica
+  ui/schermate.ts      quintetto, dopo partita, achievement, condivisione
+  sessione.ts          sorteggio avversaria, Dignitometro, pagelle, testi post-partita
   audio.ts             fischio, pallone, pubblico di 3 persone (WebAudio)
   storage.ts           record e achievement in localStorage (sempre in try/catch)
 scripts/sim-test.ts    simulazione headless per il bilanciamento
@@ -115,5 +117,4 @@ scripts/sim-test.ts    simulazione headless per il bilanciamento
 ## Note
 
 - Tono: autoironia affettuosa. Avversarie e arbitri senza nomi di persone, trattati con rispetto.
-- La classifica di fine stagione è del gioco: le partite tra le altre squadre sono simulate, e la UI lo dice.
 - Footer: "Gioco satirico del CUS Trento C5 su se stesso".

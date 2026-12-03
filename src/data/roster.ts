@@ -69,12 +69,29 @@ const stessaSquadra = (a: string, b: string) => {
   return x === y || x.includes(y) || y.includes(x);
 };
 
-export const avversarieStagione = config.stagione.map((nome, i) => {
-  const precedente = cus.risultati.filter((r) => {
-    const avv = r.casa === 'CUS Trento' ? r.trasferta : r.casa;
-    return stessaSquadra(avv, nome) && 'risultato' in r && r.risultato;
-  }) as Array<(typeof cus.risultati)[number] & { risultato: string }>;
-  return { nome, difficolta: i, precedenti: precedente };
-});
+export interface Avversaria {
+  nome: string;
+  /** 0..4: più è in alto nella classifica reale, più la porta è furba */
+  difficolta: number;
+  posizione: number | null;
+  precedenti: Array<(typeof cus.risultati)[number] & { risultato: string }>;
+}
+
+/** tutte le avversarie della Serie B dal calendario reale (o la lista in config.avversarie) */
+export const avversarieSerieB: Avversaria[] = (() => {
+  const nomi = config.avversarie.length ? config.avversarie : cus.avversarie;
+  // stessa squadra scritta in due modi (es. "Futsal Conegliano" / "Futsal Conegliano Montello"): si tiene il nome più lungo
+  const unici = nomi.filter((n) => !nomi.some((m) => m !== n && m.length > n.length && stessaSquadra(m, n)));
+  return unici.map((nome) => {
+    const r = cus.classifica.find((c) => c.squadra !== 'CUS TRENTO' && stessaSquadra(c.squadra, nome));
+    const pos = r ? r.pos : null;
+    const difficolta = pos ? Math.round(((11 - Math.min(pos, 11)) / 10) * 4) : 2;
+    const precedenti = cus.risultati.filter((x) => {
+      const avv = x.casa === 'CUS Trento' ? x.trasferta : x.casa;
+      return stessaSquadra(avv, nome) && 'risultato' in x && x.risultato;
+    }) as Avversaria['precedenti'];
+    return { nome, difficolta, posizione: pos, precedenti };
+  });
+})();
 
 export const classificaReale = cus.classifica;

@@ -225,6 +225,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 800; text-transform:
 .nuovi-ach { display: flex; flex-wrap: wrap; gap: 6px; }
 .badge { background: #fef3c7; color: #78350f; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
 .btn-full { width: 100%; }
+.post-azioni { justify-content: center; margin: 10px 0 14px; }
+.post-azioni .btn { flex: 1; }
+.share-card .capo { display: block; margin-top: 6px; }
+#b-ancora { margin-bottom: 0; }
 
 /* ---------- fine stagione ---------- */
 .classifica { width: 100%; border-collapse: collapse; font-size: 14px; }

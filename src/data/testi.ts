@@ -171,7 +171,12 @@ export const sovraimpressioni = {
 
 /** schermate fuori dal campo */
 export const interfaccia = {
-  sottotitolo: 'Stagione 2026/27. Cinque partite. Una porta che scappa.',
+  sottotitolo: 'Serie B 2026/27. Avversaria a sorteggio. Una porta che scappa.',
+  giocaAncora: 'Gioca ancora',
+  cambiaQuintetto: 'Cambia quintetto',
+  menu: 'Menu',
+  condividi: 'Condividi',
+  capocannoniere: 'Capocannoniere CUS (tutte le tue partite)',
   testata: 'Il Corriere dello 0-3',
   edizione: 'edizione straordinaria',
   marcatoriVuoto: 'Marcatori CUS: nessuno (la porta era in pausa caffè)',
@@ -179,8 +184,6 @@ export const interfaccia = {
   furbizia: 'Furbizia della porta avversaria',
   precedente: 'Precedente reale in stagione',
   panchina: 'In panchina: Mister ',
-  classificaNota: 'Classifica del gioco: le partite tra le altre squadre sono simulate.',
-  capocannoniereVuoto: 'nessuno, ma con stile',
   copiato: 'Testo copiato: incollalo dove vuoi.',
   achievementSegreto: 'Achievement segreto. Sembra impossibile.',
   max4: 'Massimo 4 di movimento: togline uno prima.',
@@ -354,7 +357,7 @@ export interface AchievementDef {
 }
 
 export const achievements: AchievementDef[] = [
-  { id: 'primo_sorriso', titolo: 'Primo sorriso stagionale', descrizione: 'Segna il primo gol della stagione.' },
+  { id: 'primo_sorriso', titolo: 'Primo sorriso stagionale', descrizione: 'Segna il tuo primo gol.' },
   { id: 'tiki_completo', titolo: 'Tiki-taka completo', descrizione: 'Riempi il tiki-taka-metro.' },
   { id: 'porta_ferma', titolo: 'Ho visto la porta ferma', descrizione: 'Tira quando la porta è stordita.' },
   { id: 'palo_caffe', titolo: 'Palo-traversa-caffè', descrizione: 'Fai uscire la porta per il caffè 3 volte.' },
@@ -364,7 +367,8 @@ export const achievements: AchievementDef[] = [
   { id: 'in_quattro', titolo: 'In 4 si gioca meglio', descrizione: 'Segna mentre un compagno è a lezione.' },
   { id: 'misura', titolo: 'Sconfitta di misura', descrizione: 'Perdi con due gol di scarto o meno.' },
   { id: 'pareggio', titolo: 'Recupero agli altri', descrizione: 'Raggiungi il pareggio. Goditelo, dura poco.' },
-  { id: 'stagione', titolo: 'Stagione completata', descrizione: 'Arriva in fondo alle 5 partite. Con dignità, o almeno arrivandoci.' },
+  { id: 'abbonato', titolo: 'Abbonato', descrizione: 'Gioca 5 partite. Il pubblico ora sono 4 persone.' },
+  { id: 'giro_b', titolo: 'Tour della Serie B', descrizione: 'Affronta tutte le squadre della Serie B. Sono state tutte gentili.' },
   { id: 'dignita70', titolo: 'Dignità ritrovata', descrizione: 'Chiudi una partita con almeno 70 di Dignitometro.' },
   { id: 'vittoria', titolo: 'Errore di sistema', descrizione: 'Vinci una partita. Il sistema non era pronto.', segreto: true },
 ];

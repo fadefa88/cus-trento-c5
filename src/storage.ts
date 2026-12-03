@@ -7,14 +7,14 @@ export interface Salvataggio {
   achievement: Record<string, string>; // id → data ISO di sblocco
   record: {
     miglioreDignita: number;
-    miglioreDignitaStagione: number;
-    stagioniCompletate: number;
     golTotali: number;
     partiteGiocate: number;
     vittorie: number;
     miglioreRisultato: string | null; // es. "2-8"
   };
   caffeTotali: number;
+  golPerGiocatore: Record<string, number>; // per il capocannoniere di tutte le partite
+  avversarieAffrontate: string[];
   schivateViste: string[];
   quintetto: string[] | null;
 }
@@ -25,8 +25,10 @@ const base = (): Salvataggio => ({
   versione: 1,
   muto: false,
   achievement: {},
-  record: { miglioreDignita: 0, miglioreDignitaStagione: 0, stagioniCompletate: 0, golTotali: 0, partiteGiocate: 0, vittorie: 0, miglioreRisultato: null },
+  record: { miglioreDignita: 0, golTotali: 0, partiteGiocate: 0, vittorie: 0, miglioreRisultato: null },
   caffeTotali: 0,
+  golPerGiocatore: {},
+  avversarieAffrontate: [],
   schivateViste: [],
   quintetto: null,
 });

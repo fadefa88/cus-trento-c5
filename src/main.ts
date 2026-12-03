@@ -1,5 +1,5 @@
 import './style.css';
-import { costruisciRosa, type Giocatore } from './data/roster';
+import { costruisciRosa, avversarieSerieB, type Giocatore, type Avversaria } from './data/roster';
 import { config } from './data/config';
 import { achievements, footer, interfaccia } from './data/testi';
 import { makeRng } from './game/rng';
@@ -8,15 +8,14 @@ import { SchermataGioco } from './ui/gioco';
 import { $, mostra, asset, esc } from './ui/dom';
 import { audio } from './audio';
 import { leggi, scrivi } from './storage';
-import { Stagione, COLORI_AVV } from './stagione';
-import {
-  sblocca, listaAchievement, schermataQuintetto, schermataPrepartita, schermataErrore, schermataPost, schermataFine,
-} from './ui/schermate';
+import { Sessione } from './sessione';
+import { sblocca, listaAchievement, schermataQuintetto, schermataErrore, schermataPost } from './ui/schermate';
 
 const rng = makeRng();
 let rosa: Giocatore[] = costruisciRosa(rng);
-let stagione = new Stagione(rng, rosa);
+const sessione = new Sessione(rng, rosa);
 let quintetto: Giocatore[] = [];
+let avversaria: Avversaria | null = null;
 let nuoviAch: string[] = [];
 
 const logo = new Image();
@@ -56,7 +55,9 @@ function titolo() {
 
 $('#b-gioca').addEventListener('click', () => {
   audio.sblocca();
-  nuovaStagione();
+  // la prima volta si sceglie il quintetto, poi si gioca subito
+  if (quintetto.length) gioca();
+  else scegliQuintetto();
 });
 $('#b-achievement').addEventListener('click', () => {
   listaAchievement();
@@ -64,33 +65,22 @@ $('#b-achievement').addEventListener('click', () => {
 });
 $('#b-ach-chiudi').addEventListener('click', titolo);
 
-// ---------- flusso stagione ----------
-function nuovaStagione() {
-  rosa = costruisciRosa(rng); // tic riassegnati a ogni stagione
-  stagione = new Stagione(rng, rosa);
-  const salvato = leggi().quintetto ?? config.quintettoIniziale;
+// ---------- flusso: una partita alla volta, avversaria a caso ----------
+function scegliQuintetto() {
+  const salvato = quintetto.length ? quintetto.map((g) => g.id) : leggi().quintetto ?? config.quintettoIniziale;
   schermataQuintetto(rosa, salvato, (q) => {
     quintetto = q;
-    prepartita();
+    gioca();
   });
 }
 
-function prepartita() {
-  const colore = COLORI_AVV[stagione.giornata % COLORI_AVV.length];
-  schermataPrepartita(stagione, quintetto, colore, () => gioca(colore), () =>
-    schermataQuintetto(rosa, quintetto.map((g) => g.id), (q) => {
-      quintetto = q;
-      prepartita();
-    }),
-  );
-}
-
-function gioca(colore: string) {
+function gioca() {
   nuoviAch = [];
-  const av = stagione.avversaria;
+  const av = sessione.scegliAvversaria();
+  avversaria = av;
   mostra('s-partita');
   gioco.avvia(
-    { avversario: av.nome, livello: av.difficolta, durata: config.durataPartita, quintetto, rng, coloreAvv: colore },
+    { avversario: av.nome, livello: av.difficolta, durata: config.durataPartita, quintetto, rng, coloreAvv: sessione.coloreAvversaria() },
     {
       onEvento: (e) => {
         if (e.tipo === 'suono') audio.play(e.id);
@@ -110,7 +100,8 @@ function ach(id: string) {
 }
 
 function dopoPartita(m: Partita) {
-  const e = stagione.chiudiPartita(m, quintetto);
+  const av = avversaria!;
+  const e = sessione.chiudiPartita(m, quintetto, av);
   const s = leggi();
   scrivi((x) => {
     x.record.partiteGiocate++;
@@ -120,32 +111,29 @@ function dopoPartita(m: Partita) {
       x.record.miglioreDignita = e.dignita;
       x.record.miglioreRisultato = `${e.gf}-${e.gs}`;
     }
+    for (const id of m.stat.marcatori) x.golPerGiocatore[id] = (x.golPerGiocatore[id] ?? 0) + 1;
     x.caffeTotali += m.stat.caffe;
     x.schivateViste = [...new Set([...x.schivateViste, ...m.stat.schivateViste])];
+    x.avversarieAffrontate = [...new Set([...x.avversarieAffrontate, av.nome])];
   });
   if (e.vinta) ach('vittoria');
   if (e.gs > e.gf && e.gs - e.gf <= 2) ach('misura');
   if (e.dignita >= 70) ach('dignita70');
   if (s.caffeTotali >= 3) ach('palo_caffe');
   if (s.schivateViste.length >= 8) ach('otto_schivate');
+  if (s.record.partiteGiocate >= 5) ach('abbonato');
+  if (avversarieSerieB.every((a) => s.avversarieAffrontate.includes(a.nome))) ach('giro_b');
   if (e.gf === 0 && e.gs - e.gf > 2) audio.play('triste');
-  const ultima = stagione.finita;
-  schermataPost(e, nuoviAch, ultima, () => {
-    if (!ultima) {
-      prepartita();
-      return;
-    }
-    nuoviAch = [];
-    scrivi((x) => {
-      x.record.stagioniCompletate++;
-      x.record.miglioreDignitaStagione = Math.max(x.record.miglioreDignitaStagione, stagione.dignitaMedia());
-    });
-    ach('stagione');
-    schermataFine(stagione, nuovaStagione);
+  const capo = Object.entries(s.golPerGiocatore).sort((a, b) => b[1] - a[1])[0];
+  const capoTesto = capo ? `${rosa.find((g) => g.id === capo[0])?.display ?? '?'} (${capo[1]})` : null;
+  schermataPost(e, nuoviAch, sessione.testoCondivisione(e), capoTesto, {
+    ancora: () => gioca(),
+    cambiaQuintetto: scegliQuintetto,
+    menu: titolo,
   });
 }
 
 titolo();
 
 // solo in sviluppo: accesso per i test dal browser
-if (import.meta.env.DEV) (window as unknown as { __cus: unknown }).__cus = { gioco, get stagione() { return stagione; }, esc };
+if (import.meta.env.DEV) (window as unknown as { __cus: unknown }).__cus = { gioco, sessione, esc };

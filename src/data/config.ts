@@ -28,7 +28,7 @@ export const config = {
   ],
 
   /**
-   * Tic assegnati a caso a ogni partita della stagione (stagione nuova = nuovo sorteggio).
+   * Tic assegnati a caso all'apertura del gioco.
    * Solo gioco e vita universitaria: mai fisico, origini, genere o vita privata.
    */
   tic: [
@@ -55,8 +55,11 @@ export const config = {
   /** quintetto proposto alla prima partita (id dei giocatori) */
   quintettoIniziale: ['safi-saif-edine', 'tesser-alvise', 'davide-filippi', 'mattia-vaia', 'damiano-loperfido'],
 
-  /** avversarie della stagione del gioco, in ordine di difficoltà (nomi come in cus.json) */
-  stagione: ['Trento', 'Manzano BRN 1988', 'Atletico Sestu', 'Futsal Atesina', 'Futsal Conegliano Montello'],
+  /**
+   * Avversarie tra cui si sorteggia (nomi come in cus.json → avversarie).
+   * Vuoto = tutte le squadre della Serie B del calendario reale.
+   */
+  avversarie: [] as string[],
 
   /** durata di una partita, in secondi */
   durataPartita: 90,

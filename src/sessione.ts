@@ -1,7 +1,7 @@
-// Stagione del gioco: 5 partite, testi post-partita, Dignitometro, classifica, condivisione.
+// Partite singole contro un'avversaria a caso della Serie B: testi post-partita, Dignitometro, condivisione.
 import type { Partita } from './game/match';
 import type { Giocatore } from './data/roster';
-import { avversarieStagione, mister, squadra, classificaReale } from './data/roster';
+import { avversarieSerieB, mister, squadra, type Avversaria } from './data/roster';
 import { titoli, scuse, scuseVittoria, scusePareggio, pagelle, condivisione, fill } from './data/testi';
 import { Deck, type Rng } from './game/rng';
 
@@ -15,7 +15,7 @@ export interface Pagella {
 }
 
 export interface EsitoPartita {
-  giornata: number;
+  numero: number; // partita n. della sessione
   avversario: string;
   gf: number;
   gs: number;
@@ -41,21 +41,25 @@ export function dignitometro(m: Partita) {
   return { totale: Math.max(0, Math.min(100, passaggi + gol + passivo + tiki + bonus)), voci: { passaggi, gol, passivo, tiki } };
 }
 
-export class Stagione {
-  giornata = 0; // 0..4
-  esiti: EsitoPartita[] = [];
-  golPerGiocatore: Record<string, number> = {};
+export class Sessione {
+  partite = 0;
+  private ultima: string | null = null;
   private deckTitoli = new Map<string, Deck<string>>();
   private deckScuse: Deck<string>;
   constructor(public rng: Rng, public rosa: Giocatore[]) {
     this.deckScuse = new Deck(scuse, 12);
   }
 
-  get avversaria() {
-    return avversarieStagione[this.giornata];
+  /** un'avversaria a caso della Serie B (mai la stessa due volte di fila) */
+  scegliAvversaria(): Avversaria {
+    const pool = avversarieSerieB.filter((a) => a.nome !== this.ultima);
+    const a = this.rng.pick(pool.length ? pool : avversarieSerieB);
+    this.ultima = a.nome;
+    return a;
   }
-  get finita() {
-    return this.giornata >= avversarieStagione.length;
+
+  coloreAvversaria() {
+    return this.rng.pick(COLORI_AVV);
   }
 
   private titolo(cat: keyof typeof titoli) {
@@ -64,13 +68,11 @@ export class Stagione {
   }
 
   /** registra la partita e genera i testi del dopo partita */
-  chiudiPartita(m: Partita, quintetto: Giocatore[]): EsitoPartita {
-    const av = this.avversaria;
+  chiudiPartita(m: Partita, quintetto: Giocatore[], av: Avversaria): EsitoPartita {
     const gf = m.punteggio.cus, gs = m.punteggio.avv;
     const vinta = gf > gs;
     const d = dignitometro(m);
     const nomeMarcatori = m.stat.marcatori.map((id) => this.rosa.find((g) => g.id === id)!.display);
-    for (const id of m.stat.marcatori) this.golPerGiocatore[id] = (this.golPerGiocatore[id] ?? 0) + 1;
     const contaMarc = nomeMarcatori.reduce<Record<string, number>>((a, n) => ((a[n] = (a[n] ?? 0) + 1), a), {});
     const marcatore = Object.entries(contaMarc).sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
     const migliore = quintetto.slice(1).reduce((a, b) => ((m.stat.perGiocatore[a.id].passaggi >= m.stat.perGiocatore[b.id].passaggi) ? a : b));
@@ -94,7 +96,7 @@ export class Stagione {
     const pag = this.pagelle(m, quintetto);
     const prec = av.precedenti[av.precedenti.length - 1];
     const esito: EsitoPartita = {
-      giornata: this.giornata + 1,
+      numero: ++this.partite,
       avversario: av.nome,
       gf, gs, vinta,
       pareggio: m.stat.pareggio,
@@ -107,8 +109,6 @@ export class Stagione {
       precedente: prec ? `${prec.casa} – ${prec.trasferta} ${prec.risultato} (${prec.competizione}, ${formatData(prec.data)})` : null,
       passaggi: m.stat.passaggiRiusciti,
     };
-    this.esiti.push(esito);
-    this.giornata++;
     return esito;
   }
 
@@ -140,48 +140,10 @@ export class Stagione {
     });
   }
 
-  /** classifica del gioco: risultati contro il CUS + le altre partite simulate (dichiarato nella UI) */
-  classifica() {
-    const squadre = avversarieStagione.map((a) => a.nome);
-    const norm = (x: string) => x.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    const forza = (n: string) => {
-      const r = classificaReale.find((c) => c.squadra !== 'CUS TRENTO' && norm(n).includes(norm(c.squadra)));
-      return r ? 13 - r.pos : 5;
-    };
-    const t = new Map<string, { pt: number; g: number; gf: number; gs: number }>();
-    for (const n of ['CUS Trento', ...squadre]) t.set(n, { pt: 0, g: 0, gf: 0, gs: 0 });
-    const reg = (a: string, b: string, ga: number, gb: number) => {
-      const A = t.get(a)!, B = t.get(b)!;
-      A.g++; B.g++; A.gf += ga; A.gs += gb; B.gf += gb; B.gs += ga;
-      if (ga > gb) A.pt += 3; else if (ga < gb) B.pt += 3; else { A.pt++; B.pt++; }
-    };
-    for (const e of this.esiti) reg('CUS Trento', e.avversario, e.gf, e.gs);
-    // girone all'italiana simulato tra le avversarie (seme fisso: classifica stabile)
-    let seed = 7;
-    const r = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    for (let i = 0; i < squadre.length; i++)
-      for (let j = i + 1; j < squadre.length; j++) {
-        const fa = forza(squadre[i]), fb = forza(squadre[j]);
-        reg(squadre[i], squadre[j], Math.floor(r() * 4 + fa / 4), Math.floor(r() * 4 + fb / 4));
-      }
-    return [...t.entries()].map(([nome, v]) => ({ nome, ...v })).sort((a, b) => b.pt - a.pt || b.gf - b.gs - (a.gf - a.gs));
-  }
-
-  capocannoniere() {
-    const e = Object.entries(this.golPerGiocatore).sort((a, b) => b[1] - a[1])[0];
-    return e ? { g: this.rosa.find((x) => x.id === e[0])!, gol: e[1] } : null;
-  }
-
-  dignitaMedia() {
-    return this.esiti.length ? Math.round(this.esiti.reduce((a, e) => a + e.dignita, 0) / this.esiti.length) : 0;
-  }
-
-  /** testo da condividere: la partita migliore della stagione */
-  testoCondivisione() {
-    const best = [...this.esiti].sort((a, b) => b.dignita - a.dignita)[0];
-    if (!best) return '';
-    const k = best.vinta ? 'vittoria' : best.gf === best.gs ? 'pareggio' : 'sconfitta';
-    return fill(condivisione[k], { gf: best.gf, gs: best.gs, dignita: best.dignita });
+  /** testo da condividere per questa partita */
+  testoCondivisione(e: EsitoPartita) {
+    const k = e.vinta ? 'vittoria' : e.gf === e.gs ? 'pareggio' : 'sconfitta';
+    return fill(condivisione[k], { gf: e.gf, gs: e.gs, dignita: e.dignita });
   }
 }
 

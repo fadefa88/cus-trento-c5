@@ -1,7 +1,7 @@
 import type { Giocatore } from '../data/roster';
-import { divisa, mister, squadra } from '../data/roster';
+import { divisa, mister } from '../data/roster';
 import { achievements, errore, condivisione, footer, interfaccia as T } from '../data/testi';
-import type { EsitoPartita, Stagione } from '../stagione';
+import type { EsitoPartita } from '../sessione';
 import { leggi, scrivi } from '../storage';
 import { audio } from '../audio';
 import { $, esc, mostra, toast, asset } from './dom';
@@ -123,28 +123,6 @@ export function schermataQuintetto(rosa: Giocatore[], iniziale: string[], onOk: 
   mostra('s-quintetto');
 }
 
-// ---------- prepartita ----------
-export function schermataPrepartita(st: Stagione, q: Giocatore[], colore: string, onGioca: () => void, onCambia: () => void) {
-  const av = st.avversaria;
-  const prec = av.precedenti[av.precedenti.length - 1];
-  $('#pre').innerHTML = `
-    <p class="kicker">Giornata ${st.giornata + 1} di 5 · ${esc(squadra.campoCasa)}</p>
-    <div class="vs"><img src="${LOGO()}" alt="CUS Trento" /> CUS Trento <span style="color:var(--red)">vs</span>
-      <span style="display:inline-flex;align-items:center;gap:6px"><span class="tb-avv-dot" style="background:${colore};border-color:var(--ink)"></span>${esc(av.nome)}</span></div>
-    <p class="meta">${esc(T.furbizia)}: ${'★'.repeat(av.difficolta + 1)}${'☆'.repeat(4 - av.difficolta)}</p>
-    ${prec ? `<p class="precedente">📎 ${esc(T.precedente)}: <b>${esc(prec.casa)} – ${esc(prec.trasferta)} ${esc(prec.risultato)}</b></p>` : ''}
-    <div class="q-mini">${q.map((g) => `<span><b>${esc(g.numero)}</b>${esc(g.display)}</span>`).join('')}</div>
-    <p class="meta">${esc(T.panchina)}${esc(mister.completo)}</p>
-    <button class="btn btn-rosso" id="b-fischio">Fischio d'inizio</button>
-    <button class="btn btn-ghost" id="b-cambia">Cambia quintetto</button>`;
-  $('#b-fischio').onclick = () => {
-    audio.sblocca();
-    onGioca();
-  };
-  $('#b-cambia').onclick = onCambia;
-  mostra('s-prepartita');
-}
-
 // ---------- errore (vittoria) ----------
 export function schermataErrore(onOk: () => void) {
   $('#err-titolo').textContent = errore.titolo;
@@ -158,15 +136,24 @@ export function schermataErrore(onOk: () => void) {
 }
 
 // ---------- post partita ----------
-export function schermataPost(e: EsitoPartita, nuovi: string[], ultima: boolean, onAvanti: () => void) {
+export interface AzioniPost {
+  ancora: () => void;
+  cambiaQuintetto: () => void;
+  menu: () => void;
+}
+
+export function schermataPost(e: EsitoPartita, nuovi: string[], testoShare: string, capocannoniere: string | null, az: AzioniPost) {
   const voto = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', ','));
   $('#post').innerHTML = `
     <article class="giornale">
-      <div class="testata"><b>${esc(T.testata)}</b><small>Giornata ${e.giornata} · ${esc(T.edizione)}</small></div>
+      <div class="testata"><b>${esc(T.testata)}</b><small>N. ${e.numero} · ${esc(T.edizione)}</small></div>
       <h2>${esc(e.titolo)}</h2>
       <div class="risultato"><img src="${LOGO()}" alt="" /> CUS Trento <span class="s">${e.gf}-${e.gs}</span> ${esc(e.avversario)}</div>
       <div class="marcatori">${e.marcatori.length ? esc(T.marcatori + e.marcatori.join(', ')) : esc(T.marcatoriVuoto)}</div>
+      ${e.precedente ? `<div class="marcatori">📎 ${esc(T.precedente)}: ${esc(e.precedente)}</div>` : ''}
     </article>
+    <button class="btn btn-rosso btn-full" id="b-ancora">${esc(T.giocaAncora)}</button>
+    <div class="riga-btn post-azioni"><button class="btn btn-ghost" id="b-cambia">${esc(T.cambiaQuintetto)}</button><button class="btn btn-ghost" id="b-menu">${esc(T.menu)}</button></div>
     <section class="card">
       <p class="kicker">Dignitometro</p>
       <div class="dignita"><div class="barra-d"><i style="width:0"></i></div><b>${e.dignita}</b></div>
@@ -183,54 +170,27 @@ export function schermataPost(e: EsitoPartita, nuovi: string[], ultima: boolean,
         .map((p) => `<li><span class="voto ${p.voto >= 6 ? 'alto' : ''}">${voto(p.voto)}</span><div><span class="chi">${esc(p.g.numero)} ${esc(p.g.display)} <small>· ${esc(p.g.tic.descrizione)}</small></span><p>${esc(p.testo)}</p></div></li>`)
         .join('')}</ul>
     </section>
-    ${nuovi.length ? `<section class="card"><p class="kicker">Achievement sbloccati</p><div class="nuovi-ach">${nuovi.map((n) => `<span class="badge">🏆 ${esc(n)}</span>`).join('')}</div></section>` : ''}
-    <button class="btn btn-rosso btn-full" id="b-avanti">${ultima ? 'Fine stagione' : 'Prossima partita'}</button>
-    <p class="footer">${esc(footer)}</p>`;
-  $('#b-avanti').onclick = onAvanti;
-  mostra('s-post');
-  requestAnimationFrame(() => requestAnimationFrame(() => (($('#post .barra-d i') as HTMLElement).style.width = e.dignita + '%')));
-}
-
-// ---------- fine stagione ----------
-export function schermataFine(st: Stagione, onNuova: () => void) {
-  const cl = st.classifica();
-  const cap = st.capocannoniere();
-  const media = st.dignitaMedia();
-  const gf = st.esiti.reduce((a, e) => a + e.gf, 0), gs = st.esiti.reduce((a, e) => a + e.gs, 0);
-  const s = leggi();
-  const testo = st.testoCondivisione();
-  $('#fine').innerHTML = `
-    <section class="share-card" id="share-card">
+    <section class="share-card">
       <img src="${LOGO()}" alt="CUS Trento C5" />
-      <p>${esc(testo)}</p>
+      <p>${esc(testoShare)}</p>
       <small>${esc(condivisione.coda)}</small>
-      <button class="btn" id="b-share">Condividi</button>
+      ${capocannoniere ? `<small class="capo">${esc(T.capocannoniere)}: ${esc(capocannoniere)}</small>` : ''}
+      <button class="btn" id="b-share">${esc(T.condividi)}</button>
     </section>
-    <section class="card">
-      <h2 class="h-sezione">Classifica finale</h2>
-      <table class="classifica"><thead><tr><th>#</th><th>Squadra</th><th>G</th><th>GF</th><th>GS</th><th>Pt</th></tr></thead><tbody>
-      ${cl.map((r, i) => `<tr class="${r.nome === 'CUS Trento' ? 'cus' : ''}"><td>${i + 1}</td><td>${esc(r.nome)}</td><td>${r.g}</td><td>${r.gf}</td><td>${r.gs}</td><td>${r.pt}</td></tr>`).join('')}
-      </tbody></table>
-      <p class="dignita-voci">${esc(T.classificaNota)}</p>
-    </section>
-    <section class="card">
-      <h2 class="h-sezione">La stagione del CUS</h2>
-      ${st.esiti.map((e) => `<div class="stat-riga"><span>G${e.giornata} · ${esc(e.avversario)}</span><b>${e.gf}-${e.gs}</b></div>`).join('')}
-      <div class="stat-riga"><span>Capocannoniere CUS</span><b>${cap ? `${esc(cap.g.display)} (${cap.gol})` : esc(T.capocannoniereVuoto)}</b></div>
-      <div class="stat-riga"><span>Gol fatti / subiti</span><b>${gf} / ${gs}</b></div>
-      <div class="stat-riga"><span>Dignità media</span><b>${media}/100</b></div>
-      <div class="stat-riga"><span>Record personale (stagione)</span><b>${s.record.miglioreDignitaStagione}/100</b></div>
-      <div class="stat-riga"><span>Stagioni completate</span><b>${s.record.stagioniCompletate}</b></div>
-    </section>
-    <button class="btn btn-rosso btn-full" id="b-nuova">Nuova stagione (si riparte dallo 0-3)</button>
+    ${nuovi.length ? `<section class="card"><p class="kicker">Achievement sbloccati</p><div class="nuovi-ach">${nuovi.map((n) => `<span class="badge">🏆 ${esc(n)}</span>`).join('')}</div></section>` : ''}
+    <button class="btn btn-rosso btn-full" id="b-ancora2">${esc(T.giocaAncora)}</button>
     <p class="footer">${esc(footer)}</p>`;
+  $('#b-ancora').onclick = az.ancora;
+  $('#b-ancora2').onclick = az.ancora;
+  $('#b-cambia').onclick = az.cambiaQuintetto;
+  $('#b-menu').onclick = az.menu;
   // l'immagine si prepara subito: al tocco su Condividi deve essere già pronta,
   // altrimenti sui telefoni l'attesa fa perdere il gesto dell'utente
   immaginePronta = null;
-  immagineCondivisione(testo).catch(() => null);
-  $('#b-share').onclick = () => condividi(testo);
-  $('#b-nuova').onclick = onNuova;
-  mostra('s-fine');
+  immagineCondivisione(testoShare).catch(() => null);
+  $('#b-share').onclick = () => condividi(testoShare);
+  mostra('s-post');
+  requestAnimationFrame(() => requestAnimationFrame(() => (($('#post .barra-d i') as HTMLElement).style.width = e.dignita + '%')));
 }
 
 let immaginePronta: File | null = null;
