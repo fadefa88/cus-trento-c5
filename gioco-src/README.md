@@ -86,7 +86,6 @@ solo i campi che servono al gioco. Per aggiornarlo a mano:
   (colori sociali dalle pagine squadra di divisionecalcioa5.it o, dove mancano, dal logo; `certezza` dice quanto sono sicuri);
 - **classifica reale** in `classifica` (decide quanto è furba la porta di ogni avversaria).
 
-Se un giocatore nuovo entra nel quintetto proposto, aggiorna anche `quintettoIniziale` in `config.ts`.
 
 ### Escludere un giocatore, soprannomi, tic: `src/data/config.ts`
 
@@ -96,7 +95,6 @@ esclusi: ['tesser-alvise', 27],     // per id (slug) o numero di maglia: compaio
 soprannomi: ['Il Fuorisede', ...],  // pool dei soprannomi inventati
 tic: [...],                         // elenco dei tic (descrizione, fumetto, riga del cronista)
 ticPersonalizzati: { 'davide-filippi': 'treno' },  // tic fisso per un giocatore; gli altri sono a caso
-quintettoIniziale: [...],           // quintetto proposto la prima volta
 avversarie: [],                     // vuoto = tutta la Serie B; oppure solo alcune: ['Trento', 'Elmas']
 animazioni: 'piene',               // oppure 'ridotte'
 durataPartita: 90,
