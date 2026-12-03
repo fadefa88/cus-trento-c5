@@ -157,7 +157,7 @@ export function schermataPost(e: EsitoPartita, nuovi: string[], testoShare: stri
         <div class="risultato">
           <div class="squadra"><span class="avatar"><img src="${LOGO()}" alt="" /></span><b>CUS Trento</b></div>
           <span class="s">${e.gf}<i>-</i>${e.gs}</span>
-          <div class="squadra"><span class="avatar avv" style="background:${e.divisa.maglia};color:${e.divisa.pantaloncini}"><i class="fa-solid fa-shield-halved"></i></span><b>${esc(e.avversario)}</b></div>
+          <div class="squadra">${e.divisa.logo ? `<span class="avatar avv"><img src="${asset(e.divisa.logo)}" alt="" /></span>` : `<span class="avatar avv" style="background:${e.divisa.maglia};color:${e.divisa.pantaloncini}"><i class="fa-solid fa-shield-halved"></i></span>`}<b>${esc(e.avversario)}</b></div>
         </div>
       </div>
       <div class="card-pad">

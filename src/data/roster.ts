@@ -81,6 +81,8 @@ export interface DivisaAvversaria {
   maglia: string;
   pantaloncini: string;
   colori: string;
+  /** logo della pagina Classifica del sito (percorso dentro public/) */
+  logo?: string;
 }
 
 type DiviseJson = Record<string, DivisaAvversaria | string>;

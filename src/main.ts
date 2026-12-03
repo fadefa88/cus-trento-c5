@@ -92,7 +92,7 @@ function gioca() {
   avversaria = av;
   mostra('s-partita');
   gioco.avvia(
-    { avversario: av.nome, livello: av.difficolta, durata: config.durataPartita, quintetto, rng, coloreAvv: av.divisa.maglia, pantaloncinAvv: av.divisa.pantaloncini },
+    { avversario: av.nome, livello: av.difficolta, durata: config.durataPartita, quintetto, rng, coloreAvv: av.divisa.maglia, pantaloncinAvv: av.divisa.pantaloncini, logoAvv: av.divisa.logo },
     {
       onEvento: (e) => {
         if (e.tipo === 'suono') audio.play(e.id);

@@ -1,7 +1,7 @@
 // Schermata di gioco: canvas, input touch/mouse, tabellone, tiki-taka-metro, cronaca.
 import { Partita, type Evento, type ConfigPartita } from '../game/match';
 import { Renderer, type Trascinamento } from '../game/render';
-import { $ } from './dom';
+import { $, asset } from './dom';
 import { sovraimpressioni as S } from '../data/testi';
 import { aquila } from './aquila';
 import { motion } from '../anim/motion';
@@ -52,7 +52,10 @@ export class SchermataGioco {
     this.m = new Partita(cfg);
     this.cronaca.innerHTML = '';
     $('#avv-nome').textContent = cfg.avversario;
-    ($('#avv-dot') as HTMLElement).style.background = cfg.coloreAvv;
+    const dot = $('#avv-dot') as HTMLElement;
+    dot.style.background = cfg.logoAvv ? `#fff url("${asset(cfg.logoAvv)}") center / 82% no-repeat` : cfg.coloreAvv;
+    dot.style.borderColor = cfg.logoAvv ? cfg.coloreAvv : '#fff';
+    dot.classList.toggle('logo', !!cfg.logoAvv);
     $('#hint').classList.toggle('via', this.hintVisto);
     $('#festa').className = 'festa';
     this.overlay = '';

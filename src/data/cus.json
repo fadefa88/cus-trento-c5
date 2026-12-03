@@ -589,83 +589,94 @@
     "sconfitte": 178
   },
   "diviseAvversarie": {
-    "_nota": "Colori sociali (non foto delle divise di gara). 'fonte' dice da dove vengono, 'certezza' quanto sono sicuri: correggili qui se una squadra gioca con altri colori.",
+    "_nota": "Colori sociali (non foto delle divise di gara). 'fonte' dice da dove vengono, 'certezza' quanto sono sicuri: correggili qui se una squadra gioca con altri colori. 'logo' è il logo della pagina Classifica del sito, copiato in public/assets/avversarie/.",
     "Futsal Conegliano Montello": {
       "maglia": "#1e3a8a",
       "pantaloncini": "#1e3a8a",
       "colori": "blu, giallo, azzurro",
       "fonte": "logo della società",
-      "certezza": "bassa"
+      "certezza": "bassa",
+      "logo": "assets/avversarie/conegliano-montello.png"
     },
     "Futsal Villorba": {
       "maglia": "#facc15",
       "pantaloncini": "#1e40af",
       "colori": "gialloblù",
       "fonte": "https://divisionecalcioa5.it/team/futsal-villorba/",
-      "certezza": "media"
+      "certezza": "media",
+      "logo": "assets/avversarie/villorba.png"
     },
     "Futsal Atesina": {
       "maglia": "#ffffff",
       "pantaloncini": "#1e40af",
       "colori": "bianco, rosso, blu (trasferta verde)",
       "fonte": "https://divisionecalcioa5.it/team/futsal-atesina/",
-      "certezza": "media"
+      "certezza": "media",
+      "logo": "assets/avversarie/atesina.webp"
     },
     "Eagles Futsal": {
       "maglia": "#1e40af",
       "pantaloncini": "#1e40af",
       "colori": "blu e giallo",
       "fonte": "https://divisionecalcioa5.it/team/eagles-futsal/",
-      "certezza": "media"
+      "certezza": "media",
+      "logo": "assets/avversarie/eagles.png"
     },
     "Elmas": {
       "maglia": "#facc15",
       "pantaloncini": "#111111",
       "colori": "giallo e nero",
       "fonte": "https://divisionecalcioa5.it/team/elmas/",
-      "certezza": "media"
+      "certezza": "media",
+      "logo": "assets/avversarie/elmas.webp"
     },
     "Futsal Jesolo": {
       "maglia": "#38bdf8",
       "pantaloncini": "#7b1e2b",
       "colori": "azzurro e granata",
       "fonte": "https://divisionecalcioa5.it/team/futsal-jesolo/",
-      "certezza": "media"
+      "certezza": "media",
+      "logo": "assets/avversarie/jesolo.png"
     },
     "Canottieri Belluno": {
       "maglia": "#ffffff",
       "pantaloncini": "#1e40af",
       "colori": "bianco e blu",
       "fonte": "https://divisionecalcioa5.it/team/canottieri-belluno/",
-      "certezza": "media"
+      "certezza": "media",
+      "logo": "assets/avversarie/canottieri-belluno.webp"
     },
     "Real Bubi Merano": {
       "maglia": "#facc15",
       "pantaloncini": "#dc2626",
       "colori": "giallo e rosso",
       "fonte": "https://divisionecalcioa5.it/team/real-bubi-merano/",
-      "certezza": "media"
+      "certezza": "media",
+      "logo": "assets/avversarie/real-bubi-merano.webp"
     },
     "Atletico Sestu": {
       "maglia": "#38bdf8",
       "pantaloncini": "#ffffff",
       "colori": "bianco e azzurro",
       "fonte": "logo della società",
-      "certezza": "bassa"
+      "certezza": "bassa",
+      "logo": "assets/avversarie/atletico-sestu.webp"
     },
     "Manzano BRN 1988": {
       "maglia": "#1e40af",
       "pantaloncini": "#facc15",
       "colori": "blu e giallo",
       "fonte": "logo della società",
-      "certezza": "bassa"
+      "certezza": "bassa",
+      "logo": "assets/avversarie/manzano.png"
     },
     "Trento": {
       "maglia": "#facc15",
       "pantaloncini": "#1e3a8a",
       "colori": "giallo e blu",
       "fonte": "https://divisionecalcioa5.it/team/trento-1921/",
-      "certezza": "media"
+      "certezza": "media",
+      "logo": "assets/avversarie/trento.png"
     }
   }
 }

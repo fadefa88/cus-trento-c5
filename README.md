@@ -116,6 +116,8 @@ Tra gli imprevisti c'è anche il social media manager (personaggio inventato, se
 - `logo-grande.webp`: il logo nitido del sito (`/img/uploads/cus-trento.webp`, 250×236), usato ovunque nel gioco.
   L'Aquila parlante (`src/ui/aquila.ts`) è ridisegnata in SVG ricalcando questo logo.
 - `logo.webp`: il logo piccolo (`/img/logo.webp`, 84×59), non più usato.
+- `../avversarie/`: i loghi delle 11 avversarie, presi dalla pagina Classifica del sito (tabellone e giornale).
+  Il percorso di ogni logo è in `cus.json` → `diviseAvversarie`.
 - `favicon.webp`: la favicon del sito (è lo stesso logo).
 - Font come nel sito: Barlow Condensed 600 (licenza OFL, l'unico peso che il sito carica) per titoli, pulsanti,
   etichette e punteggi, in `src/assets/fonts/`; Helvetica Neue di sistema per il testo.

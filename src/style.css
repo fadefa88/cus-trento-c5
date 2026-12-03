@@ -176,6 +176,7 @@ h1 { line-height: 0.86; }
 .tb-team span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tb-loro { justify-content: flex-end; text-align: right; }
 .tb-avv-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; }
+.tb-avv-dot.logo { width: 24px; height: 24px; border-width: 2px; }
 .tb-centro { text-align: center; }
 .tb-score { font-family: var(--font-display); font-weight: 600; font-size: 34px; line-height: 1; display: flex; gap: 6px; justify-content: center; }
 .tb-score i { font-style: normal; color: var(--red2); }

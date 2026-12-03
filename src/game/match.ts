@@ -106,6 +106,8 @@ export interface ConfigPartita {
   coloreAvv: string;
   /** pantaloncini dell'avversaria (facoltativo) */
   pantaloncinAvv?: string;
+  /** logo dell'avversaria per il tabellone (facoltativo) */
+  logoAvv?: string;
 }
 
 const VEL_PASSAGGIO = 17;
