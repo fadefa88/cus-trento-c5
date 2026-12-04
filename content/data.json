@@ -4631,10 +4631,18 @@
         "injured": []
       },
       "venue": "Sanbàpolis",
-      "status": "Da giocare",
+      "status": "Terminata",
       "id": "cus-trento-cembra-futsal-2026-12-04",
       "home": "CUS Trento U23",
-      "competition": "Coppa"
+      "competition": "Coppa",
+      "score": "0-6",
+      "goalkeeperEvents": [
+        {
+          "playerId": "harmeet-singh",
+          "goalsAgainst": 6,
+          "appearances": 1
+        }
+      ]
     },
     {
       "opponentLogo": "/img/uploads/tnt-monte-peller.png",
