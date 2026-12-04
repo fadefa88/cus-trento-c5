@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T05:21:36.785923+00:00",
+  "generatedAt": "2026-12-04T06:11:08.419740+00:00",
   "sourceHits": {
     "elfsight": 4,
     "embedsocial": 0,
@@ -12,17 +12,27 @@
   "instagramComparison": [
     {
       "url": "https://www.instagram.com/p/Dgad0iCgG27",
-      "existedBefore": false,
-      "captionChanged": false,
+      "existedBefore": true,
+      "captionChanged": true,
       "imageChanged": false,
       "dateChanged": false,
-      "old": null,
-      "new": {
+      "old": {
         "platform": "Instagram",
         "source": "elfsight",
         "url": "https://www.instagram.com/p/Dgad0iCgG27",
         "title": "quattro_zero 1 DAYS AGO 291 18 Share CLUBHOUSE | EPISODIO 1 🏠 CUS TRENTO ⚽ Quante forme può assumere un progetto di f...",
         "caption": "quattro_zero 1 DAYS AGO 291 18 Share CLUBHOUSE | EPISODIO 1 🏠 CUS TRENTO ⚽ Quante forme può assumere un progetto di futsal? Nella prima puntata di Clubhouse, la nuova rubrica di QuattroZero a cura di Lorenzo Maggio, entriamo nella realtà del CUS Trento: un progetto ispirato al modello dei college americani, in cui il percorso sportivo e quello universitario crescono insieme. Un'identità costruita su quattro pilastri: modello organizzativo, sviluppo dell'Under 23, comunicazione e marketing. D...",
+        "image": "/img/social/instagram-75830ef60d90b95f.jpg",
+        "remoteImage": "https://www.instagram.com/p/Dgad0iCgG27/media/?size=l",
+        "date": "",
+        "publishedAt": ""
+      },
+      "new": {
+        "platform": "Instagram",
+        "source": "elfsight",
+        "url": "https://www.instagram.com/p/Dgad0iCgG27",
+        "title": "quattro_zero 2 DAYS AGO 291 18 Share CLUBHOUSE | EPISODIO 1 🏠 CUS TRENTO ⚽ Quante forme può assumere un progetto di f...",
+        "caption": "quattro_zero 2 DAYS AGO 291 18 Share CLUBHOUSE | EPISODIO 1 🏠 CUS TRENTO ⚽ Quante forme può assumere un progetto di futsal? Nella prima puntata di Clubhouse, la nuova rubrica di QuattroZero a cura di Lorenzo Maggio, entriamo nella realtà del CUS Trento: un progetto ispirato al modello dei college americani, in cui il percorso sportivo e quello universitario crescono insieme. Un'identità costruita su quattro pilastri: modello organizzativo, sviluppo dell'Under 23, comunicazione e marketing. D...",
         "image": "/img/social/instagram-75830ef60d90b95f.jpg",
         "remoteImage": "https://www.instagram.com/p/Dgad0iCgG27/media/?size=l",
         "date": "",
@@ -90,15 +100,15 @@
     {
       "url": "https://www.instagram.com/p/DgU1URxlxe5",
       "existedBefore": true,
-      "captionChanged": true,
+      "captionChanged": false,
       "imageChanged": false,
       "dateChanged": false,
       "old": {
         "platform": "Instagram",
         "source": "elfsight",
         "url": "https://www.instagram.com/p/DgU1URxlxe5",
-        "title": "FULL TIME | SERIE B | MATCH 9 FCM 8 CUS TRENTO 1 ⚽️ Cirasola #futsal #calcio #calcioa5 #trento #università",
-        "caption": "FULL TIME | SERIE B | MATCH 9 FCM 8 CUS TRENTO 1 ⚽️ Cirasola #futsal #calcio #calcioa5 #trento #università",
+        "title": "K 52 Share FULL TIME | SERIE B | MATCH 9 FCM 8 CUS TRENTO 1 ⚽️ Cirasola #futsal #calcio #calcioa5 #trento #università",
+        "caption": "K 52 Share FULL TIME | SERIE B | MATCH 9 FCM 8 CUS TRENTO 1 ⚽️ Cirasola #futsal #calcio #calcioa5 #trento #università",
         "image": "/img/social/instagram-2fe892f96f7e4032.jpg",
         "remoteImage": "https://www.instagram.com/p/DgU1URxlxe5/media/?size=l",
         "date": "",
@@ -120,11 +130,21 @@
   "tiktokComparison": [
     {
       "url": "https://www.tiktok.com/@custrentoc5/video/7714679260086095137",
-      "existedBefore": false,
+      "existedBefore": true,
       "captionChanged": false,
       "imageChanged": false,
       "dateChanged": false,
-      "old": null,
+      "old": {
+        "platform": "TikTok",
+        "source": "rss-bridge",
+        "url": "https://www.tiktok.com/@custrentoc5/video/7714679260086095137",
+        "title": "Voglio stare in good time 😁 #futsal #football #calcio #studenti #meme",
+        "caption": "Voglio stare in good time 😁 #futsal #football #calcio #studenti #meme",
+        "image": "/img/social/tiktok-2b0bf36bbc6b6ed9.jpg",
+        "remoteImage": "https://p16-common-sign.tiktokcdn-us.com/tos-useast2a-p-0037-euttp/o8jeCL7sAelGQGz5gwLNfUKThIIRQseYAEGAgh~tplv-tiktokx-origin.image?dr=9636&x-expires=1796446800&x-signature=i3bPVjB7RvW%2B03TM5XIaHiYV2EU%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+        "date": "2026-12-02",
+        "publishedAt": "2026-12-02T12:15:44+00:00"
+      },
       "new": {
         "platform": "TikTok",
         "source": "rss-bridge",
@@ -462,8 +482,8 @@
       "platform": "Instagram",
       "source": "elfsight",
       "url": "https://www.instagram.com/p/Dgad0iCgG27",
-      "title": "quattro_zero 1 DAYS AGO 291 18 Share CLUBHOUSE | EPISODIO 1 🏠 CUS TRENTO ⚽ Quante forme può assumere un progetto di f...",
-      "caption": "quattro_zero 1 DAYS AGO 291 18 Share CLUBHOUSE | EPISODIO 1 🏠 CUS TRENTO ⚽ Quante forme può assumere un progetto di futsal? Nella prima puntata di Clubhouse, la nuova rubrica di QuattroZero a cura di Lorenzo Maggio, entriamo nella realtà del CUS Trento: un progetto ispirato al modello dei college americani, in cui il percorso sportivo e quello universitario crescono insieme. Un'identità costruita su quattro pilastri: modello organizzativo, sviluppo dell'Under 23, comunicazione e marketing. D...",
+      "title": "quattro_zero 2 DAYS AGO 291 18 Share CLUBHOUSE | EPISODIO 1 🏠 CUS TRENTO ⚽ Quante forme può assumere un progetto di f...",
+      "caption": "quattro_zero 2 DAYS AGO 291 18 Share CLUBHOUSE | EPISODIO 1 🏠 CUS TRENTO ⚽ Quante forme può assumere un progetto di futsal? Nella prima puntata di Clubhouse, la nuova rubrica di QuattroZero a cura di Lorenzo Maggio, entriamo nella realtà del CUS Trento: un progetto ispirato al modello dei college americani, in cui il percorso sportivo e quello universitario crescono insieme. Un'identità costruita su quattro pilastri: modello organizzativo, sviluppo dell'Under 23, comunicazione e marketing. D...",
       "image": "/img/social/instagram-75830ef60d90b95f.jpg",
       "remoteImage": "https://www.instagram.com/p/Dgad0iCgG27/media/?size=l",
       "date": "",
