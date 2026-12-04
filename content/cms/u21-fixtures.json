@@ -647,7 +647,20 @@
       "date": "2026-12-04",
       "lineup": {
         "startingFive": [],
-        "bench": [],
+        "bench": [
+          "amendola-tommaso",
+          "battaglia-edoardo",
+          "20",
+          "28",
+          "30",
+          "el-mahi-rida",
+          "grippa-michele",
+          "laquale-giuseppe",
+          "paoli-jacopo",
+          "harmeet-singh",
+          "sgraffetto-lorenzo",
+          "zanrosso-matteo"
+        ],
         "suspended": [],
         "injured": []
       },

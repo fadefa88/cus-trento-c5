@@ -2025,21 +2025,20 @@
       "away": "CUS Trento",
       "date": "2026-12-05",
       "lineup": {
-        "startingFive": [
-          "baccaro-zeni-lucca",
-          "7",
-          "ceola-michele",
-          "16",
-          "tesser-alvise"
-        ],
+        "startingFive": [],
         "bench": [
-          "1",
-          "19",
-          "8",
-          "scala-luca",
-          "cuman-mattia",
+          "baccaro-zeni-lucca",
+          "ceola-michele",
           "10",
-          "gobbetti-fabio"
+          "18",
+          "7",
+          "19",
+          "sarcletti-paolo",
+          "1",
+          "scala-luca",
+          "vettorazzi-cesare",
+          "8",
+          "11"
         ],
         "suspended": [],
         "injured": []
