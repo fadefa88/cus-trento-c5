@@ -2140,7 +2140,7 @@
         },
         {
           "goals": 1,
-          "yellow": false,
+          "yellow": true,
           "red": false,
           "number": "23",
           "surname": "Ait Cheikh",
@@ -2196,6 +2196,12 @@
           "playerId": "baccaro-zeni-lucca",
           "goalsAgainst": 8,
           "appearances": 1
+        }
+      ],
+      "yellowCardEvents": [
+        {
+          "playerId": "19",
+          "cards": 1
         }
       ]
     },
