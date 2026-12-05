@@ -80,7 +80,7 @@
     {
       "g": 10,
       "logo": "/img/standings/serie-b-2026-27/futsal-atesina.webp",
-      "gs": 26,
+      "gs": 27,
       "n": 1,
       "pts": 22,
       "p": 2,
@@ -92,7 +92,7 @@
     {
       "g": 10,
       "logo": "https://cms.pegasomedia.it/public/camp/squadre/2026/25343logo.png",
-      "gs": 25,
+      "gs": 26,
       "n": 0,
       "pts": 21,
       "p": 3,
@@ -116,14 +116,14 @@
     {
       "g": 10,
       "logo": "/img/standings/serie-b-2026-27/elmas.webp",
-      "gs": 27,
+      "gs": 23,
       "n": 1,
       "pts": 19,
       "p": 3,
       "pos": 5,
       "v": 6,
       "team": "ELMAS",
-      "gf": 43
+      "gf": 38
     },
     {
       "g": 10,
@@ -140,14 +140,14 @@
     {
       "g": 10,
       "logo": "/img/standings/serie-b-2026-27/canottieri-belluno.webp",
-      "gs": 23,
+      "gs": 18,
       "n": 1,
       "pts": 13,
       "p": 5,
       "pos": 7,
       "v": 4,
       "team": "CANOTTIERI BELLUNO",
-      "gf": 31
+      "gf": 27
     },
     {
       "g": 10,
@@ -159,7 +159,7 @@
       "pos": 8,
       "v": 4,
       "team": "REAL BUBI MERANO",
-      "gf": 27
+      "gf": 28
     },
     {
       "g": 10,
@@ -195,7 +195,7 @@
       "pos": 11,
       "v": 1,
       "team": "TRENTO",
-      "gf": 28
+      "gf": 29
     },
     {
       "g": 10,
