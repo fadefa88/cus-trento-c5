@@ -33,8 +33,12 @@ ALIASES = {
     "Elmas": ["ELMAS C5"],
     "Futsal Atesina": ["FUTSAL ATESINA"],
     "Jesolo": ["FUTSAL JESOLO"],
+    "Futsal Jesolo": ["FUTSAL JESOLO"],
     "Eagles": ["EAGLES FUTSAL"],
-    "ConeglianoMontello": ["FUTSAL CONEGLIANOMONTELLO C5"],
+    "Eagles Futsal": ["EAGLES FUTSAL"],
+    "ConeglianoMontello": ["FUTSAL CONEGLIANOMONTELLO", "FUTSAL CONEGLIANOMONTELLO C5"],
+    "Futsal Conegliano": ["FUTSAL CONEGLIANOMONTELLO", "FUTSAL CONEGLIANOMONTELLO C5"],
+    "Futsal Conegliano Montello": ["FUTSAL CONEGLIANOMONTELLO", "FUTSAL CONEGLIANOMONTELLO C5"],
     "Trento": ["AC TRENTO 1921 S.R.L."],
 }
 PLAYER_LINE = re.compile(r"^\s*([A-ZÀ-ÖØ-Ý][A-ZÀ-ÖØ-Ý0-9 .'\-’]+?)\s+\(([^()]+)\)\s*$")
@@ -48,11 +52,14 @@ def clean(value: str) -> str:
 
 
 def alias(team: str) -> list[str]:
-    return ALIASES.get(team, [team.upper()])
+    # Accept equivalent capitalization and punctuation in local fixture names.
+    key = clean(team)
+    return next((names for name, names in ALIASES.items() if clean(name) == key), [team.upper()])
 
 
 def discover(session, pages=4, limit=8):
     candidates = {}
+    seen_errata = set()
     successes = 0
     for page in range(1, pages + 1):
         url = ARCHIVE + f"?tcpg={page}"
@@ -66,8 +73,13 @@ def discover(session, pages=4, limit=8):
         for tag in BeautifulSoup(response.text, "html.parser").select("a[href]"):
             title = " ".join(tag.get_text(" ", strip=True).split())
             pdf = urljoin(url, tag["href"])
-            if re.search(r"errata\s+corrige.*serie\s+b", title, re.I):
-                print(f"::warning::Official errata requires manual review: {title} {pdf}")
+            if re.search(r"errata\s+corrige.*serie\s+b", title, re.I) and pdf not in seen_errata:
+                seen_errata.add(pdf)
+                # C.U. 279 reviewed: Serie B correction concerns Mirafin only.
+                if pdf == "https://divisionecalcioa5.it/wp-content/uploads/2026/11/Comunicato-Ufficiale-279-1.pdf":
+                    print(f"Official errata reviewed (unrelated to Girone B): {pdf}")
+                else:
+                    print(f"::warning::Official errata requires manual review: {title} {pdf}")
             if not re.search(r"omologazione.*serie\s+b\s+maschile", title, re.I):
                 continue
             parsed = urlparse(pdf)
@@ -108,6 +120,10 @@ def player_line(line):
 
 
 def disciplinary_players(text):
+    # A bulletin can also correct earlier rounds; never treat those as current cards.
+    errata = re.search(r"^\s*(?:\d+\.\s*)?ERRATA\s+CORRIGE\b", text, re.I | re.M)
+    if errata:
+        text = text[:errata.start()]
     red = re.search(r"A\s+CARICO\s+(?:DI\s+)?CALCIATORI\s+ESPULSI\s+DAL\s+CAMPO", text, re.I)
     nonred = re.search(r"A\s+CARICO\s+(?:DI\s+)?CALCIATORI\s+NON\s+ESPULSI\s+DAL\s+CAMPO", text, re.I)
     if not nonred:
@@ -229,12 +245,17 @@ def reconcile(root, reports, apply):
     changes = []
     for bulletin, text in sorted(reports, key=lambda row: row[0]["number"]):
         days = match_dates(text)
-        matches = [
+        eligible = [
             f for f in cms["fixtures"]
             if f.get("competition") == "Campionato" and f.get("status") == "Terminata"
-            and f.get("score") and f.get("date") in days and confirms_result(text, f)
+            and f.get("score") and f.get("date") in days
             and ("CUS Trento" in (f.get("home"), f.get("away")))
         ]
+        matches = [f for f in eligible if confirms_result(text, f)]
+        for f in eligible:
+            if f not in matches:
+                print(f"::warning::C.U. {bulletin['number']}: fixture {f['id']} not confirmed "
+                      f"({f['home']} - {f['away']}, {f['score']}); check official team names and score")
         print(f"C.U. {bulletin['number']}: report_dates={','.join(sorted(days)) or 'unknown'}, matching_CUS_league_games={len(matches)}", flush=True)
         if not matches:
             continue
