@@ -97,6 +97,52 @@ class OfficialCardsTest(unittest.TestCase):
         )
         self.assertTrue(confirms_result(report, manzano))
 
+    def test_conegliano_alias_and_official_cards_334(self):
+        for local in ("Futsal Conegliano", "Futsal Conegliano Montello", "ConeglianoMontello"):
+            for official in ("FUTSAL CONEGLIANOMONTELLO", "FUTSAL CONEGLIANOMONTELLO C5"):
+                with self.subTest(local=local, official=official):
+                    fixture = {
+                        **copy.deepcopy(self.fixture),
+                        "home": local, "away": "CUS Trento", "score": "8-1",
+                        "date": "2026-11-28",
+                        "lineup": {"startingFive": [], "bench": ["19"]},
+                        "yellowCardEvents": [], "redCardEvents": [],
+                        "opponentLineup": [
+                            {"surname": "Ait Cheikh", "firstName": "Yousef", "yellow": False, "red": False},
+                        ],
+                    }
+                    report = PDF.replace("CUS TRENTO ELMAS C5 1 - 8", f"{official} CUS TRENTO 8 - 1")
+                    report = report.replace("GARE DEL 07/11/2026", "GARE DEL 28-30/11/2026")
+                    report = report.replace("CONTI DIEGO", "MARTINELLI ANDREA")
+                    report = report.replace("BOI NICOLA                        (ELMAS C5)", f"AIT CHEIKH YOUSEF ({official})")
+                    self.assertTrue(confirms_result(report, fixture))
+                    self.assertFalse(confirms_result(report, {**fixture, "score": "8-2"}))
+                    caution, red = disciplinary_players(report)
+                    roster = [{"id": "19", "name": "Martinelli Andrea"}]
+                    self.assertTrue(update_cards(fixture, roster, caution, red))
+                    self.assertEqual(fixture["yellowCardEvents"], [{"playerId": "19", "cards": 1}])
+                    self.assertTrue(fixture["opponentLineup"][0]["yellow"])
+                    self.assertFalse(update_cards(fixture, roster, caution, red))
+
+    def test_jesolo_and_eagles_calendar_names(self):
+        for local, official in (("Jesolo", "FUTSAL JESOLO"), ("Futsal Jesolo", "FUTSAL JESOLO"),
+                                ("Eagles", "EAGLES FUTSAL"), ("Eagles Futsal", "EAGLES FUTSAL")):
+            with self.subTest(local=local):
+                report = PDF.replace("CUS TRENTO ELMAS C5 1 - 8", f"CUS TRENTO {official} 1 - 8")
+                self.assertTrue(confirms_result(report, {**self.fixture, "away": local}))
+
+    def test_embedded_errata_is_not_current_round(self):
+        report = PDF.replace(
+            "Il Giudice Sportivo della Divisione Calcio a Cinque",
+            "6.ERRATA CORRIGE AL C.U. N.306\n"
+            "A CARICO CALCIATORI NON ESPULSI DAL CAMPO\n"
+            "AMMONIZIONE I infr\nZAMPEDRI DANIELE (CUS TRENTO)\n"
+            "Il Giudice Sportivo della Divisione Calcio a Cinque",
+        )
+        caution, red = disciplinary_players(report)
+        self.assertIn(("CONTI DIEGO", "CUS TRENTO"), caution)
+        self.assertNotIn(("ZAMPEDRI DANIELE", "CUS TRENTO"), caution)
+
     def test_all_players_and_no_coaches(self):
         caution, red = disciplinary_players(PDF)
         self.assertIn(("CONTI DIEGO", "CUS TRENTO"), caution)
