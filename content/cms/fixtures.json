@@ -1925,63 +1925,7 @@
       "slug": "eagles-futsal-cus-trento-2026-12-05",
       "opponentLineup": [
         {
-          "goals": 0,
-          "yellow": false,
-          "red": false,
-          "number": "23",
-          "surname": "Patti",
-          "firstName": "Andrea"
-        },
-        {
-          "goals": 0,
-          "yellow": false,
-          "red": false,
-          "number": "1",
-          "surname": "Facchin",
-          "firstName": "Jacopo"
-        },
-        {
-          "goals": 0,
-          "yellow": false,
-          "red": false,
-          "number": "10",
-          "surname": "Barile",
-          "firstName": "Alessandro"
-        },
-        {
-          "goals": 0,
-          "yellow": false,
-          "red": false,
-          "number": "2",
-          "surname": "Guandeline",
-          "firstName": "João Pedro"
-        },
-        {
-          "goals": 0,
-          "yellow": false,
-          "red": false,
-          "number": "3",
-          "surname": "Casarsa",
-          "firstName": "Nicolò"
-        },
-        {
-          "goals": 0,
-          "yellow": false,
-          "red": false,
-          "number": "9",
-          "surname": "Calderone",
-          "firstName": "Devid"
-        },
-        {
-          "goals": 0,
-          "yellow": false,
-          "red": false,
-          "number": "11",
-          "surname": "Costantini",
-          "firstName": "Filippo"
-        },
-        {
-          "goals": 0,
+          "goals": 3,
           "yellow": false,
           "red": false,
           "number": "4",
@@ -1989,10 +1933,18 @@
           "firstName": "Nils"
         },
         {
-          "goals": 0,
+          "goals": 1,
           "yellow": false,
           "red": false,
-          "number": "5",
+          "number": "8",
+          "surname": "Fabbro",
+          "firstName": "Mattia"
+        },
+        {
+          "goals": 2,
+          "yellow": false,
+          "red": false,
+          "number": "11",
           "surname": "Štendler",
           "firstName": "Tilen"
         },
@@ -2000,15 +1952,31 @@
           "goals": 0,
           "yellow": false,
           "red": false,
-          "number": "6",
-          "surname": "Langella",
-          "firstName": "Michele"
+          "number": "13",
+          "surname": "Barile",
+          "firstName": "Alessandro"
         },
         {
           "goals": 0,
           "yellow": false,
           "red": false,
-          "number": "7",
+          "number": "15",
+          "surname": "Del Mestre",
+          "firstName": "Luca"
+        },
+        {
+          "goals": 0,
+          "yellow": false,
+          "red": false,
+          "number": "17",
+          "surname": "Guandeline",
+          "firstName": "João Pedro"
+        },
+        {
+          "goals": 0,
+          "yellow": false,
+          "red": false,
+          "number": "19",
           "surname": "Camargo De Mendonca",
           "firstName": "Raul"
         },
@@ -2016,7 +1984,39 @@
           "goals": 0,
           "yellow": false,
           "red": false,
-          "number": "8",
+          "number": "20",
+          "surname": "Gasich",
+          "firstName": "Marco"
+        },
+        {
+          "goals": 1,
+          "yellow": false,
+          "red": false,
+          "number": "22",
+          "surname": "Langella",
+          "firstName": "Michele"
+        },
+        {
+          "goals": 0,
+          "yellow": false,
+          "red": false,
+          "number": "24",
+          "surname": "Facchin",
+          "firstName": "Jacopo"
+        },
+        {
+          "goals": 1,
+          "yellow": false,
+          "red": false,
+          "number": "70",
+          "surname": "Calderone",
+          "firstName": "Devid"
+        },
+        {
+          "goals": 0,
+          "yellow": false,
+          "red": false,
+          "number": "84",
           "surname": "Halili",
           "firstName": "Samoel"
         }
@@ -2043,11 +2043,33 @@
         "suspended": [],
         "injured": []
       },
-      "venue": "Palasport Cividale del Friuli",
-      "status": "Da giocare",
+      "venue": "Palestra Comunale di Manzano",
+      "status": "Terminata",
       "id": "eagles-futsal-cus-trento-2026-12-05",
       "home": "Eagles Futsal",
-      "competition": "Campionato"
+      "competition": "Campionato",
+      "score": "8-4",
+      "scorerEvents": [
+        {
+          "playerId": "vettorazzi-cesare",
+          "goals": 2
+        },
+        {
+          "playerId": "sarcletti-paolo",
+          "goals": 1
+        },
+        {
+          "playerId": "10",
+          "goals": 1
+        }
+      ],
+      "goalkeeperEvents": [
+        {
+          "playerId": "baccaro-zeni-lucca",
+          "goalsAgainst": 8,
+          "appearances": 1
+        }
+      ]
     },
     {
       "opponentLogo": "/img/uploads/trento-calcio-a-5.png",
