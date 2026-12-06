@@ -2104,7 +2104,7 @@
         },
         {
           "playerId": "10",
-          "goals": 2,
+          "goals": 1,
           "goalTimes": [
             {
               "time": "19’21” st"
@@ -2113,6 +2113,11 @@
               "time": "19’04” st"
             }
           ]
+        },
+        {
+          "playerId": "sarcletti-paolo",
+          "goals": 1,
+          "minute": "19’21” st"
         }
       ],
       "goalkeeperEvents": [
