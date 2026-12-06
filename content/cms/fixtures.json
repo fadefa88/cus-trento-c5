@@ -1936,7 +1936,18 @@
           "red": false,
           "number": "4",
           "surname": "Turolo",
-          "firstName": "Nils"
+          "firstName": "Nils",
+          "goalTimes": [
+            {
+              "time": "10’41” pt"
+            },
+            {
+              "time": "2’30” st"
+            },
+            {
+              "time": "10’31” st"
+            }
+          ]
         },
         {
           "goals": 1,
@@ -1944,7 +1955,12 @@
           "red": false,
           "number": "8",
           "surname": "Fabbro",
-          "firstName": "Mattia"
+          "firstName": "Mattia",
+          "goalTimes": [
+            {
+              "time": "14’07” pt"
+            }
+          ]
         },
         {
           "goals": 2,
@@ -1952,11 +1968,19 @@
           "red": false,
           "number": "11",
           "surname": "Štendler",
-          "firstName": "Tilen"
+          "firstName": "Tilen",
+          "goalTimes": [
+            {
+              "time": "12’59” pt"
+            },
+            {
+              "time": "6’12” st"
+            }
+          ]
         },
         {
           "goals": 0,
-          "yellow": false,
+          "yellow": true,
           "red": false,
           "number": "13",
           "surname": "Barile",
@@ -2000,7 +2024,12 @@
           "red": false,
           "number": "22",
           "surname": "Langella",
-          "firstName": "Michele"
+          "firstName": "Michele",
+          "goalTimes": [
+            {
+              "time": "6’40” st"
+            }
+          ]
         },
         {
           "goals": 0,
@@ -2016,11 +2045,16 @@
           "red": false,
           "number": "70",
           "surname": "Calderone",
-          "firstName": "Devid"
+          "firstName": "Devid",
+          "goalTimes": [
+            {
+              "time": "17’57” st"
+            }
+          ]
         },
         {
           "goals": 0,
-          "yellow": false,
+          "yellow": true,
           "red": false,
           "number": "84",
           "surname": "Halili",
@@ -2058,15 +2092,27 @@
       "scorerEvents": [
         {
           "playerId": "vettorazzi-cesare",
-          "goals": 2
-        },
-        {
-          "playerId": "sarcletti-paolo",
-          "goals": 1
+          "goals": 2,
+          "goalTimes": [
+            {
+              "time": "5’00” pt"
+            },
+            {
+              "time": "7’46” pt"
+            }
+          ]
         },
         {
           "playerId": "10",
-          "goals": 1
+          "goals": 2,
+          "goalTimes": [
+            {
+              "time": "19’21” st"
+            },
+            {
+              "time": "19’04” st"
+            }
+          ]
         }
       ],
       "goalkeeperEvents": [
@@ -2074,6 +2120,12 @@
           "playerId": "baccaro-zeni-lucca",
           "goalsAgainst": 8,
           "appearances": 1
+        }
+      ],
+      "yellowCardEvents": [
+        {
+          "playerId": "10",
+          "cards": 1
         }
       ]
     },
