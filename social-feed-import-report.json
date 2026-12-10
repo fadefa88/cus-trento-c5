@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T19:10:58.580111+00:00",
+  "generatedAt": "2026-12-10T21:05:04.384185+00:00",
   "sourceHits": {
     "elfsight": 4,
     "embedsocial": 0,
@@ -99,11 +99,21 @@
     },
     {
       "url": "https://www.instagram.com/p/DgsM3sbl9lc",
-      "existedBefore": false,
+      "existedBefore": true,
       "captionChanged": false,
       "imageChanged": false,
       "dateChanged": false,
-      "old": null,
+      "old": {
+        "platform": "Instagram",
+        "source": "elfsight",
+        "url": "https://www.instagram.com/p/DgsM3sbl9lc",
+        "title": "Non sappiamo più che canzoni mettere in pulmino per le trasferte… #futsal #calcio #song #trento #spotify",
+        "caption": "Non sappiamo più che canzoni mettere in pulmino per le trasferte… #futsal #calcio #song #trento #spotify",
+        "image": "/img/social/instagram-56b53ecb62e563f2.jpg",
+        "remoteImage": "https://www.instagram.com/p/DgsM3sbl9lc/media/?size=l",
+        "date": "",
+        "publishedAt": ""
+      },
       "new": {
         "platform": "Instagram",
         "source": "elfsight",
@@ -118,6 +128,25 @@
     }
   ],
   "tiktokComparison": [
+    {
+      "url": "https://www.tiktok.com/@custrentoc5/video/7717638461464792359",
+      "existedBefore": false,
+      "captionChanged": false,
+      "imageChanged": false,
+      "dateChanged": false,
+      "old": null,
+      "new": {
+        "platform": "TikTok",
+        "source": "rss-bridge",
+        "url": "https://www.tiktok.com/@custrentoc5/video/7717638461464792359",
+        "title": "Wrapped Spotify Best Song 2026 Cus Trento Players #futsal #football #song #spotify #calcio",
+        "caption": "Wrapped Spotify Best Song 2026 Cus Trento Players #futsal #football #song #spotify #calcio",
+        "image": "/img/social/tiktok-f5babd83b8cdae4e.jpg",
+        "remoteImage": "https://p19-common-sign.tiktokcdn-us.com/tos-useast2a-p-0037-euttp/owmfoF7sA1BRsDkhIVjD6eTxoXEEGrBmQABaIa~tplv-tiktokx-origin.image?dr=9636&x-expires=1797109200&x-signature=3L4NBz1Ip%2FXf%2FkNX05MFC3V68vo%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+        "date": "2026-12-10",
+        "publishedAt": "2026-12-10T11:39:05+00:00"
+      }
+    },
     {
       "url": "https://www.tiktok.com/@custrentoc5/video/7714679260086095137",
       "existedBefore": true,
@@ -377,35 +406,6 @@
         "remoteImage": "https://p19-common-sign.tiktokcdn-us.com/tos-useast2a-p-0037-euttp/oIj6IPiUXUzrCi8QBCBAIrawIt1otAHCJFiTfB~tplv-tiktokx-origin.image?dr=9636&x-expires=1792861200&x-signature=v8DfI8KFUoljee0dTYU1cgTizGo%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
         "date": "2026-10-15",
         "publishedAt": "2026-10-15T11:17:06+00:00"
-      }
-    },
-    {
-      "url": "https://www.tiktok.com/@custrentoc5/video/7695745155537636641",
-      "existedBefore": true,
-      "captionChanged": false,
-      "imageChanged": false,
-      "dateChanged": false,
-      "old": {
-        "platform": "TikTok",
-        "source": "rss-bridge",
-        "url": "https://www.tiktok.com/@custrentoc5/video/7695745155537636641",
-        "title": "IL PRIMO GOAL DEL CUS TRENTO C5 IN SERIE B 🔥🔥🔥 E LA CURVA RINGRAZIA 🔈📣🥁 #futsal #calcio #calcioa5 #università #trento",
-        "caption": "IL PRIMO GOAL DEL CUS TRENTO C5 IN SERIE B 🔥🔥🔥 E LA CURVA RINGRAZIA 🔈📣🥁 #futsal #calcio #calcioa5 #università #trento",
-        "image": "/img/social/tiktok-ed4f2e1a4e4e20db.jpg",
-        "remoteImage": "https://p16-common-sign.tiktokcdn-eu.com/tos-no1a-avt-0068c001-no/51c5f79e05bcb952492ef578589556e9~tplv-tiktokx-cropcenter:100:100.jpeg?dr=10399&refresh_token=ee2b971c&x-expires=1792749600&x-signature=x84VS%2BCDfGzyz0vOv5BeisRDBhQ%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=useast2b",
-        "date": "2026-10-12",
-        "publishedAt": "2026-10-12T11:41:43+00:00"
-      },
-      "new": {
-        "platform": "TikTok",
-        "source": "rss-bridge",
-        "url": "https://www.tiktok.com/@custrentoc5/video/7695745155537636641",
-        "title": "IL PRIMO GOAL DEL CUS TRENTO C5 IN SERIE B 🔥🔥🔥 E LA CURVA RINGRAZIA 🔈📣🥁 #futsal #calcio #calcioa5 #università #trento",
-        "caption": "IL PRIMO GOAL DEL CUS TRENTO C5 IN SERIE B 🔥🔥🔥 E LA CURVA RINGRAZIA 🔈📣🥁 #futsal #calcio #calcioa5 #università #trento",
-        "image": "/img/social/tiktok-ed4f2e1a4e4e20db.jpg",
-        "remoteImage": "https://p16-common-sign.tiktokcdn-eu.com/tos-no1a-avt-0068c001-no/51c5f79e05bcb952492ef578589556e9~tplv-tiktokx-cropcenter:100:100.jpeg?dr=10399&refresh_token=ee2b971c&x-expires=1792749600&x-signature=x84VS%2BCDfGzyz0vOv5BeisRDBhQ%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=useast2b",
-        "date": "2026-10-12",
-        "publishedAt": "2026-10-12T11:41:43+00:00"
       }
     },
     {
@@ -515,6 +515,17 @@
     {
       "platform": "TikTok",
       "source": "rss-bridge",
+      "url": "https://www.tiktok.com/@custrentoc5/video/7717638461464792359",
+      "title": "Wrapped Spotify Best Song 2026 Cus Trento Players #futsal #football #song #spotify #calcio",
+      "caption": "Wrapped Spotify Best Song 2026 Cus Trento Players #futsal #football #song #spotify #calcio",
+      "image": "/img/social/tiktok-f5babd83b8cdae4e.jpg",
+      "remoteImage": "https://p19-common-sign.tiktokcdn-us.com/tos-useast2a-p-0037-euttp/owmfoF7sA1BRsDkhIVjD6eTxoXEEGrBmQABaIa~tplv-tiktokx-origin.image?dr=9636&x-expires=1797109200&x-signature=3L4NBz1Ip%2FXf%2FkNX05MFC3V68vo%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast5",
+      "date": "2026-12-10",
+      "publishedAt": "2026-12-10T11:39:05+00:00"
+    },
+    {
+      "platform": "TikTok",
+      "source": "rss-bridge",
       "url": "https://www.tiktok.com/@custrentoc5/video/7714679260086095137",
       "title": "Voglio stare in good time 😁 #futsal #football #calcio #studenti #meme",
       "caption": "Voglio stare in good time 😁 #futsal #football #calcio #studenti #meme",
@@ -610,17 +621,6 @@
       "remoteImage": "https://p19-common-sign.tiktokcdn-us.com/tos-useast2a-p-0037-euttp/oIj6IPiUXUzrCi8QBCBAIrawIt1otAHCJFiTfB~tplv-tiktokx-origin.image?dr=9636&x-expires=1792861200&x-signature=v8DfI8KFUoljee0dTYU1cgTizGo%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
       "date": "2026-10-15",
       "publishedAt": "2026-10-15T11:17:06+00:00"
-    },
-    {
-      "platform": "TikTok",
-      "source": "rss-bridge",
-      "url": "https://www.tiktok.com/@custrentoc5/video/7695745155537636641",
-      "title": "IL PRIMO GOAL DEL CUS TRENTO C5 IN SERIE B 🔥🔥🔥 E LA CURVA RINGRAZIA 🔈📣🥁 #futsal #calcio #calcioa5 #università #trento",
-      "caption": "IL PRIMO GOAL DEL CUS TRENTO C5 IN SERIE B 🔥🔥🔥 E LA CURVA RINGRAZIA 🔈📣🥁 #futsal #calcio #calcioa5 #università #trento",
-      "image": "/img/social/tiktok-ed4f2e1a4e4e20db.jpg",
-      "remoteImage": "https://p16-common-sign.tiktokcdn-eu.com/tos-no1a-avt-0068c001-no/51c5f79e05bcb952492ef578589556e9~tplv-tiktokx-cropcenter:100:100.jpeg?dr=10399&refresh_token=ee2b971c&x-expires=1792749600&x-signature=x84VS%2BCDfGzyz0vOv5BeisRDBhQ%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=useast2b",
-      "date": "2026-10-12",
-      "publishedAt": "2026-10-12T11:41:43+00:00"
     },
     {
       "platform": "TikTok",
