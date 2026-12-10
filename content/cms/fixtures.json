@@ -2162,6 +2162,73 @@
       },
       "venue": "Sanbàpolis",
       "status": "Da giocare",
+      "opponentLineup": [
+        {
+          "number": "1",
+          "surname": "Vivian",
+          "firstName": "Luca"
+        },
+        {
+          "number": "2",
+          "surname": "Bazzanella",
+          "firstName": "Manuel"
+        },
+        {
+          "number": "3",
+          "surname": "Bulgarelli",
+          "firstName": "Noa"
+        },
+        {
+          "number": "4",
+          "surname": "Chemotti",
+          "firstName": "Nicolò"
+        },
+        {
+          "number": "7",
+          "surname": "Saracino",
+          "firstName": "Giuseppe"
+        },
+        {
+          "number": "8",
+          "surname": "Vivian",
+          "firstName": "Mirco"
+        },
+        {
+          "number": "9",
+          "surname": "Melillo",
+          "firstName": "Antonio"
+        },
+        {
+          "number": "10",
+          "surname": "Caminero",
+          "firstName": "Alvaro"
+        },
+        {
+          "number": "11",
+          "surname": "Barbareschi",
+          "firstName": "Nicola"
+        },
+        {
+          "number": "12",
+          "surname": "Toniolli",
+          "firstName": "Giulio"
+        },
+        {
+          "number": "17",
+          "surname": "Ungureanu",
+          "firstName": "Serghei"
+        },
+        {
+          "number": "67",
+          "surname": "Vivian",
+          "firstName": "Davide"
+        },
+        {
+          "number": "",
+          "surname": "Contreras",
+          "firstName": "Manuel"
+        }
+      ],
       "id": "cus-trento-trento-1921-2026-12-12",
       "home": "CUS Trento",
       "competition": "Campionato"
