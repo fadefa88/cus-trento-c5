@@ -2440,7 +2440,7 @@
         "injured": []
       },
       "venue": "Sanbàpolis",
-      "status": "Da giocare",
+      "status": "Terminata",
       "opponentLineup": [
         {
           "number": "1",
@@ -2475,7 +2475,13 @@
         {
           "number": "9",
           "surname": "Melillo",
-          "firstName": "Antonio"
+          "firstName": "Antonio",
+          "goals": 1,
+          "goalTimes": [
+            {
+              "time": "4’49” st"
+            }
+          ]
         },
         {
           "number": "10",
@@ -2500,12 +2506,33 @@
         {
           "number": "67",
           "surname": "Vivian",
-          "firstName": "Davide"
+          "firstName": "Davide",
+          "goals": 1,
+          "goalTimes": [
+            {
+              "time": "6’38” st"
+            }
+          ]
         }
       ],
       "id": "cus-trento-trento-1921-2026-12-12",
       "home": "CUS Trento",
-      "competition": "Campionato"
+      "competition": "Campionato",
+      "score": "2-3",
+      "scorerEvents": [
+        {
+          "playerId": "19",
+          "goals": 2,
+          "goalTimes": [
+            {
+              "time": "9’28” pt"
+            },
+            {
+              "time": "16’04” st"
+            }
+          ]
+        }
+      ]
     },
     {
       "opponentLogo": "/img/uploads/futsal-villorba.png",
