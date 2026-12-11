@@ -2532,6 +2532,13 @@
             }
           ]
         }
+      ],
+      "goalkeeperEvents": [
+        {
+          "playerId": "baccaro-zeni-lucca",
+          "goalsAgainst": 3,
+          "appearances": 1
+        }
       ]
     },
     {
