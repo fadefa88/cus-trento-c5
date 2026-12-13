@@ -2455,7 +2455,13 @@
         {
           "number": "3",
           "surname": "Bulgarelli",
-          "firstName": "Noa"
+          "firstName": "Noa",
+          "goals": 1,
+          "goalTimes": [
+            {
+              "time": "8’04” pt"
+            }
+          ]
         },
         {
           "number": "4",
