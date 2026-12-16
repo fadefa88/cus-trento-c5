@@ -2461,7 +2461,8 @@
             {
               "time": "8’04” pt"
             }
-          ]
+          ],
+          "yellow": true
         },
         {
           "number": "4",
@@ -2487,7 +2488,8 @@
             {
               "time": "4’49” st"
             }
-          ]
+          ],
+          "yellow": true
         },
         {
           "number": "10",
@@ -2518,7 +2520,8 @@
             {
               "time": "6’38” st"
             }
-          ]
+          ],
+          "yellow": true
         }
       ],
       "id": "cus-trento-trento-1921-2026-12-12",
@@ -2544,6 +2547,16 @@
           "playerId": "baccaro-zeni-lucca",
           "goalsAgainst": 3,
           "appearances": 1
+        }
+      ],
+      "yellowCardEvents": [
+        {
+          "playerId": "16",
+          "cards": 1
+        },
+        {
+          "playerId": "vettorazzi-cesare",
+          "cards": 1
         }
       ]
     },
