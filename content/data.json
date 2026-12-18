@@ -2568,7 +2568,20 @@
       "date": "2026-12-19",
       "lineup": {
         "startingFive": [],
-        "bench": [],
+        "bench": [
+          "baccaro-zeni-lucca",
+          "ceola-michele",
+          "18",
+          "7",
+          "16",
+          "19",
+          "sarcletti-paolo",
+          "1",
+          "8",
+          "vettorazzi-cesare",
+          "zanrosso-matteo",
+          "11"
+        ],
         "suspended": [],
         "injured": []
       },
@@ -2576,7 +2589,64 @@
       "status": "Da giocare",
       "id": "cus-trento-futsal-villorba-2026-12-19",
       "home": "CUS Trento",
-      "competition": "Campionato"
+      "competition": "Campionato",
+      "opponentLineup": [
+        {
+          "number": "4",
+          "surname": "Bordignon",
+          "firstName": "Michele"
+        },
+        {
+          "number": "5",
+          "surname": "Belfassi",
+          "firstName": "Ayoub"
+        },
+        {
+          "number": "6",
+          "surname": "Vailati",
+          "firstName": "Nicolò"
+        },
+        {
+          "number": "8",
+          "surname": "Da Ros",
+          "firstName": "Cristian"
+        },
+        {
+          "number": "10",
+          "surname": "Marton",
+          "firstName": "Giacomo"
+        },
+        {
+          "number": "11",
+          "surname": "Stefanon",
+          "firstName": "Giacomo"
+        },
+        {
+          "number": "14",
+          "surname": "Bardini",
+          "firstName": "Alessandro"
+        },
+        {
+          "number": "16",
+          "surname": "Seta",
+          "firstName": "Antonio"
+        },
+        {
+          "number": "17",
+          "surname": "Hasaj",
+          "firstName": "Allmir"
+        },
+        {
+          "number": "20",
+          "surname": "Sandali",
+          "firstName": "Edoardo"
+        },
+        {
+          "number": "22",
+          "surname": "Venier",
+          "firstName": "Tommaso"
+        }
+      ]
     },
     {
       "opponentLogo": "/img/uploads/manzano.png",
