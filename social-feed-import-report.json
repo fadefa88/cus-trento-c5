@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T16:10:48.275922+00:00",
+  "generatedAt": "2026-12-18T11:30:07.040507+00:00",
   "sourceHits": {
     "elfsight": 4,
     "embedsocial": 0,
@@ -99,11 +99,21 @@
     },
     {
       "url": "https://www.instagram.com/p/Dg7b5H3v42Y",
-      "existedBefore": false,
+      "existedBefore": true,
       "captionChanged": false,
       "imageChanged": false,
       "dateChanged": false,
-      "old": null,
+      "old": {
+        "platform": "Instagram",
+        "source": "elfsight",
+        "url": "https://www.instagram.com/p/Dg7b5H3v42Y",
+        "title": "Torello alternativo senza palla in allenamento ⚽️🐂 #futsal #calcio #calcioa5 #trento #università",
+        "caption": "Torello alternativo senza palla in allenamento ⚽️🐂 #futsal #calcio #calcioa5 #trento #università",
+        "image": "/img/social/instagram-e8fceac00f98710f.jpg",
+        "remoteImage": "https://www.instagram.com/p/Dg7b5H3v42Y/media/?size=l",
+        "date": "",
+        "publishedAt": ""
+      },
       "new": {
         "platform": "Instagram",
         "source": "elfsight",
@@ -118,6 +128,25 @@
     }
   ],
   "tiktokComparison": [
+    {
+      "url": "https://www.tiktok.com/@custrentoc5/video/7719494064961260839",
+      "existedBefore": false,
+      "captionChanged": false,
+      "imageChanged": false,
+      "dateChanged": false,
+      "old": null,
+      "new": {
+        "platform": "TikTok",
+        "source": "rss-bridge",
+        "url": "https://www.tiktok.com/@custrentoc5/video/7719494064961260839",
+        "title": "Torello alternativo senza palla in allenamento ⚽️🐂 #futsal #calcio #calcioa5 #team #training",
+        "caption": "Torello alternativo senza palla in allenamento ⚽️🐂 #futsal #calcio #calcioa5 #team #training",
+        "image": "/img/social/tiktok-e6c2724a306c4ec1.jpg",
+        "remoteImage": "https://p19-common-sign.tiktokcdn-us.com/tos-useast2a-p-0037-euttp/oc3DFBPnSEznpBaCQDSgEfu7mTIJrQAstDHRQe~tplv-tiktokx-origin.image?dr=9636&x-expires=1797764400&x-signature=aHjGNtqRaK6jC%2Bwb%2FkymG0ljSeU%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
+        "date": "2026-12-15",
+        "publishedAt": "2026-12-15T11:39:47+00:00"
+      }
+    },
     {
       "url": "https://www.tiktok.com/@custrentoc5/video/7717638461464792359",
       "existedBefore": true,
@@ -377,35 +406,6 @@
         "remoteImage": "https://p16-common-sign.tiktokcdn-us.com/tos-useast2a-p-0037-euttp/oUFtpPFEIIi1g8SBZsFBkCiZB4B0rIIALIauP~tplv-tiktokx-origin.image?dr=9636&x-expires=1792861200&x-signature=y6G0hWyg2%2B5kP6FL4MxWAROXnCc%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
         "date": "2026-10-16",
         "publishedAt": "2026-10-16T11:10:54+00:00"
-      }
-    },
-    {
-      "url": "https://www.tiktok.com/@custrentoc5/video/7696852069482761505",
-      "existedBefore": true,
-      "captionChanged": false,
-      "imageChanged": false,
-      "dateChanged": false,
-      "old": {
-        "platform": "TikTok",
-        "source": "rss-bridge",
-        "url": "https://www.tiktok.com/@custrentoc5/video/7696852069482761505",
-        "title": "Bentornati alla Cus Trento League 🥳 #futsal #calcio #torneo #università #student",
-        "caption": "Bentornati alla Cus Trento League 🥳 #futsal #calcio #torneo #università #student",
-        "image": "/img/social/tiktok-5fc942f100981c44.jpg",
-        "remoteImage": "https://p19-common-sign.tiktokcdn-us.com/tos-useast2a-p-0037-euttp/oIj6IPiUXUzrCi8QBCBAIrawIt1otAHCJFiTfB~tplv-tiktokx-origin.image?dr=9636&x-expires=1792861200&x-signature=v8DfI8KFUoljee0dTYU1cgTizGo%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
-        "date": "2026-10-15",
-        "publishedAt": "2026-10-15T11:17:06+00:00"
-      },
-      "new": {
-        "platform": "TikTok",
-        "source": "rss-bridge",
-        "url": "https://www.tiktok.com/@custrentoc5/video/7696852069482761505",
-        "title": "Bentornati alla Cus Trento League 🥳 #futsal #calcio #torneo #università #student",
-        "caption": "Bentornati alla Cus Trento League 🥳 #futsal #calcio #torneo #università #student",
-        "image": "/img/social/tiktok-5fc942f100981c44.jpg",
-        "remoteImage": "https://p19-common-sign.tiktokcdn-us.com/tos-useast2a-p-0037-euttp/oIj6IPiUXUzrCi8QBCBAIrawIt1otAHCJFiTfB~tplv-tiktokx-origin.image?dr=9636&x-expires=1792861200&x-signature=v8DfI8KFUoljee0dTYU1cgTizGo%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
-        "date": "2026-10-15",
-        "publishedAt": "2026-10-15T11:17:06+00:00"
       }
     },
     {
@@ -515,6 +515,17 @@
     {
       "platform": "TikTok",
       "source": "rss-bridge",
+      "url": "https://www.tiktok.com/@custrentoc5/video/7719494064961260839",
+      "title": "Torello alternativo senza palla in allenamento ⚽️🐂 #futsal #calcio #calcioa5 #team #training",
+      "caption": "Torello alternativo senza palla in allenamento ⚽️🐂 #futsal #calcio #calcioa5 #team #training",
+      "image": "/img/social/tiktok-e6c2724a306c4ec1.jpg",
+      "remoteImage": "https://p19-common-sign.tiktokcdn-us.com/tos-useast2a-p-0037-euttp/oc3DFBPnSEznpBaCQDSgEfu7mTIJrQAstDHRQe~tplv-tiktokx-origin.image?dr=9636&x-expires=1797764400&x-signature=aHjGNtqRaK6jC%2Bwb%2FkymG0ljSeU%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
+      "date": "2026-12-15",
+      "publishedAt": "2026-12-15T11:39:47+00:00"
+    },
+    {
+      "platform": "TikTok",
+      "source": "rss-bridge",
       "url": "https://www.tiktok.com/@custrentoc5/video/7717638461464792359",
       "title": "Wrapped Spotify Best Song 2026 Cus Trento Players #futsal #football #song #spotify #calcio",
       "caption": "Wrapped Spotify Best Song 2026 Cus Trento Players #futsal #football #song #spotify #calcio",
@@ -610,17 +621,6 @@
       "remoteImage": "https://p16-common-sign.tiktokcdn-us.com/tos-useast2a-p-0037-euttp/oUFtpPFEIIi1g8SBZsFBkCiZB4B0rIIALIauP~tplv-tiktokx-origin.image?dr=9636&x-expires=1792861200&x-signature=y6G0hWyg2%2B5kP6FL4MxWAROXnCc%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
       "date": "2026-10-16",
       "publishedAt": "2026-10-16T11:10:54+00:00"
-    },
-    {
-      "platform": "TikTok",
-      "source": "rss-bridge",
-      "url": "https://www.tiktok.com/@custrentoc5/video/7696852069482761505",
-      "title": "Bentornati alla Cus Trento League 🥳 #futsal #calcio #torneo #università #student",
-      "caption": "Bentornati alla Cus Trento League 🥳 #futsal #calcio #torneo #università #student",
-      "image": "/img/social/tiktok-5fc942f100981c44.jpg",
-      "remoteImage": "https://p19-common-sign.tiktokcdn-us.com/tos-useast2a-p-0037-euttp/oIj6IPiUXUzrCi8QBCBAIrawIt1otAHCJFiTfB~tplv-tiktokx-origin.image?dr=9636&x-expires=1792861200&x-signature=v8DfI8KFUoljee0dTYU1cgTizGo%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
-      "date": "2026-10-15",
-      "publishedAt": "2026-10-15T11:17:06+00:00"
     },
     {
       "platform": "TikTok",
