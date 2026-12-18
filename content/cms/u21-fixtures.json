@@ -686,15 +686,31 @@
       "date": "2026-12-18",
       "lineup": {
         "startingFive": [],
-        "bench": [],
+        "bench": [
+          "battaglia-edoardo",
+          "20",
+          "buda-samuele",
+          "28",
+          "30",
+          "el-mahi-rida",
+          "laquale-giuseppe",
+          "zanrosso-matteo"
+        ],
         "suspended": [],
         "injured": []
       },
       "venue": "Sanbàpolis",
-      "status": "Da giocare",
+      "status": "Terminata",
       "id": "cus-trento-tnt-monte-peller-2026-12-18",
       "home": "CUS Trento U23",
-      "competition": "Coppa"
+      "competition": "Coppa",
+      "score": "1-4",
+      "scorerEvents": [
+        {
+          "playerId": "28",
+          "goals": 1
+        }
+      ]
     },
     {
       "opponentLogo": "/img/uploads/san-floriano.png",
