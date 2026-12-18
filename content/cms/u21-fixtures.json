@@ -710,6 +710,13 @@
           "playerId": "28",
           "goals": 1
         }
+      ],
+      "goalkeeperEvents": [
+        {
+          "playerId": "20",
+          "goalsAgainst": 4,
+          "appearances": 1
+        }
       ]
     },
     {
