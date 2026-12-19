@@ -2614,12 +2614,19 @@
         {
           "number": "10",
           "surname": "Marton",
-          "firstName": "Giacomo"
+          "firstName": "Giacomo",
+          "goals": 1,
+          "goalTimes": [
+            {
+              "time": "4’09” pt"
+            }
+          ]
         },
         {
           "number": "11",
           "surname": "Stefanon",
-          "firstName": "Giacomo"
+          "firstName": "Giacomo",
+          "goals": 1
         },
         {
           "number": "14",
@@ -2651,11 +2658,21 @@
       "scorerEvents": [
         {
           "playerId": "19",
-          "goals": 1
+          "goals": 1,
+          "goalTimes": [
+            {
+              "time": "17’56” st"
+            }
+          ]
         },
         {
           "playerId": "vettorazzi-cesare",
-          "goals": 1
+          "goals": 1,
+          "goalTimes": [
+            {
+              "time": "19’45” pt"
+            }
+          ]
         }
       ]
     },
