@@ -2586,7 +2586,7 @@
         "injured": []
       },
       "venue": "Sanbàpolis",
-      "status": "Da giocare",
+      "status": "Terminata",
       "id": "cus-trento-futsal-villorba-2026-12-19",
       "home": "CUS Trento",
       "competition": "Campionato",
@@ -2645,6 +2645,17 @@
           "number": "22",
           "surname": "Venier",
           "firstName": "Tommaso"
+        }
+      ],
+      "score": "2-2",
+      "scorerEvents": [
+        {
+          "playerId": "19",
+          "goals": 1
+        },
+        {
+          "playerId": "vettorazzi-cesare",
+          "goals": 1
         }
       ]
     },
