@@ -2626,7 +2626,12 @@
           "number": "11",
           "surname": "Stefanon",
           "firstName": "Giacomo",
-          "goals": 1
+          "goals": 1,
+          "goalTimes": [
+            {
+              "time": "5’47” st"
+            }
+          ]
         },
         {
           "number": "14",
@@ -2670,7 +2675,7 @@
           "goals": 1,
           "goalTimes": [
             {
-              "time": "19’45” pt"
+              "time": "19’40” pt"
             }
           ]
         }
