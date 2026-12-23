@@ -133,7 +133,9 @@ document.addEventListener('error', event => {
   img.parentElement?.classList.add('is-missing');
   img.remove();
 }, true);
-root.innerHTML = await (sections[view] ?? sections.scene)();
+// Solo le viste dichiarate: il parametro dell'indirizzo non sceglie mai un metodo ereditato.
+const vista = Object.hasOwn(sections, view) ? sections[view] : sections.scene;
+root.innerHTML = await vista();
 if (view === 'finali') {
   // Le anteprime dentro le schermate finali usano lo stesso disegno della cartolina.
   const wrap = [...document.querySelectorAll('.g-frame canvas.cc-canvas')] as HTMLCanvasElement[];
