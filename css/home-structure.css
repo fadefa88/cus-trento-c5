@@ -56,9 +56,9 @@
 .home-structure-cta-card{position:relative;min-height:260px;border-radius:22px;overflow:hidden;display:grid;place-items:center;padding:28px;color:#fff;text-align:center;background:#111;box-shadow:var(--shadow);}
 .home-structure-cta-card:before{content:"";position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.88);transform:scale(1.01);}
 .home-structure-cta-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.76));}
-.home-structure-cta-play:before{background-image:url('/assets/foto-sito.webp?auto=format&fit=crop&w=1200&q=80');}
-.home-structure-cta-partner:before{background-image:url('/assets/team.jpg');filter:grayscale(1) contrast(1.08);}
-.home-structure-cta-events:before{background-image:url('/assets/foto-sito.webp?auto=format&fit=crop&w=1200&q=80');filter:hue-rotate(165deg) saturate(.8);}
+.home-structure-cta-play:before{background-image:url('/assets/foto-squadra-2026-27.webp?auto=format&fit=crop&w=1200&q=80');}
+.home-structure-cta-partner:before{background-image:url('/assets/foto-squadra-2026-27.webp');filter:grayscale(1) contrast(1.08);}
+.home-structure-cta-events:before{background-image:url('/assets/foto-squadra-2026-27.webp?auto=format&fit=crop&w=1200&q=80');filter:hue-rotate(165deg) saturate(.8);}
 .home-structure-cta-card>div{position:relative;z-index:1;max-width:330px;}
 .home-structure-cta-card h3{margin:0 0 12px;color:#fff;font-size:28px;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;}
 .home-structure-cta-card p{margin:0 auto 22px;color:rgba(255,255,255,.82);font-size:14px;line-height:1.42;font-weight:400;}

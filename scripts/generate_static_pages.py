@@ -91,7 +91,7 @@ def valid_date(value: Any) -> str:
 
 def page_template(title: str, description: str, path: str, image: str | None, prerender_html: str) -> str:
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
-    image_url = image or f"{SITE_URL}/assets/foto-sito.webp?auto=format&fit=crop&w=2200&q=80"
+    image_url = image or f"{SITE_URL}/assets/foto-squadra-2026-27.webp?auto=format&fit=crop&w=2200&q=80"
     replacements = [
         (r"<title[^>]*>.*?</title>", f"<title>{esc(title)} | CUS Trento C5</title>"),
         (r'<meta id="metaDescription" name="description" content="[^"]*"/?>', f'<meta id="metaDescription" name="description" content="{esc(description)}"/>'),

@@ -2870,7 +2870,7 @@
       "name": "Safi Saif Edine",
       "slug": "safi-saif-edine",
       "birthDate": "2004-06-04",
-      "photo": "/img/uploads/safi-id.webp",
+      "photo": "/img/uploads/2026-27-safi-saif-edine.webp",
       "role": "Portiere",
       "id": "1",
       "team": "Prima squadra"
@@ -2882,7 +2882,7 @@
       "name": "Baccaro Zeni Lucca",
       "slug": "baccaro-zeni-lucca",
       "birthDate": "2000-08-11",
-      "photo": "/img/uploads/baccaro.webp",
+      "photo": "/img/uploads/2026-27-baccaro-zeni-lucca.webp",
       "role": "Portiere",
       "id": "baccaro-zeni-lucca",
       "team": "Prima squadra"
@@ -2894,7 +2894,7 @@
       "name": "Tesser Alvise",
       "slug": "tesser-alvise",
       "birthDate": "2006-01-15",
-      "photo": "/img/uploads/alvise.webp",
+      "photo": "/img/uploads/2026-27-tesser-alvise.webp",
       "role": "Centrale",
       "id": "tesser-alvise",
       "team": "Prima squadra"
@@ -2906,7 +2906,7 @@
       "name": "Cuman Mattia",
       "slug": "cuman-mattia",
       "birthDate": "2005-11-27",
-      "photo": "/img/uploads/cumi.webp",
+      "photo": "/img/uploads/2026-27-cuman-mattia.webp",
       "role": "Centrale",
       "id": "cuman-mattia",
       "team": "Prima squadra"
@@ -2918,7 +2918,7 @@
       "name": "Filippi Davide",
       "slug": "davide-filippi",
       "birthDate": "2005-04-10",
-      "photo": "/img/uploads/filippi.webp",
+      "photo": "/img/uploads/2026-27-davide-filippi.webp",
       "role": "Laterale",
       "id": "7",
       "team": "Prima squadra"
@@ -2930,7 +2930,7 @@
       "name": "Vaia Mattia",
       "slug": "mattia-vaia",
       "birthDate": "1998-10-01",
-      "photo": "/img/uploads/vaia.webp",
+      "photo": "/img/uploads/2026-27-mattia-vaia.webp",
       "role": "Laterale",
       "id": "8",
       "team": "Prima squadra"
@@ -2942,7 +2942,7 @@
       "name": "Cirasola Luca",
       "slug": "luca-cirasola",
       "birthDate": "2002-01-10",
-      "photo": "/img/uploads/cirasola.webp",
+      "photo": "/img/uploads/2026-27-luca-cirasola.webp",
       "role": "Laterale",
       "id": "10",
       "team": "Prima squadra"
@@ -2954,7 +2954,7 @@
       "name": "Zampedri Daniele",
       "slug": "daniele-zampedri",
       "birthDate": "2006-07-18",
-      "photo": "/img/uploads/zampedri.webp",
+      "photo": "/img/uploads/2026-27-daniele-zampedri.webp",
       "role": "Laterale",
       "id": "11",
       "team": "Prima squadra"
@@ -2966,7 +2966,7 @@
       "name": "Loperfido Damiano",
       "slug": "damiano-loperfido",
       "birthDate": "2006-10-11",
-      "photo": "/img/uploads/loperfido.webp",
+      "photo": "/img/uploads/2026-27-damiano-loperfido.webp",
       "role": "Pivot",
       "id": "16",
       "team": "Prima squadra"
@@ -2978,7 +2978,7 @@
       "name": "Conti Diego",
       "slug": "diego-conti",
       "birthDate": "2002-10-03",
-      "photo": "/img/uploads/conti.webp",
+      "photo": "/img/uploads/2026-27-diego-conti.webp",
       "role": "Pivot",
       "id": "18",
       "team": "Prima squadra"
@@ -2990,7 +2990,7 @@
       "name": "Martinelli Andrea",
       "slug": "andrea-martinelli",
       "birthDate": "2000-04-14",
-      "photo": "/img/uploads/martinelli.webp",
+      "photo": "/img/uploads/2026-27-andrea-martinelli.webp",
       "role": "Universale",
       "id": "19",
       "team": "Prima squadra"
@@ -3136,8 +3136,8 @@
       "name": "Scala Luca",
       "role": "Centrale",
       "team": "Prima squadra",
-      "number": 22,
-      "photo": "/img/uploads/scala.webp"
+      "number": 21,
+      "photo": "/img/uploads/2026-27-scala-luca.webp"
     },
     {
       "id": "ceola-michele",
@@ -3146,7 +3146,7 @@
       "role": "Pivot",
       "team": "Prima squadra",
       "number": 5,
-      "photo": "/img/uploads/ceola.webp"
+      "photo": "/img/uploads/2026-27-ceola-michele.webp"
     },
     {
       "id": "gobbetti-fabio",
@@ -3154,7 +3154,8 @@
       "name": "Gobbetti Fabio",
       "role": "Laterale",
       "team": "Prima squadra",
-      "number": 21
+      "number": 22,
+      "photo": "/img/uploads/2026-27-gobbetti-fabio.webp"
     },
     {
       "id": "sarcletti-paolo",
@@ -3162,7 +3163,8 @@
       "name": "Sarcletti Paolo",
       "role": "Pivot",
       "team": "Prima squadra",
-      "number": 17
+      "number": 17,
+      "photo": "/img/uploads/2026-27-sarcletti-paolo.webp"
     },
     {
       "id": "niccolo-piovesan",
@@ -3178,7 +3180,8 @@
       "name": "Zago Alessandro",
       "role": "Portiere",
       "team": "Prima squadra",
-      "number": 25
+      "number": 25,
+      "photo": "/img/uploads/2026-27-zago-alessandro.webp"
     },
     {
       "id": "paoli-jacopo",
@@ -3232,11 +3235,11 @@
       "name": "Vettorazzi Cesare",
       "role": "Pivot",
       "team": "Prima squadra",
-      "number": 7,
+      "number": 23,
       "birthDate": "",
       "birthPlace": "",
       "faculty": "",
-      "photo": "",
+      "photo": "/img/uploads/2026-27-vettorazzi-cesare.webp",
       "id": "vettorazzi-cesare",
       "slug": "vettorazzi-cesare"
     },
@@ -4131,13 +4134,30 @@
   },
   "galleryAlbums": [
     {
+      "id": "3",
+      "title": "Prima Squadra",
+      "season": "2026/27",
+      "slug": "prima-squadra-2026-27-2026-12-23",
+      "date": "2026-12-23",
+      "cover": "https://calcioa5.custrento.it/assets/foto-squadra-2026-27.webp",
       "photos": [
-        "https://calcioa5.custrento.it/assets/foto-sito.webp"
+        "https://calcioa5.custrento.it/assets/foto-squadra-2026-27.webp"
+      ],
+      "categories": [
+        "prima squadra",
+        "vario"
+      ],
+      "description": "Foto ufficiale della prima squadra, stagione 2026/27.",
+      "category": "Matchday"
+    },
+    {
+      "photos": [
+        "https://calcioa5.custrento.it/assets/foto-squadra-2025-26.webp"
       ],
       "season": "2025/26",
       "slug": "prima-squadra-2025-26-2025-09-01",
       "date": "2025-09-01",
-      "cover": "https://calcioa5.custrento.it/assets/foto-sito.webp",
+      "cover": "https://calcioa5.custrento.it/assets/foto-squadra-2025-26.webp",
       "title": "Prima Squadra",
       "id": "1",
       "categories": [
@@ -5300,6 +5320,12 @@
         "image": "/img/uploads/25-26.png",
         "id": "2025-2026",
         "slug": "2025-2026"
+      },
+      {
+        "season": "2026/2027",
+        "image": "https://calcioa5.custrento.it/assets/foto-squadra-2026-27.webp",
+        "id": "2026-2027",
+        "slug": "2026-2027"
       }
     ]
   },

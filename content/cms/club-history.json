@@ -77,6 +77,12 @@
         "image": "/img/uploads/25-26.png",
         "id": "2025-2026",
         "slug": "2025-2026"
+      },
+      {
+        "season": "2026/2027",
+        "image": "https://calcioa5.custrento.it/assets/foto-squadra-2026-27.webp",
+        "id": "2026-2027",
+        "slug": "2026-2027"
       }
     ]
   }

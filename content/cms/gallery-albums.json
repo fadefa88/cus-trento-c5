@@ -1,13 +1,30 @@
 {
   "galleryAlbums": [
     {
+      "id": "3",
+      "title": "Prima Squadra",
+      "season": "2026/27",
+      "slug": "prima-squadra-2026-27-2026-12-23",
+      "date": "2026-12-23",
+      "cover": "https://calcioa5.custrento.it/assets/foto-squadra-2026-27.webp",
       "photos": [
-        "https://calcioa5.custrento.it/assets/foto-sito.webp"
+        "https://calcioa5.custrento.it/assets/foto-squadra-2026-27.webp"
+      ],
+      "categories": [
+        "prima squadra",
+        "vario"
+      ],
+      "description": "Foto ufficiale della prima squadra, stagione 2026/27.",
+      "category": "Matchday"
+    },
+    {
+      "photos": [
+        "https://calcioa5.custrento.it/assets/foto-squadra-2025-26.webp"
       ],
       "season": "2025/26",
       "slug": "prima-squadra-2025-26-2025-09-01",
       "date": "2025-09-01",
-      "cover": "https://calcioa5.custrento.it/assets/foto-sito.webp",
+      "cover": "https://calcioa5.custrento.it/assets/foto-squadra-2025-26.webp",
       "title": "Prima Squadra",
       "id": "1",
       "categories": [

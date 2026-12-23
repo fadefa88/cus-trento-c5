@@ -1,6 +1,6 @@
 {
   "stagione": "2026/27",
-  "versione": "2026-27.e06d29150a0b",
+  "versione": "2026-27.1263a48f2777",
   "provenienza": "content/data.json + file CMS dichiarati in js/site-core.js (roster, staff); stemmi da img/standings/serie-b-2026-27",
   "nota": "Solo chiave, nome, gruppo, numero, ruolo e riferimento alla foto. Nessun dato anagrafico, risultato o statistica reale.",
   "equivalenze": {},
@@ -21,9 +21,9 @@
         "ritratto": true
       },
       "foto": {
-        "src": "/img/uploads/safi-id.webp",
-        "w": 800,
-        "h": 1000,
+        "src": "/img/uploads/2026-27-safi-saif-edine.webp",
+        "w": 1638,
+        "h": 2048,
         "pos": "50% 22%"
       }
     },
@@ -40,9 +40,9 @@
         "ritratto": true
       },
       "foto": {
-        "src": "/img/uploads/filippi.webp",
-        "w": 800,
-        "h": 1000,
+        "src": "/img/uploads/2026-27-davide-filippi.webp",
+        "w": 1638,
+        "h": 2048,
         "pos": "50% 22%"
       }
     },
@@ -59,9 +59,9 @@
         "ritratto": true
       },
       "foto": {
-        "src": "/img/uploads/alvise.webp",
-        "w": 800,
-        "h": 1000,
+        "src": "/img/uploads/2026-27-tesser-alvise.webp",
+        "w": 1638,
+        "h": 2048,
         "pos": "50% 22%"
       }
     },
@@ -71,19 +71,6 @@
       "breve": "Ceola",
       "gruppo": "prima",
       "numero": 5,
-      "ruolo": "pivot",
-      "permessi": {
-        "nome": true,
-        "social": false,
-        "ritratto": false
-      }
-    },
-    {
-      "chiave": "vettorazzi-cesare",
-      "nome": "Vettorazzi Cesare",
-      "breve": "Vettorazzi",
-      "gruppo": "prima",
-      "numero": 7,
       "ruolo": "pivot",
       "permessi": {
         "nome": true,
@@ -104,9 +91,9 @@
         "ritratto": true
       },
       "foto": {
-        "src": "/img/uploads/loperfido.webp",
-        "w": 800,
-        "h": 1000,
+        "src": "/img/uploads/2026-27-damiano-loperfido.webp",
+        "w": 1638,
+        "h": 2048,
         "pos": "50% 22%"
       }
     },
@@ -123,9 +110,9 @@
         "ritratto": true
       },
       "foto": {
-        "src": "/img/uploads/martinelli.webp",
-        "w": 800,
-        "h": 1000,
+        "src": "/img/uploads/2026-27-andrea-martinelli.webp",
+        "w": 1638,
+        "h": 2048,
         "pos": "50% 22%"
       }
     },
@@ -142,9 +129,9 @@
         "ritratto": true
       },
       "foto": {
-        "src": "/img/uploads/vaia.webp",
-        "w": 800,
-        "h": 1000,
+        "src": "/img/uploads/2026-27-mattia-vaia.webp",
+        "w": 1638,
+        "h": 2048,
         "pos": "50% 22%"
       }
     },
@@ -161,9 +148,9 @@
         "ritratto": true
       },
       "foto": {
-        "src": "/img/uploads/baccaro.webp",
-        "w": 800,
-        "h": 1000,
+        "src": "/img/uploads/2026-27-baccaro-zeni-lucca.webp",
+        "w": 1638,
+        "h": 2048,
         "pos": "50% 22%"
       }
     },
@@ -180,9 +167,9 @@
         "ritratto": true
       },
       "foto": {
-        "src": "/img/uploads/cirasola.webp",
-        "w": 800,
-        "h": 1000,
+        "src": "/img/uploads/2026-27-luca-cirasola.webp",
+        "w": 1638,
+        "h": 2048,
         "pos": "50% 22%"
       }
     },
@@ -199,9 +186,9 @@
         "ritratto": true
       },
       "foto": {
-        "src": "/img/uploads/zampedri.webp",
-        "w": 800,
-        "h": 1000,
+        "src": "/img/uploads/2026-27-daniele-zampedri.webp",
+        "w": 1638,
+        "h": 2048,
         "pos": "50% 22%"
       }
     },
@@ -219,11 +206,24 @@
       }
     },
     {
+      "chiave": "scala-luca",
+      "nome": "Scala Luca",
+      "breve": "Scala",
+      "gruppo": "prima",
+      "numero": 21,
+      "ruolo": "centrale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
       "chiave": "gobbetti-fabio",
       "nome": "Gobbetti Fabio",
       "breve": "Gobbetti",
       "gruppo": "prima",
-      "numero": 21,
+      "numero": 22,
       "ruolo": "laterale",
       "permessi": {
         "nome": true,
@@ -232,12 +232,12 @@
       }
     },
     {
-      "chiave": "scala-luca",
-      "nome": "Scala Luca",
-      "breve": "Scala",
+      "chiave": "vettorazzi-cesare",
+      "nome": "Vettorazzi Cesare",
+      "breve": "Vettorazzi",
       "gruppo": "prima",
-      "numero": 22,
-      "ruolo": "centrale",
+      "numero": 23,
+      "ruolo": "pivot",
       "permessi": {
         "nome": true,
         "social": false,
@@ -270,9 +270,9 @@
         "ritratto": true
       },
       "foto": {
-        "src": "/img/uploads/cumi.webp",
-        "w": 800,
-        "h": 1000,
+        "src": "/img/uploads/2026-27-cuman-mattia.webp",
+        "w": 1638,
+        "h": 2048,
         "pos": "50% 22%"
       }
     },
@@ -289,9 +289,9 @@
         "ritratto": true
       },
       "foto": {
-        "src": "/img/uploads/conti.webp",
-        "w": 800,
-        "h": 1000,
+        "src": "/img/uploads/2026-27-diego-conti.webp",
+        "w": 1638,
+        "h": 2048,
         "pos": "50% 22%"
       }
     },
