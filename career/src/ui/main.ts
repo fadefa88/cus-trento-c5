@@ -47,6 +47,8 @@ const app = {
   album: { tab: 'prima', girate: [] } as views.AlbumState,
   /** Scena mostrata per il passo corrente: serve a non ripetere due inquadrature di fila. */
   scena: null as { id: string; asset: SceneAsset; prima: string } | null,
+  /** Esito della scelta appena fatta, da mostrare prima della scena successiva. Non si salva: al rientro si riparte dalla scena. */
+  esito: null as { prima: { asset: SceneAsset; nastro: string } | null } | null,
 };
 
 function randomSeed(): string {
@@ -71,7 +73,7 @@ function firstMatchLabel(): string {
 function render(focus = true): void {
   const g = app.game;
   let html: string;
-  if (app.view === 'game' && g) html = g.pending?.kind === 'finale' || g.finita ? views.finaleView(g, app.showName) : views.gameView(g, DATES, currentScene(g));
+  if (app.view === 'game' && g) html = g.pending?.kind === 'finale' || g.finita ? views.finaleView(g, app.showName) : app.esito ? views.esitoView(g, DATES, app.esito.prima) : views.gameView(g, DATES, currentScene(g), { conEsito: false });
   else if (app.view === 'mode') html = views.modeView(app.mode);
   else if (app.view === 'p1') html = views.profileView(app.draft, app.errors, app.retro);
   else if (app.view === 'p2') html = views.skillsView(app.draft, app.errors, firstMatchLabel(), app.retro);
@@ -97,7 +99,8 @@ function announce(): void {
   const g = app.game;
   if (!g?.pending) return;
   const sc = screen(g, DATES);
-  liveEl.textContent = [...sc.feed.map(f => f.x), sc.titolo, sc.testo, ...sc.righe].filter(Boolean).join(' ');
+  // Sulla schermata dell'esito si annuncia l'esito; la scena arriva dopo «Avanti».
+  liveEl.textContent = (app.esito ? sc.feed.map(f => f.x) : [...(sc.kind === 'resoconto' ? sc.feed.map(f => f.x) : []), sc.titolo, sc.testo, ...sc.righe]).filter(Boolean).join(' ');
 }
 
 function persist(): void {
@@ -274,6 +277,7 @@ const acts: Record<string, (el: HTMLElement) => void> = {
   },
   choose(el) { step({ type: 'scegli', id: el.dataset.id!, scelta: Number(el.dataset.choice) }); },
   next(el) { step({ type: 'avanti', id: el.dataset.id! }); },
+  'esito-ok'() { app.esito = null; render(); announce(); },
   table() { if (app.game) openDialog(views.tablePanel(app.game, DATES)); },
   album() { openDialog(views.albumPanel(app.game, app.album)); },
   'st-tab'(el) {
@@ -360,9 +364,14 @@ function step(action: Parameters<typeof reduce>[1]): void {
   // Doppio tocco o schermata vecchia: l'azione porta l'id del passo a cui
   // risponde, e il motore ignora quelli già risolti.
   if (!g || g.pending?.id !== action.id) return;
+  const vecchia = g.pending?.kind === 'scena' || g.pending?.kind === 'azione' ? currentScene(g) : null;
+  const prima = vecchia ? { asset: vecchia, nastro: views.nastroScena(g, DATES, vecchia) } : null;
   const next = reduce(g, action);
   if (next === g) return;
   app.game = next;
+  // Verso un'altra scena l'esito ha la sua schermata; resoconto e finale lo raccontano già da soli.
+  const k = next.pending?.kind;
+  app.esito = (k === 'scena' || k === 'azione') && screen(next, DATES).feed.length ? { prima } : null;
   persist();
   render();
   announce();

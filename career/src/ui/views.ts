@@ -17,7 +17,7 @@ import { EVENTS } from '../content/events.ts';
 import { evitaRipetizione, scena, scenaAzione, scenaEvento, scenaVerdetto, sceneUrl, type SceneAsset, type SceneKey } from '../content/scene.ts';
 import { ROSA } from '../data/rosa.ts';
 import { AVATAR_COUNT, AVATAR_KEYS, AVATAR_LABEL, AVATAR_OPTIONS, DEFAULT_AVATAR, avatarSvg } from '../content/avatar.ts';
-import { compMark, crest, esc, jersey, tactic, tape } from './svg.ts';
+import { crest, esc, jersey, tactic, tape } from './svg.ts';
 
 export const PROMESSA = 'Riuscirai a salvare il CUS, dare gli esami e convincere il Mepo che avevi visto il secondo palo?';
 export const NOTA_FANTASIA = 'Scene e dialoghi di fantasia: situazioni, battute, chat e risultati sono inventati e non raccontano fatti reali.';
@@ -103,19 +103,19 @@ export function coverView(saved: GameState | null, profilo: { cognome: string } 
 export function modeView(current: Mode): string {
   const cards = (Object.keys(MODES) as Mode[]).map(m => {
     const d = MODES[m];
-    const what = m === 'veloce' ? 'Sei blocchi di giornate, solo i bivi che contano.' : m === 'media' ? 'Due giornate per volta, con le coppe raccontate meglio.' : 'Ventidue giornate, una per una, con tutto lo spogliatoio.';
+    const what = m === 'veloce' ? 'Solo i bivi che contano.' : m === 'media' ? 'Due giornate per volta.' : 'Tutte le 22 giornate, una per una.';
     return `<button type="button" class="cc-mode${m === current ? ' is-on' : ''}" data-act="mode" data-mode="${m}" aria-pressed="${m === current}">
       <span class="cc-mode-name">${d.nome}</span>
       <span class="cc-mode-time">${d.durata}</span>
       <span class="cc-mode-what">${what}</span>
-      <span class="cc-mode-dec">Circa ${d.decisioni} decisioni</span>
+      <span class="cc-sr">Circa ${d.decisioni} decisioni</span>
     </button>`;
   }).join('');
   return `${topbar()}
 <main id="cc-main" class="cc-page">
   <p class="cc-step">Passo 1 di 3</p>
   <h1 class="cc-h1" tabindex="-1">Quanto tempo hai?</h1>
-  <p class="cc-lead">La stagione è la stessa: cambia quante volte ti fermi a decidere. I tempi sono indicativi, nessun cronometro.</p>
+  <p class="cc-lead">Stessa stagione, più o meno scelte. Nessun cronometro.</p>
   <div class="cc-modes">${cards}</div>
   <div class="cc-actions">
     <button type="button" class="cc-btn cc-btn-primary" data-act="to-p1">Avanti: il tuo giocatore</button>
@@ -172,7 +172,7 @@ export function profileView(d: ProfileDraft, errors: ProfileErrors, retro = true
   <div>
     <p class="cc-step">Passo 2 di 3</p>
     <h1 class="cc-h1" tabindex="-1">Chi sei?</h1>
-    <p class="cc-lead">Il tuo alter ego resta su questo dispositivo. Va bene anche un nome inventato: la faccia è facoltativa, se non la tocchi la sceglie il caso.</p>
+    <p class="cc-lead">Resta tutto su questo dispositivo: va bene anche un nome inventato.</p>
     <button type="button" class="cc-btn cc-btn-ghost cc-btn-small" data-act="random">Inventami un giocatore</button>
     <form class="cc-form" data-form="p1" novalidate>
       <div class="cc-row">
@@ -189,7 +189,7 @@ export function profileView(d: ProfileDraft, errors: ProfileErrors, retro = true
         ${field('maglia', 'Numero di maglia', `<input id="cc-maglia" name="maglia" type="text" inputmode="numeric" maxlength="2" value="${esc(d.maglia)}" ${aria('maglia')}/>`, errors)}
       </div>
       <div class="cc-free" data-free><span class="cc-free-label">Numeri liberi in Prima squadra</span><span class="cc-chips" data-free-list>${liberi}</span><p class="cc-hint" data-num-note aria-live="polite">${esc(notaNumero(d.maglia))}</p></div>
-      ${field('corso', 'Corso di laurea', `<input id="cc-corso" name="corso" type="text" autocomplete="off" list="cc-corsi" maxlength="${LIMITS.corso}" value="${esc(d.corso)}" ${aria('corso')}/><datalist id="cc-corsi">${Object.keys(CORSI).map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist>`, errors, 'Testo libero: scegli un suggerimento o scrivi il tuo.')}
+      ${field('corso', 'Corso di laurea', `<input id="cc-corso" name="corso" type="text" autocomplete="off" list="cc-corsi" maxlength="${LIMITS.corso}" value="${esc(d.corso)}" ${aria('corso')}/><datalist id="cc-corsi">${Object.keys(CORSI).map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist>`, errors)}
       <div class="cc-actions">
         <button type="submit" class="cc-btn cc-btn-primary">Avanti: le abilità</button>
         <button type="button" class="cc-btn cc-btn-link" data-act="to-mode">Indietro</button>
@@ -220,13 +220,14 @@ export function skillsView(d: ProfileDraft, errors: ProfileErrors, firstMatch: s
   <div>
     <p class="cc-step">Passo 3 di 3</p>
     <h1 class="cc-h1" tabindex="-1">Cosa sai fare?</h1>
-    <p class="cc-lead">Ogni abilità parte da 1. Hai 10 punti da distribuire, fino a 5 per abilità. La faccia non cambia niente: contano solo questi.</p>
+    <p class="cc-lead">Hai 10 punti da distribuire, al massimo 5 per abilità.</p>
     <p class="cc-points" data-points><strong>${left}</strong> ${left === 1 ? 'punto' : 'punti'} da assegnare</p>
-    <button type="button" class="cc-btn cc-btn-ghost cc-btn-small" data-act="preset">Usa il profilo tipico da ${RUOLI[d.ruolo || 'laterale'].toLowerCase()}</button>
+    <button type="button" class="cc-btn cc-btn-ghost cc-btn-small" data-act="preset">Profilo tipico da ${RUOLI[d.ruolo || 'laterale'].toLowerCase()}</button>
     <div class="cc-skills">${rows}</div>
     <p class="cc-error" ${errors.skills ? '' : 'hidden'}>${esc(errors.skills ?? '')}</p>
     <div class="cc-actions">
-      <button type="button" class="cc-btn cc-btn-primary" data-act="begin">Avanti: ${esc(firstMatch)}</button>
+      <button type="button" class="cc-btn cc-btn-primary" data-act="begin">Inizia la stagione</button>
+      <p class="cc-small cc-first">Si parte da ${esc(firstMatch)}.</p>
       <button type="button" class="cc-btn cc-btn-link" data-act="to-p1">Indietro</button>
     </div>
   </div>
@@ -253,9 +254,12 @@ export function avatarPanel(a: Avatar, ruolo: Role | '', numero: string): string
 
 /** Il triangolo dice «rischio»; il testo dice che cosa si rischia. */
 function riskTag(rischio: string): string {
+  // Una riga che si spiega da sola: «Rischio alto» con tre tacche, «Rischio: il voto», «Costa energia».
   const r = riskText(rischio);
-  if (!r.icona) return `<span class="cc-choice-risk">${esc(r.testo)}</span>`;
-  return `<span class="cc-choice-risk"><svg class="cc-risk-ico" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .8 11.6 11H.4z"/></svg><span class="cc-sr">rischio: </span>${esc(r.testo)}</span>`;
+  const livello = ({ basso: 1, medio: 2, alto: 3 } as Record<string, number>)[r.testo];
+  if (r.icona && livello) return `<span class="cc-choice-risk"><span class="cc-risk-dots cc-risk-${livello}" aria-hidden="true"><i></i><i></i><i></i></span>Rischio ${esc(r.testo)}</span>`;
+  const testo = r.icona ? `Rischio: ${r.testo}` : r.testo.charAt(0).toUpperCase() + r.testo.slice(1);
+  return `<span class="cc-choice-risk">${esc(testo)}</span>`;
 }
 
 function deltas(e: DiaryEntry, s?: GameState): string {
@@ -390,7 +394,34 @@ export function sceneFor(s: GameState, sc: Screen, precedente?: string): SceneAs
   return null;
 }
 
-export function gameView(s: GameState, dates: Record<number, string>, asset: SceneAsset | null = null): string {
+/**
+ * «Com'è andata»: dopo una scelta l'esito ha la sua schermata, sulla stessa
+ * illustrazione, e la scena successiva arriva pulita dopo «Avanti».
+ */
+export function esitoView(s: GameState, dates: Record<number, string>, prima: { asset: SceneAsset; nastro: string } | null): string {
+  const sc: Screen = screen(s, dates);
+  return `${topbar(GAME_TOOLS)}
+<div class="cc-game cc-game-esito">
+  <main id="cc-main" class="cc-sheet">
+    ${prima ? sceneFigure(prima.asset, { nastro: prima.nastro, eager: true }) : ''}
+    ${meters(sc.meters, 'cc-meters-top')}
+    ${mepoReveal(s, sc.feed)}
+    <section class="cc-card cc-card-esito">
+      <h1 class="cc-h1 cc-h1-esito" tabindex="-1">Com’è andata</h1>
+      <ul class="cc-feed-list">${sc.feed.map(e => entry(e, s)).join('')}</ul>
+      <div class="cc-actions"><button type="button" class="cc-btn cc-btn-primary" data-act="esito-ok">Avanti</button></div>
+    </section>
+  </main>
+  ${side(s)}
+</div>`;
+}
+
+export function nastroScena(s: GameState, dates: Record<number, string>, asset: SceneAsset): string {
+  const sc = screen(s, dates);
+  return `${sc.kind === 'azione' ? 'In partita' : LUOGO[asset.chiave]} · ${sc.giornata}`;
+}
+
+export function gameView(s: GameState, dates: Record<number, string>, asset: SceneAsset | null = null, opts: { conEsito?: boolean } = { conEsito: true }): string {
   const sc: Screen = screen(s, dates);
   const feed = sc.feed.length ? `<section class="cc-feed" aria-label="Cosa è appena successo"><ul>${sc.feed.map(e => entry(e, s)).join('')}</ul></section>` : '';
   const gk = s.profile.ruolo === 'portiere';
@@ -416,14 +447,14 @@ export function gameView(s: GameState, dates: Record<number, string>, asset: Sce
     const lavagna = sc.schema ? tactic(gk && sc.schema === 'ritorno' ? 'diagonale_porta' : sc.schema, { ...names, titolo: `Lavagna tattica${sc.inCampo?.length ? `. In campo: ${sc.inCampo.join(', ')}` : ''}` }) : '';
     const score = sc.score ? (() => {
       const m = s.pending!.kind === 'azione' && s.pending!.comp === 'SPAREGGIO' ? s.playout! : cusMatch(s, (s.pending as { round: number }).round);
-      return board(s, m.home, m.away, sc.score!.hg, sc.score!.ag, `${sc.score!.minuto} di 40:00 · possesso decisivo`);
+      return board(s, m.home, m.away, sc.score!.hg, sc.score!.ag, `${sc.score!.minuto} · possesso decisivo`);
     })() : '';
     body = `${sceneFigure(a, { nastro: `${sc.kind === 'azione' ? 'In partita' : LUOGO[a.chiave]} · ${sc.giornata}`, livello: proiezione, angolo: lavagna, eager: true, extra: mateSticker(s, sc) })}
     ${score}
     ${meters(sc.meters, 'cc-meters-top')}
-    ${mepoReveal(s, sc.feed)}${feed}
+    ${opts.conEsito ? `${mepoReveal(s, sc.feed)}${feed}` : ''}
     <section class="cc-card cc-card-scene">
-      <p class="cc-meta">${compMark(sc.comp)}<span>${COMP_LABEL[sc.comp]} · ${esc(sc.sub)}</span></p>
+      <p class="cc-sr">${COMP_LABEL[sc.comp]} · ${esc(sc.sub)}</p>
       ${chatBlock(sc)}${feedPost(sc)}
       <h1 class="cc-h1" tabindex="-1">${esc(sc.titolo)}</h1>
       <p class="cc-scene-text">${esc(sc.testo)}</p>

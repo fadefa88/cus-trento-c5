@@ -97,10 +97,10 @@ test('profilo: errori vicino ai campi, nomi con accenti e maglia in anteprima', 
   await page.getByRole('button', { name: 'Togli un punto a Difesa' }).click();
   await expect(page.locator('[data-points] strong')).toHaveText('1');
   await expect(page.getByRole('button', { name: 'Aggiungi un punto a Difesa' })).toBeEnabled();
-  await page.getByRole('button', { name: /^Avanti: Futsal Villorba – CUS Trento/ }).click();
+  await page.getByRole('button', { name: 'Inizia la stagione' }).click();
   await expect(page.locator('.cc-error:visible')).toContainText('1 punto da assegnare');
   await page.getByRole('button', { name: 'Aggiungi un punto a Tiro' }).click();
-  await page.getByRole('button', { name: /^Avanti: Futsal Villorba – CUS Trento/ }).click();
+  await page.getByRole('button', { name: 'Inizia la stagione' }).click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'game');
   expect((await savedState(page)).profile.cognome).toBe("O'Brien-Dall'Ò");
   // «Inventami un giocatore» produce un profilo valido.
@@ -126,10 +126,11 @@ test('salvataggio rovinato, storage pieno ed eliminazione dei dati', async ({ pa
   await expect(page.locator('[data-field="nome"] .cc-error')).toContainText('Solo lettere');
   await page.getByLabel('Nome', { exact: true }).fill('Ugo');
   await page.getByRole('button', { name: 'Avanti: le abilità' }).click();
-  await page.getByRole('button', { name: /^Avanti: Futsal Villorba – CUS Trento/ }).click();
+  await page.getByRole('button', { name: 'Inizia la stagione' }).click();
   await tap(page);
   // Storage che rifiuta le scritture: il gioco continua e lo dice.
   await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('pieno', 'QuotaExceededError'); }; });
+  await tap(page); // «Avanti» dopo l'esito: non salva
   await tap(page);
   await expect(page.locator('#cc-banner')).toContainText('non permette di salvare');
   await tap(page);
@@ -212,7 +213,7 @@ test('accessibilità: tastiera, regole WCAG e movimento ridotto', async ({ page 
   await page.getByRole('button', { name: 'Inventami un giocatore' }).click();
   await page.getByRole('button', { name: 'Avanti: le abilità' }).click();
   await axe(page, 'abilità');
-  await page.getByRole('button', { name: /^Avanti: Futsal Villorba – CUS Trento/ }).click();
+  await page.getByRole('button', { name: 'Inizia la stagione' }).click();
   await axe(page, 'scena');
   // Una scelta fatta solo con la tastiera.
   await page.locator('.cc-choice').nth(1).focus();
@@ -253,6 +254,8 @@ test('schermate a 320, 390, 430, 768 e 1440 px, nomi lunghi e zoom 200%', async 
       const scene = await page.evaluate(() => [...document.querySelectorAll('.cc-scene')].filter(el => (el as HTMLElement).offsetParent !== null).map(el => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), fuori: r.right > innerWidth + 1 }; }));
       for (const sc of scene) { expect(sc.fuori, `${nome} a ${w}px`).toBe(false); expect(sc.h, `altezza della scena in ${nome} a ${w}px`).toBeGreaterThan(100); }
       if (w === 390 && nome === '05-scena') expect(scene[0].h, 'scena fra 210 e 245 px a 390×844').toBeGreaterThanOrEqual(210), expect(scene[0].h).toBeLessThanOrEqual(245);
+      // Una domanda per schermata: a 390×844 titolo, testo e prima risposta stanno sopra la piega.
+      if (w === 390 && (nome === '05-scena' || nome === '07-azione-di-gara')) expect(await page.locator('.cc-choice').first().evaluate(el => Math.round(el.getBoundingClientRect().bottom + scrollY)), `prima risposta sopra la piega in ${nome}`).toBeLessThanOrEqual(844);
       await page.screenshot({ path: join(SHOTS, `${nome}-${w === 720 ? 'zoom200' : w}.png`), fullPage: w !== 1440 });
     }
   };
@@ -273,7 +276,7 @@ test('schermate a 320, 390, 430, 768 e 1440 px, nomi lunghi e zoom 200%', async 
   await shot('03-profilo');
   await page.getByRole('button', { name: 'Avanti: le abilità' }).click();
   await shot('04-abilita');
-  await page.getByRole('button', { name: /^Avanti: Futsal Villorba – CUS Trento/ }).click();
+  await page.getByRole('button', { name: 'Inizia la stagione' }).click();
   await shot('05-scena');
   await tap(page);
   await shot('06-dopo-la-scelta');

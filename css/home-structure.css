@@ -444,7 +444,7 @@
 .player-portrait{background:#fff;}
 
 /* ===== CUS Career: richiamo compatto in home, dopo il blocco partite ===== */
-/* CUS Career: scheda in home. Gioco aggiornato il 23/12/2026 (rosa e ritratti 2026/27). */
+/* CUS Career: scheda in home. Gioco aggiornato il 23/12/2026 (rosa e ritratti 2026/27; schermate alleggerite). */
 .home-career-section{padding-top:8px;padding-bottom:8px;}
 .home-career-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 22px;padding:18px 24px;border-radius:22px;background:#18181b;color:#fff;text-decoration:none;border-left:10px solid var(--red);box-shadow:var(--shadow);}
 .home-career-card strong{grid-row:1 / span 2;font-family:var(--font-display);font-size:38px;line-height:1;text-transform:uppercase;letter-spacing:.01em;}

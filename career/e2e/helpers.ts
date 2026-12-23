@@ -37,7 +37,7 @@ export async function createPlayer(page: Page, opts: PlayerOptions): Promise<voi
   await page.locator('.cc-role', { hasText: ROLE_NAME[opts.ruolo] }).click();
   await page.getByRole('button', { name: 'Avanti: le abilità' }).click();
   await expect(page.getByRole('heading', { name: 'Cosa sai fare?' })).toBeVisible();
-  await page.getByRole('button', { name: /^Avanti: Futsal Villorba – CUS Trento/ }).click();
+  await page.getByRole('button', { name: 'Inizia la stagione' }).click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'game');
 }
 
@@ -47,12 +47,15 @@ export async function isFinale(page: Page): Promise<boolean> {
 
 /** Un tocco: prima risposta se c'è una scelta, altrimenti «Avanti». */
 export async function tap(page: Page): Promise<void> {
+  // Dopo una scelta c'è la schermata «Com'è andata»: si passa oltre con «Avanti».
+  const esito = page.locator('[data-act="esito-ok"]');
+  if (await esito.count()) { await esito.click(); return; }
   const choice = page.locator('.cc-choice').first();
   if (await choice.count()) await choice.click();
   else await page.locator('[data-act="next"]').click();
 }
 
-export async function playToEnd(page: Page, maxTaps = 120): Promise<number> {
+export async function playToEnd(page: Page, maxTaps = 200): Promise<number> {
   let taps = 0;
   while (!(await isFinale(page))) {
     if (taps >= maxTaps) throw new Error(`Stagione non finita dopo ${maxTaps} tocchi`);
