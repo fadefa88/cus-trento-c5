@@ -324,3 +324,12 @@ un errore ferma la pubblicazione invece di lasciare un link morto.
   sono inventate; i ritratti a cartone vanno approvati dagli interessati.
 - Il peso del primo ingresso è misurato sui file non compressi serviti in
   locale; in produzione Cloudflare comprime testo e script.
+
+## Pubblicazione
+
+Il sito va online con Cloudflare Pages a ogni commit su `main`, ma la build
+parte solo se il commit tocca i percorsi osservati dal progetto (per esempio
+`css/`, `js/`, le pagine): un commit che cambia soltanto `career/` non la
+avvia. Dopo una modifica al solo gioco, aggiungi `career/*` ai percorsi
+osservati nelle impostazioni di Cloudflare Pages, oppure rilancia la build
+dalla dashboard, oppure accompagna il commit con una modifica al sito.
