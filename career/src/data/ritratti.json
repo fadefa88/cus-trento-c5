@@ -1,14 +1,4 @@
 {
- "adrian-gavril-dancus": {
-  "file": "v-d4d5cc5c93.webp",
-  "h": 320,
-  "w": 320
- },
- "alessandro-betti": {
-  "file": "v-4c7035233b.webp",
-  "h": 320,
-  "w": 320
- },
  "andrea-martinelli": {
   "file": "v-4eb67c0958.webp",
   "h": 320,
@@ -16,6 +6,11 @@
  },
  "baccaro-zeni-lucca": {
   "file": "v-462312b974.webp",
+  "h": 320,
+  "w": 320
+ },
+ "ceola-michele": {
+  "file": "v-397cdb7ee1.webp",
   "h": 320,
   "w": 320
  },
@@ -44,13 +39,13 @@
   "h": 320,
   "w": 320
  },
- "luca-cirasola": {
-  "file": "v-3f8d0c55b2.webp",
+ "gobbetti-fabio": {
+  "file": "v-3b518dfaa5.webp",
   "h": 320,
   "w": 320
  },
- "matteo-materia": {
-  "file": "v-cc645bdc02.webp",
+ "luca-cirasola": {
+  "file": "v-3f8d0c55b2.webp",
   "h": 320,
   "w": 320
  },
@@ -64,18 +59,33 @@
   "h": 320,
   "w": 320
  },
- "paolo-bigonzi": {
-  "file": "v-687db18e7f.webp",
-  "h": 320,
-  "w": 320
- },
  "safi-saif-edine": {
   "file": "v-226a2770ce.webp",
   "h": 320,
   "w": 320
  },
+ "sarcletti-paolo": {
+  "file": "v-66c0e4eb4a.webp",
+  "h": 320,
+  "w": 320
+ },
+ "scala-luca": {
+  "file": "v-8e99d53cae.webp",
+  "h": 320,
+  "w": 320
+ },
  "tesser-alvise": {
   "file": "v-ee506bdb14.webp",
+  "h": 320,
+  "w": 320
+ },
+ "vettorazzi-cesare": {
+  "file": "v-69eae9c2f0.webp",
+  "h": 320,
+  "w": 320
+ },
+ "zago-alessandro": {
+  "file": "v-a8e887a9ef.webp",
   "h": 320,
   "w": 320
  }

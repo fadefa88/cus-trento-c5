@@ -140,12 +140,19 @@ export function partner(s: GameState, convocati: string[], next: () => number, t
  * Revoche arrivate dopo il salvataggio: chi nella fotografia attuale non può
  * più comparire per nome diventa «un compagno» in rosa, diario e ricordi.
  * Chi è semplicemente uscito dalla rosa resta com'era: la carriera conserva la sua.
+ * I numeri di maglia cambiati dal club arrivano anche nelle carriere già iniziate,
+ * tranne quando il numero nuovo è quello scelto dal protagonista.
  */
 export function applicaRevoche(s: GameState, attuale: RosterSnapshot): GameState {
   const revocati = new Set([...attuale.giocatori.filter(p => !p.permessi.nome).map(p => p.chiave), ...attuale.diagnostica.disattivati]);
   const senzaSocial = new Set(attuale.giocatori.filter(p => !p.permessi.social).map(p => p.chiave));
   const colpiti = s.rosa.giocatori.filter(p => revocati.has(p.chiave) && p.breve !== 'un compagno');
   for (const p of s.rosa.giocatori) if (senzaSocial.has(p.chiave)) p.social = false;
+  const numeri = new Map(attuale.giocatori.map(p => [p.chiave, p.numero]));
+  for (const p of s.rosa.giocatori) {
+    const n = numeri.get(p.chiave);
+    if (n !== undefined && n !== p.numero && !(p.gruppo === 'prima' && n === s.profile.maglia)) p.numero = n;
+  }
   if (!colpiti.length) return s;
   const pulisci = (x: string) => colpiti.reduce((out, p) => out.split(p.nome).join('un compagno').split(p.breve).join('un compagno'), x);
   for (const e of s.diario) e.x = pulisci(e.x);

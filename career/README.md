@@ -119,8 +119,11 @@ scritta della persona); `scripts/pubblica-ritratti.py` porta il risultato in
 `public/volti/` con nomi di file opachi e scrive `src/data/ritratti.json`.
 La foto non lascia mai il computer.
 
-- Chi: solo chi ha la foto ammessa nel gioco (file valido, maggiore età
-  accertata) e il permesso `ritratto` acceso. Oggi 15 giocatori e il mister.
+- Chi: solo la prima squadra (`"gruppiConFoto": ["prima"]` nel file
+  editoriale), con foto valida, maggiore età accertata e permesso `ritratto`
+  acceso. La maggiore età viene dalla data di nascita del CMS oppure dalla
+  conferma del club (`"maggiorenne": true` sulla persona). Oggi i 17 della
+  prima squadra e il mister; l'Under 23 resta con maglia e armadietto.
 - Dove: retro della figurina nell'album, figurina sull'angolo della scena
   quando un compagno è nominato in una carta neutra o positiva, faccina del
   Mepo nella chat, il Mepo nelle sue quattro scene. Mai sulla cartolina.
