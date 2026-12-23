@@ -373,6 +373,12 @@ def write_robots() -> None:
     )
 
 
+# Standalone apps built by their own step in scripts/build_cloudflare_pages.sh.
+# They are listed in the sitemap only: this generator never creates or removes
+# their folders, so they must not be added to the site pages.
+STANDALONE_APP_PATHS = ["/career/"]
+
+
 def write_sitemap(urls: Iterable[Tuple[str, str]]) -> None:
     dedup: Dict[str, str] = {"/": TODAY}
     for path, lastmod in urls:
@@ -408,6 +414,7 @@ def main(argv: List[str]) -> int:
     generate_main_pages(data, urls)
     generate_news_pages(data, urls)
     generate_object_pages(data, urls)
+    urls.extend((path, TODAY) for path in STANDALONE_APP_PATHS)
     write_robots()
     write_sitemap(urls)
     write_redirects()

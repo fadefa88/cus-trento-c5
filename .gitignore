@@ -7,3 +7,9 @@ cms-v2/.dev-data/
 *.local
 test-results/
 playwright-report/
+career/dist/
+career/test-results/
+career/playwright-report/
+career/schermate/
+career/lavoro/
+career/docs/addendum-01/

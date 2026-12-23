@@ -54,6 +54,15 @@ else
   echo "WARNING: game build failed, /game/ not published in this deployment" >&2
 fi
 
+# CUS Career: sources in career/, published at /career/. The route is owned by
+# this step only (it is not a generator page, so it is never listed in
+# ROUTE_DIRS). Vite writes straight into _site/career and empties that folder
+# alone. The site menu and the sitemap point to /career/, so a broken build
+# must fail the deployment instead of publishing a dead link.
+(cd career && npx vite build --config vite.config.ts --outDir "../$OUT_DIR/career" --emptyOutDir)
+test -s "$OUT_DIR/career/index.html"
+echo "CUS Career published in $OUT_DIR/career"
+
 # The frontend loads content/data.json at runtime. The source content/data.json
 # is only a base dataset, while current editorial data lives in
 # content/cms/*.json. Publish the same merged dataset the generator used so CMS
@@ -102,6 +111,10 @@ https://:version.:project.pages.dev/*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 /admin-v2/assets/*
   ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/career/
+  Cache-Control: no-cache
+/career/assets/*
   Cache-Control: public, max-age=31536000, immutable
 EOF
 

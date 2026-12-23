@@ -10,7 +10,18 @@
     "cms:build": "vite build --config cms-v2/vite.config.mts",
     "cms:test": "vitest run --config cms-v2/vitest.config.mts",
     "cms:typecheck": "tsc -p cms-v2/tsconfig.json",
-    "cms:e2e": "playwright test --config cms-v2/playwright.config.mts"
+    "cms:e2e": "playwright test --config cms-v2/playwright.config.mts",
+    "career:dev": "vite --config career/vite.config.ts",
+    "career:build": "vite build --config career/vite.config.ts",
+    "career:typecheck": "tsc -p career/tsconfig.json",
+    "career:test": "vitest run --config career/vitest.config.ts",
+    "career:sim": "node career/scripts/simulate.ts",
+    "career:import": "node career/scripts/import-season.mjs",
+    "career:import:check": "node career/scripts/import-season.mjs --check",
+    "career:sync": "node career/scripts/sync-roster.mjs",
+    "career:sync:check": "node career/scripts/sync-roster.mjs --check",
+    "career:tavola": "node career/scripts/tavola.mjs",
+    "career:e2e": "playwright test --config career/playwright.config.ts"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.3.0",
