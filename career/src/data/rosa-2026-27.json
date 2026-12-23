@@ -1,0 +1,673 @@
+{
+  "stagione": "2026/27",
+  "versione": "2026-27.e06d29150a0b",
+  "provenienza": "content/data.json + file CMS dichiarati in js/site-core.js (roster, staff); stemmi da img/standings/serie-b-2026-27",
+  "nota": "Solo chiave, nome, gruppo, numero, ruolo e riferimento alla foto. Nessun dato anagrafico, risultato o statistica reale.",
+  "equivalenze": {},
+  "diagnostica": {
+    "disattivati": []
+  },
+  "giocatori": [
+    {
+      "chiave": "safi-saif-edine",
+      "nome": "Safi Saif Edine",
+      "breve": "Safi",
+      "gruppo": "prima",
+      "numero": 1,
+      "ruolo": "portiere",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/safi-id.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "davide-filippi",
+      "nome": "Filippi Davide",
+      "breve": "Filippi",
+      "gruppo": "prima",
+      "numero": 3,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/filippi.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "tesser-alvise",
+      "nome": "Tesser Alvise",
+      "breve": "Tesser",
+      "gruppo": "prima",
+      "numero": 4,
+      "ruolo": "centrale",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/alvise.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "ceola-michele",
+      "nome": "Ceola Michele",
+      "breve": "Ceola",
+      "gruppo": "prima",
+      "numero": 5,
+      "ruolo": "pivot",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "vettorazzi-cesare",
+      "nome": "Vettorazzi Cesare",
+      "breve": "Vettorazzi",
+      "gruppo": "prima",
+      "numero": 7,
+      "ruolo": "pivot",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "damiano-loperfido",
+      "nome": "Loperfido Damiano",
+      "breve": "Loperfido",
+      "gruppo": "prima",
+      "numero": 9,
+      "ruolo": "pivot",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/loperfido.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "andrea-martinelli",
+      "nome": "Martinelli Andrea",
+      "breve": "Martinelli",
+      "gruppo": "prima",
+      "numero": 10,
+      "ruolo": "universale",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/martinelli.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "mattia-vaia",
+      "nome": "Vaia Mattia",
+      "breve": "Vaia",
+      "gruppo": "prima",
+      "numero": 11,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/vaia.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "baccaro-zeni-lucca",
+      "nome": "Baccaro Zeni Lucca",
+      "breve": "Baccaro Zeni",
+      "gruppo": "prima",
+      "numero": 12,
+      "ruolo": "portiere",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/baccaro.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "luca-cirasola",
+      "nome": "Cirasola Luca",
+      "breve": "Cirasola",
+      "gruppo": "prima",
+      "numero": 14,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/cirasola.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "daniele-zampedri",
+      "nome": "Zampedri Daniele",
+      "breve": "Zampedri",
+      "gruppo": "prima",
+      "numero": 16,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/zampedri.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "sarcletti-paolo",
+      "nome": "Sarcletti Paolo",
+      "breve": "Sarcletti",
+      "gruppo": "prima",
+      "numero": 17,
+      "ruolo": "pivot",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "gobbetti-fabio",
+      "nome": "Gobbetti Fabio",
+      "breve": "Gobbetti",
+      "gruppo": "prima",
+      "numero": 21,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "scala-luca",
+      "nome": "Scala Luca",
+      "breve": "Scala",
+      "gruppo": "prima",
+      "numero": 22,
+      "ruolo": "centrale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "zago-alessandro",
+      "nome": "Zago Alessandro",
+      "breve": "Zago",
+      "gruppo": "prima",
+      "numero": 25,
+      "ruolo": "portiere",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "cuman-mattia",
+      "nome": "Cuman Mattia",
+      "breve": "Cuman",
+      "gruppo": "prima",
+      "numero": 27,
+      "ruolo": "centrale",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/cumi.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "diego-conti",
+      "nome": "Conti Diego",
+      "breve": "Conti",
+      "gruppo": "prima",
+      "numero": 32,
+      "ruolo": "pivot",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/conti.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "battaglia-edoardo",
+      "nome": "Battaglia Edoardo",
+      "breve": "Battaglia",
+      "gruppo": "u23",
+      "numero": 2,
+      "ruolo": "centrale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "matteo-materia",
+      "nome": "Materia Matteo",
+      "breve": "Materia",
+      "gruppo": "u23",
+      "numero": 6,
+      "ruolo": "centrale",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/materia.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "sgraffetto-lorenzo",
+      "nome": "Sgraffetto Lorenzo",
+      "breve": "Sgraffetto",
+      "gruppo": "u23",
+      "numero": 6,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "de-nardis-andrea",
+      "nome": "De Nardis Andrea",
+      "breve": "De Nardis",
+      "gruppo": "u23",
+      "numero": 7,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "alessandro-betti",
+      "nome": "Betti Alessandro",
+      "breve": "Betti",
+      "gruppo": "u23",
+      "numero": 8,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/betti.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "medeghini-riccardo",
+      "nome": "Medeghini Riccardo",
+      "breve": "Medeghini",
+      "gruppo": "u23",
+      "numero": 9,
+      "ruolo": "pivot",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "grippa-michele",
+      "nome": "Grippa Michele",
+      "breve": "Grippa",
+      "gruppo": "u23",
+      "numero": 11,
+      "ruolo": "pivot",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "harmeet-singh",
+      "nome": "Harmeet Singh",
+      "breve": "Harmeet Singh",
+      "gruppo": "u23",
+      "numero": 12,
+      "ruolo": "portiere",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "soriaso-tommaso",
+      "nome": "Soriaso Tommaso",
+      "breve": "Soriaso",
+      "gruppo": "u23",
+      "numero": 12,
+      "ruolo": "portiere",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "niccolo-piovesan",
+      "nome": "Piovesan Niccolò",
+      "breve": "Piovesan",
+      "gruppo": "u23",
+      "numero": 14,
+      "ruolo": "centrale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "adrian-gavril-dancus",
+      "nome": "Dancus Adrian Gavril",
+      "breve": "Dancus",
+      "gruppo": "u23",
+      "numero": 15,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/dancus.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    },
+    {
+      "chiave": "zanrosso-matteo",
+      "nome": "Zanrosso Matteo",
+      "breve": "Zanrosso",
+      "gruppo": "u23",
+      "numero": 16,
+      "ruolo": "pivot",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "doro-francesco",
+      "nome": "Doro Francesco",
+      "breve": "Doro",
+      "gruppo": "u23",
+      "numero": 17,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "federico-caldonazzi",
+      "nome": "Caldonazzi Federico",
+      "breve": "Caldonazzi",
+      "gruppo": "u23",
+      "numero": 20,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "kervalishvili-saba",
+      "nome": "Kervalishvili Saba",
+      "breve": "Kervalishvili",
+      "gruppo": "u23",
+      "numero": 22,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "laquale-giuseppe",
+      "nome": "Laquale Giuseppe",
+      "breve": "Laquale",
+      "gruppo": "u23",
+      "numero": 23,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "paoli-jacopo",
+      "nome": "Paoli Jacopo",
+      "breve": "Paoli",
+      "gruppo": "u23",
+      "numero": 25,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "amendola-tommaso",
+      "nome": "Amendola Tommaso",
+      "breve": "Amendola",
+      "gruppo": "u23",
+      "numero": 26,
+      "ruolo": "centrale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "el-mahi-rida",
+      "nome": "El Mahi Rida",
+      "breve": "El Mahi",
+      "gruppo": "u23",
+      "numero": 27,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": false,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "buda-samuele",
+      "nome": "Buda Samuele",
+      "breve": "Buda",
+      "gruppo": "u23",
+      "numero": 30,
+      "ruolo": "laterale",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": false
+      }
+    },
+    {
+      "chiave": "paolo-bigonzi",
+      "nome": "Bigonzi Paolo",
+      "breve": "Bigonzi",
+      "gruppo": "u23",
+      "numero": 99,
+      "ruolo": "portiere",
+      "permessi": {
+        "nome": true,
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/bigonzi.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      }
+    }
+  ],
+  "staff": [
+    {
+      "chiave": "mepo",
+      "nome": "Emiliano Piazza",
+      "breve": "Mepo",
+      "ruolo": "Allenatore",
+      "foto": {
+        "src": "/img/uploads/mepo.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
+      },
+      "ritratto": true
+    }
+  ],
+  "stemmi": {
+    "cus": {
+      "src": "/img/standings/serie-b-2026-27/cus-trento.webp",
+      "w": 64,
+      "h": 64
+    },
+    "villorba": {
+      "src": "/img/standings/serie-b-2026-27/futsal-villorba.webp",
+      "w": 64,
+      "h": 64
+    },
+    "manzano": {
+      "src": "/img/standings/serie-b-2026-27/manzano-brn-1988.webp",
+      "w": 64,
+      "h": 64
+    },
+    "sestu": {
+      "src": "/img/standings/serie-b-2026-27/atletico-sestu.webp",
+      "w": 64,
+      "h": 64
+    },
+    "belluno": {
+      "src": "/img/standings/serie-b-2026-27/canottieri-belluno.webp",
+      "w": 64,
+      "h": 64
+    },
+    "merano": {
+      "src": "/img/standings/serie-b-2026-27/real-bubi-merano.webp",
+      "w": 64,
+      "h": 64
+    },
+    "elmas": {
+      "src": "/img/standings/serie-b-2026-27/elmas.webp",
+      "w": 64,
+      "h": 64
+    },
+    "atesina": {
+      "src": "/img/standings/serie-b-2026-27/futsal-atesina.webp",
+      "w": 64,
+      "h": 64
+    },
+    "jesolo": {
+      "src": "/img/standings/serie-b-2026-27/futsal-jesolo.webp",
+      "w": 64,
+      "h": 64
+    },
+    "conegliano": {
+      "src": "/img/standings/serie-b-2026-27/futsal-conegliano-montello.webp",
+      "w": 64,
+      "h": 64
+    },
+    "eagles": {
+      "src": "/img/standings/serie-b-2026-27/eagles-futsal.webp",
+      "w": 64,
+      "h": 64
+    },
+    "trento": {
+      "src": "/img/standings/serie-b-2026-27/trento-1921.webp",
+      "w": 64,
+      "h": 64
+    }
+  }
+}

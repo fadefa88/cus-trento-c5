@@ -1,0 +1,51 @@
+{
+  "nota": "Scelte editoriali sulla rosa di CUS Career. Si modifica a mano; npm run career:sync le applica alla fotografia. «ritratto» è il ritratto a cartone ricavato dalla foto ufficiale: si spegne per tutti in predefiniti o per uno solo in giocatori/staff. Vedi career/README.md.",
+  "predefiniti": {
+    "nome": true,
+    "foto": "solo-maggiorenni-accertati",
+    "ritratto": true,
+    "social": true
+  },
+  "giocatori": {},
+  "staff": {
+    "emiliano-piazza-allenatore": {
+      "chiave": "mepo",
+      "breve": "Mepo",
+      "foto": true
+    }
+  },
+  "nomi": {
+    "safi-saif-edine": {
+      "breve": "Safi"
+    },
+    "baccaro-zeni-lucca": {
+      "breve": "Baccaro Zeni"
+    },
+    "adrian-gavril-dancus": {
+      "breve": "Dancus"
+    },
+    "harmeet-singh": {
+      "breve": "Harmeet Singh"
+    },
+    "de-nardis-andrea": {
+      "breve": "De Nardis"
+    },
+    "el-mahi-rida": {
+      "breve": "El Mahi"
+    }
+  },
+  "fotoPosizione": {},
+  "equivalenze": {},
+  "gruppi": {
+    "Prima squadra": "prima",
+    "Under 21": "u23",
+    "Under 23": "u23"
+  },
+  "ruoli": {
+    "Portiere": "portiere",
+    "Centrale": "centrale",
+    "Laterale": "laterale",
+    "Pivot": "pivot",
+    "Universale": "universale"
+  }
+}

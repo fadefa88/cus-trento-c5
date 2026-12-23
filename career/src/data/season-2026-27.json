@@ -1,0 +1,223 @@
+{
+  "season": "2026/27",
+  "note": "Fotografia del calendario del CUS: solo identificativi, nomi, date e fattore campo. Tutto il resto del gioco è simulato.",
+  "cus": "cus",
+  "teams": [
+    {
+      "id": "cus",
+      "name": "CUS Trento",
+      "short": "CUS"
+    },
+    {
+      "id": "villorba",
+      "name": "Futsal Villorba",
+      "short": "VIL"
+    },
+    {
+      "id": "manzano",
+      "name": "Manzano BRN 1988",
+      "short": "MAN"
+    },
+    {
+      "id": "sestu",
+      "name": "Atletico Sestu",
+      "short": "SES"
+    },
+    {
+      "id": "belluno",
+      "name": "Canottieri Belluno",
+      "short": "BEL"
+    },
+    {
+      "id": "merano",
+      "name": "Real Bubi Merano",
+      "short": "MER"
+    },
+    {
+      "id": "elmas",
+      "name": "Elmas",
+      "short": "ELM"
+    },
+    {
+      "id": "atesina",
+      "name": "Futsal Atesina",
+      "short": "ATE"
+    },
+    {
+      "id": "jesolo",
+      "name": "Futsal Jesolo",
+      "short": "JES"
+    },
+    {
+      "id": "conegliano",
+      "name": "Futsal Conegliano Montello",
+      "short": "CON"
+    },
+    {
+      "id": "eagles",
+      "name": "Eagles Futsal",
+      "short": "EAG"
+    },
+    {
+      "id": "trento",
+      "name": "Trento",
+      "short": "TRE"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-10-03",
+      "home": "villorba",
+      "away": "cus",
+      "fixtureId": "futsal-villorba-cus-trento-2026-10-03"
+    },
+    {
+      "round": 2,
+      "date": "2026-10-10",
+      "home": "cus",
+      "away": "manzano",
+      "fixtureId": "cus-trento-manzano-brn-1988-2026-10-10"
+    },
+    {
+      "round": 3,
+      "date": "2026-10-17",
+      "home": "sestu",
+      "away": "cus",
+      "fixtureId": "atletico-sestu-cus-trento-2026-10-17"
+    },
+    {
+      "round": 4,
+      "date": "2026-10-24",
+      "home": "cus",
+      "away": "belluno",
+      "fixtureId": "cus-trento-canottieri-belluno-2026-10-24"
+    },
+    {
+      "round": 5,
+      "date": "2026-10-31",
+      "home": "merano",
+      "away": "cus",
+      "fixtureId": "real-bubi-merano-cus-trento-2026-10-31"
+    },
+    {
+      "round": 6,
+      "date": "2026-11-07",
+      "home": "cus",
+      "away": "elmas",
+      "fixtureId": "cus-trento-elmas-2026-11-07"
+    },
+    {
+      "round": 7,
+      "date": "2026-11-14",
+      "home": "atesina",
+      "away": "cus",
+      "fixtureId": "futsal-atesina-cus-trento-2026-11-14"
+    },
+    {
+      "round": 8,
+      "date": "2026-11-21",
+      "home": "cus",
+      "away": "jesolo",
+      "fixtureId": "cus-trento-futsal-jesolo-2026-11-21"
+    },
+    {
+      "round": 9,
+      "date": "2026-11-28",
+      "home": "conegliano",
+      "away": "cus",
+      "fixtureId": "futsal-conegliano-cus-trento-2026-11-28"
+    },
+    {
+      "round": 10,
+      "date": "2026-12-05",
+      "home": "eagles",
+      "away": "cus",
+      "fixtureId": "eagles-futsal-cus-trento-2026-12-05"
+    },
+    {
+      "round": 11,
+      "date": "2026-12-11",
+      "home": "cus",
+      "away": "trento",
+      "fixtureId": "cus-trento-trento-1921-2026-12-12"
+    },
+    {
+      "round": 12,
+      "date": "2026-12-19",
+      "home": "cus",
+      "away": "villorba",
+      "fixtureId": "cus-trento-futsal-villorba-2026-12-19"
+    },
+    {
+      "round": 13,
+      "date": "2027-01-09",
+      "home": "manzano",
+      "away": "cus",
+      "fixtureId": "manzano-brn-1988-cus-trento-2027-01-09"
+    },
+    {
+      "round": 14,
+      "date": "2027-01-16",
+      "home": "cus",
+      "away": "sestu",
+      "fixtureId": "cus-trento-atletico-sestu-2027-01-16"
+    },
+    {
+      "round": 15,
+      "date": "2027-01-23",
+      "home": "belluno",
+      "away": "cus",
+      "fixtureId": "canottieri-belluno-cus-trento-2027-01-23"
+    },
+    {
+      "round": 16,
+      "date": "2027-01-30",
+      "home": "cus",
+      "away": "merano",
+      "fixtureId": "cus-trento-real-bubi-merano-2027-01-30"
+    },
+    {
+      "round": 17,
+      "date": "2027-02-06",
+      "home": "elmas",
+      "away": "cus",
+      "fixtureId": "elmas-cus-trento-2027-02-06"
+    },
+    {
+      "round": 18,
+      "date": "2027-02-13",
+      "home": "cus",
+      "away": "atesina",
+      "fixtureId": "cus-trento-futsal-atesina-2027-02-13"
+    },
+    {
+      "round": 19,
+      "date": "2027-02-20",
+      "home": "jesolo",
+      "away": "cus",
+      "fixtureId": "futsal-jesolo-cus-trento-2027-03-20"
+    },
+    {
+      "round": 20,
+      "date": "2027-02-27",
+      "home": "cus",
+      "away": "conegliano",
+      "fixtureId": "cus-trento-futsal-conegliano-montello-2027-02-27"
+    },
+    {
+      "round": 21,
+      "date": "2027-03-06",
+      "home": "cus",
+      "away": "eagles",
+      "fixtureId": "cus-trento-eagles-futsal-2027-03-06"
+    },
+    {
+      "round": 22,
+      "date": "2027-03-13",
+      "home": "trento",
+      "away": "cus",
+      "fixtureId": "trento-1921-cus-trento-2027-03-13"
+    }
+  ]
+}

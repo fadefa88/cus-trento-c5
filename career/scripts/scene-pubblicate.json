@@ -1,0 +1,194 @@
+{
+ "locker": {
+  "w": 720,
+  "h": 1029,
+  "peso": 64942,
+  "seme": 3
+ },
+ "locker-fine": {
+  "w": 720,
+  "h": 1029,
+  "peso": 64954,
+  "seme": 3
+ },
+ "video": {
+  "w": 960,
+  "h": 600,
+  "peso": 27156,
+  "seme": 10
+ },
+ "video-bene": {
+  "w": 960,
+  "h": 600,
+  "peso": 28068,
+  "seme": 10
+ },
+ "bus": {
+  "w": 960,
+  "h": 600,
+  "peso": 45200,
+  "seme": 3
+ },
+ "bus-sera": {
+  "w": 960,
+  "h": 600,
+  "peso": 64674,
+  "seme": 0
+ },
+ "exam": {
+  "w": 960,
+  "h": 600,
+  "peso": 65570,
+  "seme": 1
+ },
+ "exam-corridoio": {
+  "w": 960,
+  "h": 600,
+  "peso": 79918,
+  "seme": 1
+ },
+ "evening": {
+  "w": 960,
+  "h": 600,
+  "peso": 82042,
+  "seme": 1
+ },
+ "evening-sveglia": {
+  "w": 960,
+  "h": 600,
+  "peso": 64820,
+  "seme": 0
+ },
+ "training": {
+  "w": 960,
+  "h": 600,
+  "peso": 81682,
+  "seme": 10
+ },
+ "training-u23": {
+  "w": 960,
+  "h": 600,
+  "peso": 92836,
+  "seme": 1
+ },
+ "injury": {
+  "w": 960,
+  "h": 600,
+  "peso": 63326,
+  "seme": 1
+ },
+ "injury-rientro": {
+  "w": 960,
+  "h": 600,
+  "peso": 95778,
+  "seme": 2
+ },
+ "second-post": {
+  "w": 960,
+  "h": 600,
+  "peso": 98680,
+  "seme": 0
+ },
+ "second-post-porta": {
+  "w": 960,
+  "h": 600,
+  "peso": 94186,
+  "seme": 0
+ },
+ "derby": {
+  "w": 960,
+  "h": 600,
+  "peso": 88656,
+  "seme": 0
+ },
+ "derby-finale": {
+  "w": 960,
+  "h": 600,
+  "peso": 108940,
+  "seme": 2
+ },
+ "social": {
+  "w": 960,
+  "h": 600,
+  "peso": 80336,
+  "seme": 1
+ },
+ "social-rivincita": {
+  "w": 960,
+  "h": 600,
+  "peso": 88906,
+  "seme": 0
+ },
+ "cnu": {
+  "w": 960,
+  "h": 600,
+  "peso": 94382,
+  "seme": 1
+ },
+ "cnu-gruppo": {
+  "w": 960,
+  "h": 600,
+  "peso": 69162,
+  "seme": 1
+ },
+ "mepo": {
+  "w": 960,
+  "h": 600,
+  "peso": 50282,
+  "seme": 4
+ },
+ "mepo-premiazione": {
+  "w": 960,
+  "h": 600,
+  "peso": 67696,
+  "seme": 10
+ },
+ "mepo-buio": {
+  "w": 960,
+  "h": 600,
+  "peso": 55366,
+  "seme": 3
+ },
+ "verdict-festa": {
+  "w": 960,
+  "h": 600,
+  "peso": 67704,
+  "seme": 1
+ },
+ "verdict-sollievo": {
+  "w": 960,
+  "h": 600,
+  "peso": 56298,
+  "seme": 0
+ },
+ "verdict-silenzio": {
+  "w": 960,
+  "h": 600,
+  "peso": 33288,
+  "seme": 1
+ },
+ "tribuna": {
+  "w": 960,
+  "h": 600,
+  "peso": 88436,
+  "seme": 1
+ },
+ "azione": {
+  "w": 960,
+  "h": 600,
+  "peso": 92102,
+  "seme": 1
+ },
+ "parata": {
+  "w": 960,
+  "h": 600,
+  "peso": 117360,
+  "seme": 2
+ },
+ "spogliatoio": {
+  "w": 960,
+  "h": 600,
+  "peso": 72984,
+  "seme": 2
+ }
+}

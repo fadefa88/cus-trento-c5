@@ -1,0 +1,118 @@
+{
+ "size": [
+  1280,
+  800
+ ],
+ "stile": "Style: original editorial sports illustration for a printed sticker album, hand-inked slightly irregular charcoal outlines, flat readable shapes, crisp two-tone cel shadows, subtle fine paper grain on large surfaces, limited palette of bright signal red, warm cream paper, charcoal ink and warm tan parquet wood, consistent perspective, adult people around twenty years old with believable poses, correct anatomy, natural hands with five fingers. Every surface is blank: absolutely no text, no letters, no numbers, no logos, no brand marks, no sponsor prints, no watermarks, no speech bubbles.",
+ "scene": {
+  "locker": {
+   "size": [
+    896,
+    1280
+   ],
+   "prompt": "Vertical illustration of an open grey metal locker in a small indoor futsal team dressing room, seen straight on in the foreground. A plain bright red short-sleeved V-neck football jersey with thin white shoulder trim hangs on a wooden hanger in the center of the locker, its blank back facing the viewer, no print at all. On the shelf below: a stack of university textbooks with blank spines and a pair of flat indoor futsal shoes. A strip of blank white athletic tape is stuck across the top edge of the locker. Warm light falls in from a corridor on the left, wooden bench at the bottom, parquet floor. Nobody is in the picture: no people, no figures, no bystanders at all, only objects."
+  },
+  "locker-fine": {
+   "size": [
+    896,
+    1280
+   ],
+   "prompt": "Vertical illustration of the same open grey metal locker in a small indoor futsal team dressing room at the end of the season, seen straight on. A worn plain bright red V-neck football jersey with thin white shoulder trim hangs on a hanger, blank back facing the viewer. The locker is now full of keepsakes: a blank instant photo fixed to the inside of the door with white athletic tape, a scuffed futsal ball on the shelf, a folded training bib, worn indoor shoes, a closed university booklet, a roll of white athletic tape. Evening light, lights half off, quiet end-of-season mood, wooden bench with a sports bag in front of the locker. Nobody is in the picture: no people, no figures, no bystanders at all, only objects."
+  },
+  "video": {
+   "prompt": "A small dark meeting room of an Italian university futsal team during video analysis. Camera at the eye level of a player sitting in the last row: two dark shoulders and backs of heads frame the foreground left and right. On the right an adult coach in a plain red tracksuit stands three-quarter view, holding a remote control perfectly still, looking toward the viewer with a dry deadpan expression. On the wall at the left a large cold pale blue projection rectangle, completely empty and evenly lit, like a paused blank frame. Believable projector light beam. Irony comes from silence.",
+   "rif": "mepo_s0.png"
+  },
+  "video-bene": {
+   "prompt": "A small dark meeting room of an Italian university futsal team during video analysis. Camera at the eye level of a player sitting in the last row: two dark shoulders and backs of heads frame the foreground. On the right an adult coach in a plain red tracksuit, three-quarter view, points the remote control at the wall with one raised eyebrow and the hint of an approving half smile, other hand in pocket. On the wall at the left a large cold pale blue projection rectangle, completely empty and evenly lit. A teammate in the front row turns around grinning. Believable projector light beam.",
+   "rif": "mepo_s0.png"
+  },
+  "bus": {
+   "prompt": "Interior of a small team minibus early in the morning, seen from the aisle. In the foreground an empty seat by a fogged window, partly wiped clear in a plain round patch, showing snowy Alpine mountains and a valley road at dawn. Sports bags on the luggage rack, two young adult players asleep in seats further ahead wearing plain red tracksuits, the driver's back far in front. Cold blue morning light outside, warm cabin light inside. Focal point: the empty seat."
+  },
+  "bus-sera": {
+   "prompt": "Interior of a small team minibus driving home at night after an away futsal match, seen from the aisle. In the foreground a seat with a plain red sports bag and a pair of indoor shoes on it. Dark window with reflections of highway lights and the faint silhouette of mountains. Tired young adult players in plain red tracksuits further ahead, one with headphones, one looking at a glowing phone. Warm dim cabin light, deep blue night outside."
+  },
+  "exam": {
+   "prompt": "University oral exam seen from the student's side of a wooden desk in an old Italian university room. On the desk in the foreground: a closed small grey university record booklet, a pen, a wristwatch. Under the desk a backpack with indoor futsal shoes sticking out. Across the desk an adult professor in a jacket, seen from chest down to hands, fingers interlaced, waiting. A round wall clock in the background, tall window with mountains. Tense quiet mood, focal point the closed booklet and the watch."
+  },
+  "exam-corridoio": {
+   "prompt": "A long university corridor with tall windows and wooden doors right after an oral exam. A young adult student seen from behind walks away toward the light with relaxed shoulders, a backpack on one shoulder with indoor futsal shoes hanging from it by the laces, holding a small grey booklet in one hand. Other students wait on benches along the wall with open books. Warm afternoon light and long shadows on the floor."
+  },
+  "evening": {
+   "prompt": "A crowded student flat kitchen table in the evening in an Italian university town. Foreground: a smartphone lying on the table with a glowing blank screen, half-eaten pizza in boxes, glasses, playing cards. In the background several cheerful young adult friends laughing, slightly out of focus, a string of small lights, a wall clock showing late night. One empty chair with a plain red sports jacket on its back. Warm lamp light, cozy and tempting."
+  },
+  "evening-sveglia": {
+   "prompt": "A messy student bedroom the morning after a late night. Foreground: a bedside table with a loudly ringing analog alarm clock, a smartphone, a glass of water. A single sock hangs on the bedside lamp. An arm reaches out from under a duvet toward the clock, face hidden under the pillow. On a chair a packed plain red sports bag and indoor futsal shoes ready. Harsh morning light through half-open shutters, mountains outside."
+  },
+  "training": {
+   "prompt": "Evening futsal training in a small Italian university sports hall with shiny warm wooden parquet floor, futsal court lines, large windows showing snowy Alpine mountains. Foreground at the sideline: a magnetic tactics board on an easel with blank magnets, a pile of orange and yellow training bibs, a row of small cones. On court young adult players in plain red training shirts, half of them wearing orange bibs, play a small-sided game. An adult coach in a red tracksuit stands at the right in three-quarter view with a whistle, arms crossed, watching the game. Focal point: the tactics board and bibs.",
+   "rif": "mepo_s0.png"
+  },
+  "training-u23": {
+   "prompt": "Youth team futsal training in a small Italian university sports hall with shiny warm wooden parquet floor, futsal court lines, large windows showing snowy Alpine mountains. In the foreground a smiling young adult player seen from the front holds out a yellow training bib toward the viewer with an outstretched arm, an offering gesture, first-person point of view. Behind him other young players in plain red training shirts warm up with balls, cones on the floor. Friendly, slightly teasing mood. Focal point: the offered bib."
+  },
+  "injury": {
+   "prompt": "Sideline of a futsal match in a small Italian university sports hall with shiny warm wooden parquet floor, futsal court lines, large windows showing snowy Alpine mountains. Foreground: a player's legs seen from his own seated point of view on the substitutes bench, one ankle wrapped with a big ice pack and white athletic tape, a water bottle and a roll of tape beside him on the bench. In the background, out of focus, teammates in plain bright red short-sleeved V-neck jerseys with thin white shoulder trim, red shorts, red socks keep playing on the parquet. Focal point: the iced ankle."
+  },
+  "injury-rientro": {
+   "prompt": "Sideline of a futsal match in a small Italian university sports hall with shiny warm wooden parquet floor, futsal court lines, large windows showing snowy Alpine mountains. Foreground, first-person point of view looking down: two hands tightly lacing a flat indoor futsal shoe on the parquet floor next to the bench, the other shoe already tied, red socks, a strip of white athletic tape around the wrist. In the background an adult coach in a red tracksuit gestures toward the court to come on, teammates playing. Hopeful mood, focal point the hands and laces."
+  },
+  "second-post": {
+   "prompt": "Futsal goal-mouth action in a small Italian university sports hall with shiny warm wooden parquet floor, futsal court lines, large windows showing snowy Alpine mountains, very low camera on the parquet near the corner. A small futsal goal with a net stands in the center right. The ball rolls low and diagonally across the front of the goal. A goalkeeper wearing a plain green long-sleeved jersey and gloves dives low at the near post and misses the ball. At the far post, completely unmarked, one attacking player in plain bright red short-sleeved V-neck jerseys with thin white shoulder trim, red shorts, red socks slides in with an outstretched leg to tap the ball into the open goal. A defender in a plain white kit is two steps behind. Spectators behind a low wall. One clear focal point at the far post."
+  },
+  "second-post-porta": {
+   "prompt": "Futsal action seen from inside the goal, from behind the goalkeeper, in a small Italian university sports hall with shiny warm wooden parquet floor, futsal court lines, large windows showing snowy Alpine mountains. Foreground: the back of a goalkeeper in a plain green long-sleeved jersey with gloves, crouched and ready, the white goal posts and net framing the picture. In front of him an attacker in a plain white kit is about to pass the ball low across the goal toward a second white-kit attacker waiting alone at the far post on the left. A defender in a plain bright red kit sprints back toward the far post. Tense moment, focal point the unmarked attacker at the far post."
+  },
+  "derby": {
+   "prompt": "Two players' tunnels converge onto a futsal court in a packed small sports hall before a city derby, symmetrical composition seen from the court. From the left tunnel a team in plain bright red short-sleeved V-neck jerseys with thin white shoulder trim, red shorts, red socks walks out, from the right tunnel a rival team in plain yellow and blue kits. Spectators very close on both sides leaning over barriers with scarves and drums. Shiny parquet with futsal lines in the foreground, a match ball on the center spot. Electric atmosphere."
+  },
+  "derby-finale": {
+   "prompt": "The last seconds of a futsal city derby in a packed small sports hall. Foreground: a player in plain bright red short-sleeved V-neck jerseys with thin white shoulder trim, red shorts, red socks seen from behind with the ball at his feet, facing a single defender in a plain yellow and blue kit and the goalkeeper beyond. Above the court a large electronic scoreboard glows with blank bright panels. The crowd on its feet, hands on heads, benches standing. Strong dramatic lighting, focal point the ball at the player's feet."
+  },
+  "social": {
+   "prompt": "Vertical-video filming at the sideline of a futsal match in a small Italian university sports hall with shiny warm wooden parquet floor, futsal court lines, large windows showing snowy Alpine mountains. Foreground: two hands hold a smartphone vertically, its screen showing a blank bright recording frame with the court. Beyond the phone, on the parquet, a player in plain bright red short-sleeved V-neck jerseys with thin white shoulder trim, red shorts, red socks has just missed an easy shot, hands on his head, the ball flying comically high over the goal. A teammate covers his face. Humorous mood. Focal point: the phone in the hands."
+  },
+  "social-rivincita": {
+   "prompt": "Vertical-video filming at the sideline of a futsal match in a small Italian university sports hall with shiny warm wooden parquet floor, futsal court lines, large windows showing snowy Alpine mountains, same spot. Foreground: two hands hold a smartphone vertically, its screen a blank bright recording frame. Beyond the phone a player in plain bright red short-sleeved V-neck jerseys with thin white shoulder trim, red shorts, red socks celebrates a goal, sliding on his knees with arms wide, the ball in the net of the small futsal goal, teammates running to hug him, crowd cheering. Joyful mood. Focal point: the phone in the hands and the celebration."
+  },
+  "cnu": {
+   "prompt": "Entrance hall of a big sports arena during a national university futsal tournament. Foreground: a row of sports bags and university backpacks of different colors lined up on the floor, a few with scarves tied to them, indoor shoes on top. Behind, groups of young adult athletes in tracksuits of different colors (red, teal blue, yellow, white) queue at an accreditation desk, colorful blank banners hanging, glass doors with daylight. Lively tournament atmosphere with deep teal blue accents. Focal point: the row of bags."
+  },
+  "cnu-gruppo": {
+   "prompt": "A team group photo at a national university futsal tournament on a parquet court. Two rows of young adult players in plain deep teal blue jerseys, front row kneeling, back row standing with arms around each other's shoulders, some smiling, some exhausted, a futsal ball in front, a staff member at the side. A photographer's back in the near foreground holding a camera. Blank banner behind, tournament atmosphere."
+  },
+  "mepo": {
+   "prompt": "A ridiculously enormous golden trophy cup, far too big, standing on a small cheap folding chair in the middle of an empty training sports hall with parquet floor. Two theatrical spotlights on tripods light the cup with exaggerated solemnity, like a holy relic. A worn orange training bib is draped under the cup like a ceremonial cloth. Cones and a ball bag forgotten in the dark background. Nobody is in the picture: no people, no figures, no bystanders at all, only objects. Deep shadows, glowing gold, mock-epic mood. Focal point: the oversized cup."
+  },
+  "mepo-premiazione": {
+   "prompt": "Mock-solemn trophy ceremony at the end of a futsal training session in a sports hall. An adult coach in a red tracksuit, seen in profile, hands over a ridiculously enormous golden trophy cup with both hands, like a relic, to a group of sweaty young adult players wearing orange training bibs who reach out with exaggerated reverence and laughter. A folding chair beside them, two spotlights on tripods, confetti made of torn paper. Glowing gold, joyful comic mood.",
+   "rif": "mepo_s0.png"
+  },
+  "mepo-buio": {
+   "prompt": "An empty cheap folding chair alone in the middle of a dark empty training sports hall with parquet floor after everyone has left. Two spotlights on tripods are switched off. A worn orange training bib lies abandoned on the chair seat. A single weak light from the exit door falls across the floor, a forgotten cone. Melancholic comic mood, the trophy is gone. Focal point: the empty chair. Nobody is in the picture: no people, no figures, no bystanders at all, only objects."
+  },
+  "verdict-festa": {
+   "prompt": "A small futsal dressing room right after the last match of the season: celebration. In the foreground a player sits on the wooden bench seen from behind, wearing a plain bright red jersey with a completely blank back, shoulders relaxed. Around him teammates in red jump, hug and spray water bottles, a speaker on the bench, shoes and tape rolls everywhere, steam from the showers. Bright joyful light."
+  },
+  "verdict-sollievo": {
+   "prompt": "A small futsal dressing room right after the last match of the season: pure relief. In the foreground a player sits on the wooden bench seen from behind, wearing a plain bright red jersey with a completely blank back, leaning back against the lockers, head tilted up, exhausted. Two teammates in red slump beside him smiling with closed eyes, one gives a tired fist bump. Shoes off, water bottles, tape rolls on the floor. Soft warm light."
+  },
+  "verdict-silenzio": {
+   "prompt": "A small futsal dressing room right after the last match of the season: silence. In the foreground a player sits alone on the wooden bench seen from behind, wearing a plain bright red jersey with a completely blank back, elbows on knees, head slightly down. The other places on the bench are empty, a few bags already zipped, one locker door open, a single neon light, long shadow on the tiled floor. Quiet, dignified, not tragic."
+  },
+  "tribuna": {
+   "prompt": "View from the small stands of a small Italian university sports hall with shiny warm wooden parquet floor, futsal court lines, large windows showing snowy Alpine mountains during a futsal match, first-person point of view of someone seated among the spectators. Foreground: knees in jeans, a paper cup of coffee held in one hand, an open university notebook on the lap. Below, the parquet court with players in plain bright red short-sleeved V-neck jerseys with thin white shoulder trim, red shorts, red socks against a team in plain white kits, the substitutes bench and the coach in a red tracksuit seen from above. Slightly wistful mood."
+  },
+  "azione": {
+   "prompt": "Futsal match action in a small Italian university sports hall with shiny warm wooden parquet floor, futsal court lines, large windows showing snowy Alpine mountains, dynamic three-quarter view from the sideline. A player in plain bright red short-sleeved V-neck jerseys with thin white shoulder trim, red shorts, red socks seen from behind drives forward with the ball under the sole of his foot, facing one defender in a plain white kit in a low defensive stance. A teammate in red opens wide on the far side calling for the ball with a raised arm. The small futsal goal and the goalkeeper in the distance. Motion and tension, focal point the ball under the sole."
+  },
+  "parata": {
+   "prompt": "Futsal goalkeeper save in a small Italian university sports hall with shiny warm wooden parquet floor, futsal court lines, large windows showing snowy Alpine mountains, low camera beside the goal. A goalkeeper in a plain green long-sleeved jersey and gloves makes a spectacular split save with an outstretched leg, the ball deflecting off his foot, an attacker in a plain white kit shooting from close range. A defender in a plain bright red kit turns away shielding his face. The white post of the small futsal goal in the foreground. Explosive moment, focal point the saving foot and ball."
+  },
+  "spogliatoio": {
+   "prompt": "A small futsal team dressing room on an ordinary weekday, seen from the doorway. Wooden benches along grey metal lockers, plain bright red jerseys hanging on hooks, sports bags, a laundry basket overflowing with orange training bibs, rolls of white athletic tape, a tactics whiteboard with blank magnets leaning on the wall, a crate of water bottles. Two young adult players in plain red training shirts chat and laugh in the background while tying their shoes. Warm everyday light, lived-in and slightly chaotic. Focal point: the laundry basket and the bench."
+  }
+ },
+ "rif_testo": "The coach is the same man shown in the reference image: keep his face, hair, glasses and beard exactly, drawn in the same flat cartoon style as the rest of the scene. Do not copy the reference background or framing."
+}

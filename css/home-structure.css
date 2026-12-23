@@ -442,3 +442,18 @@
 
 /* Player profile: white portrait card */
 .player-portrait{background:#fff;}
+
+/* ===== CUS Career: richiamo compatto in home, dopo il blocco partite ===== */
+.home-career-section{padding-top:8px;padding-bottom:8px;}
+.home-career-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 22px;padding:18px 24px;border-radius:22px;background:#18181b;color:#fff;text-decoration:none;border-left:10px solid var(--red);box-shadow:var(--shadow);}
+.home-career-card strong{grid-row:1 / span 2;font-family:var(--font-display);font-size:38px;line-height:1;text-transform:uppercase;letter-spacing:.01em;}
+.home-career-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#ffd018;}
+.home-career-text{grid-column:2;font-size:15px;line-height:1.4;color:#e4e4e7;}
+.home-career-cta{grid-column:3;grid-row:1 / span 2;display:inline-flex;align-items:center;min-height:44px;background:#ffd018;color:#111;border-radius:999px;padding:10px 18px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;white-space:nowrap;}
+.home-career-card:hover .home-career-cta,.home-career-card:focus-visible .home-career-cta{background:#fff;}
+.home-career-card:focus-visible{outline:3px solid var(--red);outline-offset:3px;}
+@media(max-width:720px){
+  .home-career-card{grid-template-columns:1fr;padding:18px;}
+  .home-career-card strong,.home-career-cta,.home-career-text{grid-column:1;grid-row:auto;}
+  .home-career-cta{justify-self:start;margin-top:6px;}
+}

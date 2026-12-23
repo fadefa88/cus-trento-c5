@@ -39,6 +39,11 @@ jobs:
           npm run cms:typecheck
           npm run cms:test
 
+      - name: CUS Career typecheck and engine tests
+        run: |
+          npm run career:typecheck
+          npm run career:test
+
       - name: Validate JSON files
         run: |
           for file in content/*.json content/cms/*.json; do
@@ -71,6 +76,9 @@ jobs:
           test -f _site/admin-v2/index.html
           test -s _site/admin-v2/release.txt
           grep -q "commit=$GITHUB_SHA" _site/admin-v2/release.txt
+          test -s _site/career/index.html
+          test ! -e _site/career/src
+          grep -q "/career/</loc>" _site/sitemap.xml
 
       - name: Check generated SEO and security files
         run: |
