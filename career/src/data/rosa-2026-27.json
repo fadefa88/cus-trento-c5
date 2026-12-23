@@ -1,6 +1,6 @@
 {
   "stagione": "2026/27",
-  "versione": "2026-27.a616a23eedb0",
+  "versione": "2026-27.dc060381c198",
   "provenienza": "content/data.json + file CMS dichiarati in js/site-core.js (roster, staff); stemmi da img/standings/serie-b-2026-27",
   "nota": "Solo chiave, nome, gruppo, numero, ruolo e riferimento alla foto. Nessun dato anagrafico, risultato o statistica reale.",
   "equivalenze": {},
@@ -74,8 +74,14 @@
       "ruolo": "pivot",
       "permessi": {
         "nome": true,
-        "social": false,
-        "ritratto": false
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/2026-27-ceola-michele.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
       }
     },
     {
@@ -201,8 +207,14 @@
       "ruolo": "pivot",
       "permessi": {
         "nome": true,
-        "social": false,
-        "ritratto": false
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/2026-27-sarcletti-paolo.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
       }
     },
     {
@@ -214,8 +226,14 @@
       "ruolo": "centrale",
       "permessi": {
         "nome": true,
-        "social": false,
-        "ritratto": false
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/2026-27-scala-luca.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
       }
     },
     {
@@ -227,8 +245,14 @@
       "ruolo": "laterale",
       "permessi": {
         "nome": true,
-        "social": false,
-        "ritratto": false
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/2026-27-gobbetti-fabio.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
       }
     },
     {
@@ -240,8 +264,14 @@
       "ruolo": "pivot",
       "permessi": {
         "nome": true,
-        "social": false,
-        "ritratto": false
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/2026-27-vettorazzi-cesare.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
       }
     },
     {
@@ -253,8 +283,14 @@
       "ruolo": "portiere",
       "permessi": {
         "nome": true,
-        "social": false,
-        "ritratto": false
+        "social": true,
+        "ritratto": true
+      },
+      "foto": {
+        "src": "/img/uploads/2026-27-zago-alessandro.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 22%"
       }
     },
     {
@@ -318,13 +354,7 @@
       "permessi": {
         "nome": true,
         "social": true,
-        "ritratto": true
-      },
-      "foto": {
-        "src": "/img/uploads/materia.webp",
-        "w": 800,
-        "h": 1000,
-        "pos": "50% 22%"
+        "ritratto": false
       }
     },
     {
@@ -363,13 +393,7 @@
       "permessi": {
         "nome": true,
         "social": true,
-        "ritratto": true
-      },
-      "foto": {
-        "src": "/img/uploads/betti.webp",
-        "w": 800,
-        "h": 1000,
-        "pos": "50% 22%"
+        "ritratto": false
       }
     },
     {
@@ -447,13 +471,7 @@
       "permessi": {
         "nome": true,
         "social": true,
-        "ritratto": true
-      },
-      "foto": {
-        "src": "/img/uploads/dancus.webp",
-        "w": 800,
-        "h": 1000,
-        "pos": "50% 22%"
+        "ritratto": false
       }
     },
     {
@@ -583,13 +601,7 @@
       "permessi": {
         "nome": true,
         "social": true,
-        "ritratto": true
-      },
-      "foto": {
-        "src": "/img/uploads/bigonzi.webp",
-        "w": 800,
-        "h": 1000,
-        "pos": "50% 22%"
+        "ritratto": false
       }
     }
   ],

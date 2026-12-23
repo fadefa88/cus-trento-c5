@@ -50,6 +50,19 @@ e disegno in `addendum-01/ritratti-confronto.jpg`.
 | Nessun volto reale sulla cartolina e nelle tre scene del verdetto | La cartolina esce dal gioco: resta con avatar e personaggi inventati |
 | Resa a cartone, non deformata | Riconoscibili senza esagerare i tratti |
 
+## Quarto giro: rosa e foto nuove (23/12/2026)
+
+Il club ha caricato le foto ufficiali 2026/27 e cambiato i numeri di maglia.
+Tutti i ritratti a cartone sono stati rifatti dalle foto nuove e riguardati
+uno per uno; quelli ricavati dalle foto vecchie sono stati tolti.
+
+| Scelta | Motivo |
+| --- | --- |
+| Foto e ritratti solo alla prima squadra (17 giocatori) e al mister | Indicazione del club; l'Under 23 resta nel gioco con nome, numero e maglia |
+| Sei giocatori senza data di nascita nel CMS inclusi | Il club ha confermato che sono maggiorenni: `"maggiorenne": true` nel file editoriale |
+| Numeri nuovi anche nelle carriere già iniziate | Tranne quando il numero nuovo è quello scelto dal protagonista |
+| Scene del mister non rigenerate | La sua foto non è cambiata |
+
 ## Prova finale dell'addendum
 
 `addendum-01/tre-scene-senza-titoli.jpg`: pullmino con le montagne dal

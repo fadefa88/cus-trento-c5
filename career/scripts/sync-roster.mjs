@@ -103,10 +103,13 @@ export function buildRoster(data, editorial, root = ROOT) {
     const own = editorial.giocatori[key] ?? {};
     const allow = flag => own[flag] ?? editorial.predefiniti[flag];
     const image = inspectImage(root, row.photo);
-    const adult = adultAtSeasonStart(row.birthDate);
+    // Maggiore età: dalla data di nascita, oppure confermata dal club nel file editoriale («maggiorenne»).
+    const adult = own.maggiorenne === true ? true : adultAtSeasonStart(row.birthDate);
     let fotoOk = image.stato === 'ok';
     let motivo = image.stato === 'ok' ? '' : image.stato;
     const policy = allow('foto');
+    // Foto e ritratti solo per i gruppi indicati dal club (oggi la prima squadra).
+    if (fotoOk && Array.isArray(editorial.gruppiConFoto) && !editorial.gruppiConFoto.includes(gruppo)) { fotoOk = false; motivo = 'gruppo senza foto nel gioco'; }
     if (fotoOk && policy === false) { fotoOk = false; motivo = 'disattivata nel file editoriale'; }
     if (fotoOk && policy === 'solo-maggiorenni-accertati' && adult !== true) { fotoOk = false; motivo = 'maggiore età non accertata'; diag.etaNonAccertata.push(key); }
     if (!fotoOk) diag.senzaFoto.push(`${key}: ${motivo}`);

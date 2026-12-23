@@ -79,34 +79,34 @@ Il file esiste sul sito per tutti; nel gioco entra solo dove `rosa-editoriale.js
 
 | Tesserato | Gruppo | Ritratto nel gioco | Pixel | Peso | Nome narrativo | Uso social | Alternativa |
 |---|---|---|---|---|---|---|---|
-| Safi Saif Edine | Prima squadra | sì | 800×1000 | 40 KB | sì | sì | armadietto con iniziali |
-| Filippi Davide | Prima squadra | sì | 800×1000 | 33 KB | sì | sì | armadietto con iniziali |
-| Tesser Alvise | Prima squadra | sì | 800×1000 | 35 KB | sì | sì | armadietto con iniziali |
-| Ceola Michele | Prima squadra | no | — | — | sì | no | armadietto con iniziali |
-| Vettorazzi Cesare | Prima squadra | no | — | — | sì | no | armadietto con iniziali |
-| Loperfido Damiano | Prima squadra | sì | 800×1000 | 34 KB | sì | sì | armadietto con iniziali |
-| Martinelli Andrea | Prima squadra | sì | 800×1000 | 40 KB | sì | sì | armadietto con iniziali |
-| Vaia Mattia | Prima squadra | sì | 800×1000 | 39 KB | sì | sì | armadietto con iniziali |
-| Baccaro Zeni Lucca | Prima squadra | sì | 800×1000 | 32 KB | sì | sì | armadietto con iniziali |
-| Cirasola Luca | Prima squadra | sì | 800×1000 | 38 KB | sì | sì | armadietto con iniziali |
-| Zampedri Daniele | Prima squadra | sì | 800×1000 | 34 KB | sì | sì | armadietto con iniziali |
-| Sarcletti Paolo | Prima squadra | no | — | — | sì | no | armadietto con iniziali |
-| Gobbetti Fabio | Prima squadra | no | — | — | sì | no | armadietto con iniziali |
-| Scala Luca | Prima squadra | no | — | — | sì | no | armadietto con iniziali |
-| Zago Alessandro | Prima squadra | no | — | — | sì | no | armadietto con iniziali |
-| Cuman Mattia | Prima squadra | sì | 800×1000 | 36 KB | sì | sì | armadietto con iniziali |
-| Conti Diego | Prima squadra | sì | 800×1000 | 37 KB | sì | sì | armadietto con iniziali |
+| Safi Saif Edine | Prima squadra | sì | 800×1000 | 32 KB | sì | sì | armadietto con iniziali |
+| Filippi Davide | Prima squadra | sì | 800×1000 | 29 KB | sì | sì | armadietto con iniziali |
+| Tesser Alvise | Prima squadra | sì | 800×1000 | 30 KB | sì | sì | armadietto con iniziali |
+| Ceola Michele | Prima squadra | sì | 800×1000 | 27 KB | sì | sì | armadietto con iniziali |
+| Loperfido Damiano | Prima squadra | sì | 800×1000 | 29 KB | sì | sì | armadietto con iniziali |
+| Martinelli Andrea | Prima squadra | sì | 800×1000 | 30 KB | sì | sì | armadietto con iniziali |
+| Vaia Mattia | Prima squadra | sì | 800×1000 | 31 KB | sì | sì | armadietto con iniziali |
+| Baccaro Zeni Lucca | Prima squadra | sì | 800×1000 | 25 KB | sì | sì | armadietto con iniziali |
+| Cirasola Luca | Prima squadra | sì | 800×1000 | 30 KB | sì | sì | armadietto con iniziali |
+| Zampedri Daniele | Prima squadra | sì | 800×1000 | 25 KB | sì | sì | armadietto con iniziali |
+| Sarcletti Paolo | Prima squadra | sì | 800×1000 | 26 KB | sì | sì | armadietto con iniziali |
+| Scala Luca | Prima squadra | sì | 800×1000 | 24 KB | sì | sì | armadietto con iniziali |
+| Gobbetti Fabio | Prima squadra | sì | 800×1000 | 26 KB | sì | sì | armadietto con iniziali |
+| Vettorazzi Cesare | Prima squadra | sì | 800×1000 | 35 KB | sì | sì | armadietto con iniziali |
+| Zago Alessandro | Prima squadra | sì | 800×1000 | 33 KB | sì | sì | armadietto con iniziali |
+| Cuman Mattia | Prima squadra | sì | 800×1000 | 25 KB | sì | sì | armadietto con iniziali |
+| Conti Diego | Prima squadra | sì | 800×1000 | 27 KB | sì | sì | armadietto con iniziali |
 | Battaglia Edoardo | Under 23 | no | — | — | sì | no | armadietto con iniziali |
-| Materia Matteo | Under 23 | sì | 800×1000 | 36 KB | sì | sì | armadietto con iniziali |
+| Materia Matteo | Under 23 | no | — | — | sì | sì | armadietto con iniziali |
 | Sgraffetto Lorenzo | Under 23 | no | — | — | sì | no | armadietto con iniziali |
 | De Nardis Andrea | Under 23 | no | — | — | sì | no | armadietto con iniziali |
-| Betti Alessandro | Under 23 | sì | 800×1000 | 56 KB | sì | sì | armadietto con iniziali |
+| Betti Alessandro | Under 23 | no | — | — | sì | sì | armadietto con iniziali |
 | Medeghini Riccardo | Under 23 | no | — | — | sì | no | armadietto con iniziali |
 | Grippa Michele | Under 23 | no | — | — | sì | no | armadietto con iniziali |
 | Harmeet Singh | Under 23 | no | — | — | sì | no | armadietto con iniziali |
 | Soriaso Tommaso | Under 23 | no | — | — | sì | no | armadietto con iniziali |
 | Piovesan Niccolò | Under 23 | no | — | — | sì | no | armadietto con iniziali |
-| Dancus Adrian Gavril | Under 23 | sì | 800×1000 | 34 KB | sì | sì | armadietto con iniziali |
+| Dancus Adrian Gavril | Under 23 | no | — | — | sì | sì | armadietto con iniziali |
 | Zanrosso Matteo | Under 23 | no | — | — | sì | no | armadietto con iniziali |
 | Doro Francesco | Under 23 | no | — | — | sì | no | armadietto con iniziali |
 | Caldonazzi Federico | Under 23 | no | — | — | sì | no | armadietto con iniziali |
@@ -116,9 +116,9 @@ Il file esiste sul sito per tutti; nel gioco entra solo dove `rosa-editoriale.js
 | Amendola Tommaso | Under 23 | no | — | — | sì | no | armadietto con iniziali |
 | El Mahi Rida | Under 23 | no | — | — | sì | no | armadietto con iniziali |
 | Buda Samuele | Under 23 | no | — | — | sì | sì | armadietto con iniziali |
-| Bigonzi Paolo | Under 23 | sì | 800×1000 | 32 KB | sì | sì | armadietto con iniziali |
+| Bigonzi Paolo | Under 23 | no | — | — | sì | sì | armadietto con iniziali |
 
-Rosa 2026-27.e06d29150a0b: 38 tesserati, 15 ritratti utilizzabili.
+Rosa 2026-27.dc060381c198: 38 tesserati, 17 ritratti utilizzabili.
 
 ### Ritratti a cartone (prodotti)
 
@@ -126,22 +126,24 @@ Ricavati in locale dalla foto ufficiale del sito con `scripts/ritratti.py` (stes
 
 | Tesserato | Destinazione | Pixel | Peso | Alternativa |
 |---|---|---|---|---|
-| Dancus Adrian Gavril | `/career/volti/v-d4d5cc5c93.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
-| Betti Alessandro | `/career/volti/v-4c7035233b.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
 | Martinelli Andrea | `/career/volti/v-4eb67c0958.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
 | Baccaro Zeni Lucca | `/career/volti/v-462312b974.webp` | 320×320 | 7 KB | foto ufficiale se ammessa, poi armadietto |
-| Cuman Mattia | `/career/volti/v-387b6675b6.webp` | 320×320 | 7 KB | foto ufficiale se ammessa, poi armadietto |
+| Ceola Michele | `/career/volti/v-397cdb7ee1.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
+| Cuman Mattia | `/career/volti/v-387b6675b6.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
 | Loperfido Damiano | `/career/volti/v-26e0ee9c18.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
-| Zampedri Daniele | `/career/volti/v-2a7935ee31.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
+| Zampedri Daniele | `/career/volti/v-2a7935ee31.webp` | 320×320 | 7 KB | foto ufficiale se ammessa, poi armadietto |
 | Filippi Davide | `/career/volti/v-88133610b0.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
 | Conti Diego | `/career/volti/v-9f823c8e46.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
-| Cirasola Luca | `/career/volti/v-3f8d0c55b2.webp` | 320×320 | 7 KB | foto ufficiale se ammessa, poi armadietto |
-| Materia Matteo | `/career/volti/v-cc645bdc02.webp` | 320×320 | 7 KB | foto ufficiale se ammessa, poi armadietto |
-| Vaia Mattia | `/career/volti/v-69dabbf7cd.webp` | 320×320 | 9 KB | foto ufficiale se ammessa, poi armadietto |
+| Gobbetti Fabio | `/career/volti/v-3b518dfaa5.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
+| Cirasola Luca | `/career/volti/v-3f8d0c55b2.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
+| Vaia Mattia | `/career/volti/v-69dabbf7cd.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
 | Emiliano Piazza | `/career/volti/v-e20bac2429.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
-| Bigonzi Paolo | `/career/volti/v-687db18e7f.webp` | 320×320 | 7 KB | foto ufficiale se ammessa, poi armadietto |
-| Safi Saif Edine | `/career/volti/v-226a2770ce.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
-| Tesser Alvise | `/career/volti/v-ee506bdb14.webp` | 320×320 | 7 KB | foto ufficiale se ammessa, poi armadietto |
+| Safi Saif Edine | `/career/volti/v-226a2770ce.webp` | 320×320 | 9 KB | foto ufficiale se ammessa, poi armadietto |
+| Sarcletti Paolo | `/career/volti/v-66c0e4eb4a.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
+| Scala Luca | `/career/volti/v-8e99d53cae.webp` | 320×320 | 7 KB | foto ufficiale se ammessa, poi armadietto |
+| Tesser Alvise | `/career/volti/v-ee506bdb14.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
+| Vettorazzi Cesare | `/career/volti/v-69eae9c2f0.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
+| Zago Alessandro | `/career/volti/v-a8e887a9ef.webp` | 320×320 | 8 KB | foto ufficiale se ammessa, poi armadietto |
 
 ## Font
 

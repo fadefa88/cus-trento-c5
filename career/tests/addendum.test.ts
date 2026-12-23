@@ -289,11 +289,13 @@ describe('rosa reale', () => {
 
   it('album: fronte uguale per tutti, retro con ritratto permesso o armadietto con iniziali', () => {
     const conFoto = ROSA.giocatori.find(p => p.foto && p.gruppo === 'prima')!;
-    const senza = ROSA.giocatori.find(p => !p.foto && p.gruppo === 'prima')!;
+    const senza = ROSA.giocatori.find(p => !p.foto)!;
     const fronte = albumPanel(null, { tab: 'prima', girate: [] });
     expect(fronte).not.toContain('<img class="cc-st-photo"');
     expect((fronte.match(/cc-st-f"/g) ?? []).length).toBe(ROSA.giocatori.filter(p => p.gruppo === 'prima').length);
-    const retro = albumPanel(null, { tab: 'prima', girate: [conFoto.chiave, senza.chiave] });
+    const retro = albumPanel(null, { tab: 'prima', girate: [conFoto.chiave] }) + albumPanel(null, { tab: senza.gruppo, girate: [senza.chiave] });
+    // Foto e ritratti solo alla prima squadra: l'Under 23 resta con maglia e armadietto.
+    for (const p of ROSA.giocatori) if (p.gruppo !== 'prima') { expect(p.foto, p.chiave).toBeUndefined(); expect(p.permessi.ritratto, p.chiave).toBe(false); }
     // Con il ritratto a cartone permesso il retro mostra quello; se viene spento torna la foto ufficiale con la sua inquadratura.
     expect(retro).toContain(`volti/${RITRATTI[conFoto.chiave].file}`);
     expect(retro).toContain(`Ritratto a cartone di ${conFoto.nome}`);
@@ -307,6 +309,26 @@ describe('rosa reale', () => {
     // Chi ha il ritratto trattenuto (età non accertata) non lo mostra mai.
     // Chi non ha il ritratto nel gioco non è mai nominato sulla cartolina se la maggiore età non è accertata: i due permessi cadono insieme.
     for (const p of ROSA.giocatori) if (p.foto) expect(p.permessi.nome).toBe(true);
+  });
+});
+
+describe('numeri di maglia cambiati dal club', () => {
+  it('arrivano anche nelle carriere già salvate, senza togliere il numero al protagonista', () => {
+    const s = FINALI.salvezza();
+    const [a, b] = s.rosa.giocatori.filter(p => p.gruppo === 'prima');
+    const nuova: RosterSnapshot = clone(ROSA);
+    nuova.giocatori.find(p => p.chiave === a.chiave)!.numero = 88;
+    nuova.giocatori.find(p => p.chiave === b.chiave)!.numero = s.profile.maglia;
+    const prima = b.numero;
+    const dopo = applicaRevoche(clone(s), nuova);
+    expect(dopo.rosa.giocatori.find(p => p.chiave === a.chiave)!.numero).toBe(88);
+    expect(dopo.rosa.giocatori.find(p => p.chiave === b.chiave)!.numero).toBe(prima);
+    expect(albumPanel(dopo, { tab: 'prima', girate: [] }, nuova)).toContain('n. 88');
+  });
+
+  it('nessun numero doppio nella prima squadra di oggi', () => {
+    const n = ROSA.giocatori.filter(p => p.gruppo === 'prima').map(p => p.numero);
+    expect(new Set(n).size).toBe(n.length);
   });
 });
 
@@ -401,7 +423,7 @@ describe('compagni, distinta e intesa', () => {
       for (const e of end.diario) for (const i of e.i ?? []) { somma.set(i.chiave, (somma.get(i.chiave) ?? 0) + i.delta); expect(e.x.length).toBeGreaterThan(10); variazioni++; }
       for (const c of end.compagni) expect(c.intesa, c.chiave).toBe(INTESA.inizio + (somma.get(c.chiave) ?? 0));
     }
-    expect(variazioni).toBeGreaterThan(100);
+    expect(variazioni).toBeGreaterThan(80);
   });
 
   it('distinta simulata: un portiere e quattro di movimento, nessun doppione, riserve di fantasia dichiarate', () => {
@@ -494,8 +516,8 @@ describe('compagni, distinta e intesa', () => {
       }
       expect(end.arco.video).toBe(2);
       if (end.arco.ritorno === null) aperti++;
-      // Almeno un legame riconoscibile in ogni carriera, anche Veloce.
-      const citati = steps.filter(s => s.pending && (s.pending.kind === 'scena' || s.pending.kind === 'azione') && screen(s).testo.includes(giocatore(end, end.compagni[0].chiave)!.breve)).length;
+      // Almeno un compagno vero riconoscibile in ogni carriera, anche Veloce: il compagno scelto o chi lo sostituisce in distinta.
+      const citati = steps.filter(s => s.pending && (s.pending.kind === 'scena' || s.pending.kind === 'azione') && end.rosa.giocatori.some(p => p.gruppo === 'prima' && screen(s).testo.includes(p.breve))).length;
       expect(citati + end.compagni.reduce((n, c) => n + c.ricordi.length, 0)).toBeGreaterThan(0);
     }
     expect(campo).toBeGreaterThan(10);

@@ -1,12 +1,31 @@
 {
-  "nota": "Scelte editoriali sulla rosa di CUS Career. Si modifica a mano; npm run career:sync le applica alla fotografia. «ritratto» è il ritratto a cartone ricavato dalla foto ufficiale: si spegne per tutti in predefiniti o per uno solo in giocatori/staff. Vedi career/README.md.",
+  "nota": "Scelte editoriali sulla rosa di CUS Career. Si modifica a mano; npm run career:sync le applica alla fotografia. «ritratto» è il ritratto a cartone ricavato dalla foto ufficiale: si spegne per tutti in predefiniti o per uno solo in giocatori/staff. Vedi career/README.md. «gruppiConFoto»: i gruppi che possono avere foto e ritratto (oggi solo la prima squadra). «maggiorenne»: true conferma a mano la maggiore età di chi non ha la data di nascita nel CMS (confermata dal club il 23/12/2026 per sei giocatori della prima squadra).",
   "predefiniti": {
     "nome": true,
     "foto": "solo-maggiorenni-accertati",
     "ritratto": true,
     "social": true
   },
-  "giocatori": {},
+  "giocatori": {
+    "scala-luca": {
+      "maggiorenne": true
+    },
+    "ceola-michele": {
+      "maggiorenne": true
+    },
+    "gobbetti-fabio": {
+      "maggiorenne": true
+    },
+    "sarcletti-paolo": {
+      "maggiorenne": true
+    },
+    "zago-alessandro": {
+      "maggiorenne": true
+    },
+    "vettorazzi-cesare": {
+      "maggiorenne": true
+    }
+  },
   "staff": {
     "emiliano-piazza-allenatore": {
       "chiave": "mepo",
@@ -47,5 +66,8 @@
     "Laterale": "laterale",
     "Pivot": "pivot",
     "Universale": "universale"
-  }
+  },
+  "gruppiConFoto": [
+    "prima"
+  ]
 }
