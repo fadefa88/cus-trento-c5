@@ -2141,4 +2141,50 @@ a.nav-main{display:inline-flex;align-items:center;text-decoration:none;}
     display: block;
     height: auto;
   }
+
+  /* Cornice e stemma sulle foto della rosa */
+  .card.player .player-photo { display: none; }
+  .card.player .player-top .avatar {
+    inset: 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    max-width: 374px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .player-hero .player-portrait {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+  .player-hero .player-portrait > .eyebrow { justify-self: start; }
+  .player-hero .player-portrait > img,
+  .player-hero .player-portrait::after {
+    grid-area: 2 / 1;
+    justify-self: center;
+    align-self: center;
+    width: 100%;
+    max-width: 390px;
+    aspect-ratio: 1;
+    border-radius: 26px;
+  }
+  .card.player .player-top .avatar,
+  .player-hero .player-portrait > img {
+    box-shadow: 0 0 14px rgb(237 22 46 / 42%);
+  }
+  .card.player .avatar::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .card.player .avatar::after,
+  .player-hero .player-portrait::after {
+    content: "";
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+    background: url("/img/logo.webp") right 6% top 6% / 15% auto no-repeat;
+    box-shadow: inset 0 0 0 2px rgb(239 38 55 / 88%),
+                inset 0 0 18px rgb(222 0 31 / 45%);
+  }
 }
