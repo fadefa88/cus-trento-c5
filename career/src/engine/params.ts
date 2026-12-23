@@ -109,9 +109,9 @@ export const PRESETS: Record<Role, Record<SkillKey, number>> = {
 };
 
 export const SKILL_HELP: Record<SkillKey, string> = {
-  tecnica: 'Stop, dribbling e passaggi: più assist, meno palloni persi.',
-  tiro: 'Quanto spesso il pallone finisce dentro invece che sulla tribuna.',
-  difesa: 'Marcature, anticipi e chiusure sul secondo palo.',
-  resistenza: 'Ogni partita ti costa meno energia.',
-  riflessi: 'Parate per il portiere, palle rubate per tutti gli altri.',
+  tecnica: 'Più assist, meno palloni persi.',
+  tiro: 'Più gol, meno tiri in tribuna.',
+  difesa: 'Anticipi e chiusure.',
+  resistenza: 'Meno fatica a partita.',
+  riflessi: 'Parate e palle rubate.',
 };

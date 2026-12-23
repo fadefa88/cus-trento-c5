@@ -103,13 +103,13 @@ test('rete lenta: le risposte si toccano prima che arrivi l’illustrazione', as
   await page.getByRole('button', { name: 'Avanti: il tuo giocatore' }).click();
   await page.getByRole('button', { name: 'Inventami un giocatore' }).click();
   await page.getByRole('button', { name: 'Avanti: le abilità' }).click();
-  await page.getByRole('button', { name: /^Avanti: Futsal Villorba – CUS Trento/ }).click();
+  await page.getByRole('button', { name: 'Inizia la stagione' }).click();
   const t0 = Date.now();
   await page.locator('.cc-choice').first().click();
   await expect(page.locator('.cc-entry-esito').first()).toBeVisible();
   expect(Date.now() - t0, 'la scelta non aspetta l’immagine').toBeLessThan(2000);
   // Lo spazio della scena è riservato: quando l'immagine arriva nulla si sposta.
-  const misura = () => page.evaluate(() => { const s = document.querySelector('.cc-scene')!.getBoundingClientRect(); const b = document.querySelector('.cc-choice, [data-act="next"]')!.getBoundingClientRect(); return [Math.round(s.height), Math.round(b.top + scrollY)]; });
+  const misura = () => page.evaluate(() => { const s = document.querySelector('.cc-scene')!.getBoundingClientRect(); const b = document.querySelector('.cc-choice, [data-act="next"], [data-act="esito-ok"]')!.getBoundingClientRect(); return [Math.round(s.height), Math.round(b.top + scrollY)]; });
   await page.waitForTimeout(450); // l'ingresso della scheda (240 ms) è finito
   expect(await page.locator('.cc-scene img').first().evaluate(i => (i as HTMLImageElement).naturalWidth), 'l’immagine non è ancora arrivata').toBe(0);
   const before = await misura();
@@ -159,7 +159,7 @@ test('avatar e maglia: editor da tastiera, numero doppio, fronte e retro', async
   await page.getByLabel('Età').fill('22');
   await page.getByLabel('Corso di laurea').fill('Fisica');
   await page.getByRole('button', { name: 'Avanti: le abilità' }).click();
-  await page.getByRole('button', { name: /^Avanti: Futsal Villorba – CUS Trento/ }).click();
+  await page.getByRole('button', { name: 'Inizia la stagione' }).click();
   const st = await savedState(page);
   expect(Object.keys(st.profile.avatar).sort()).toEqual(['barba', 'capelli', 'colore', 'dettaglio', 'espressione', 'pelle']);
   for (const v of Object.values(st.profile.avatar)) expect(Number.isInteger(v)).toBe(true);
