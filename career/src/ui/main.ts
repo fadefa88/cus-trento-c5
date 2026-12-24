@@ -48,6 +48,7 @@ const app = {
   /** Scena mostrata per il passo corrente: serve a non ripetere due inquadrature di fila. */
   scena: null as { id: string; asset: SceneAsset; prima: string } | null,
   /** Esito della scelta appena fatta, da mostrare prima della scena successiva. Non si salva: al rientro si riparte dalla scena. */
+  brief: false,
   esito: null as { prima: { asset: SceneAsset; nastro: string } | null } | null,
 };
 
@@ -73,7 +74,7 @@ function firstMatchLabel(): string {
 function render(focus = true): void {
   const g = app.game;
   let html: string;
-  if (app.view === 'game' && g) html = g.pending?.kind === 'finale' || g.finita ? views.finaleView(g, app.showName) : app.esito ? views.esitoView(g, DATES, app.esito.prima) : views.gameView(g, DATES, currentScene(g), { conEsito: false });
+  if (app.view === 'game' && g) html = g.pending?.kind === 'finale' || g.finita ? views.finaleView(g, app.showName) : app.esito ? views.esitoView(g, DATES, app.esito.prima) : views.gameView(g, DATES, currentScene(g), { conEsito: app.brief });
   else if (app.view === 'mode') html = views.modeView(app.mode);
   else if (app.view === 'p1') html = views.profileView(app.draft, app.errors, app.retro);
   else if (app.view === 'p2') html = views.skillsView(app.draft, app.errors, firstMatchLabel(), app.retro);
@@ -208,6 +209,7 @@ function freshDraft(): ProfileDraft {
 function startGame(): void {
   const profile = toProfile(app.draft);
   storage.clearGame();
+  app.brief = false;
   app.game = newGame(profile, app.mode, randomSeed(), SNAPSHOT);
   storage.saveProfile({ profile, mode: app.mode });
   app.view = 'game';
@@ -324,6 +326,7 @@ const acts: Record<string, (el: HTMLElement) => void> = {
     updateFigure();
     refreshDialog(views.avatarPanel(app.draft.avatar, app.draft.ruolo, app.draft.maglia), `[data-act="av"][data-key="${key}"][data-delta="${delta}"]`);
   },
+  player() { if (app.game) openDialog(views.playerPanel(app.game)); },
   diary() { if (app.game) openDialog(views.diaryPanel(app.game)); },
   howto() { openDialog(views.howtoPanel()); },
   info() { openDialog(views.infoPanel(Boolean(app.game) || Boolean(storage.loadProfile()))); },
@@ -371,7 +374,10 @@ function step(action: Parameters<typeof reduce>[1]): void {
   app.game = next;
   // Verso un'altra scena l'esito ha la sua schermata; resoconto e finale lo raccontano già da soli.
   const k = next.pending?.kind;
-  app.esito = (k === 'scena' || k === 'azione') && screen(next, DATES).feed.length ? { prima } : null;
+  // Un aggiornamento automatico dopo un resoconto non richiede un altro tocco.
+  const feed = k === 'scena' || k === 'azione' ? screen(next, DATES).feed : [];
+  app.brief = action.type === 'avanti' && feed.length > 0 && feed.every(e => e.k === 'nota' || e.k === 'conv' || e.k === 'partita');
+  app.esito = !app.brief && (k === 'scena' || k === 'azione') && feed.length ? { prima } : null;
   persist();
   render();
   announce();

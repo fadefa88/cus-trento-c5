@@ -253,7 +253,7 @@ test('schermate a 320, 390, 430, 768 e 1440 px, nomi lunghi e zoom 200%', async 
       // La scena non viene mai schiacciata né esce dallo schermo.
       const scene = await page.evaluate(() => [...document.querySelectorAll('.cc-scene')].filter(el => (el as HTMLElement).offsetParent !== null).map(el => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), fuori: r.right > innerWidth + 1 }; }));
       for (const sc of scene) { expect(sc.fuori, `${nome} a ${w}px`).toBe(false); expect(sc.h, `altezza della scena in ${nome} a ${w}px`).toBeGreaterThan(100); }
-      if (w === 390 && nome === '05-scena') expect(scene[0].h, 'scena fra 210 e 245 px a 390×844').toBeGreaterThanOrEqual(210), expect(scene[0].h).toBeLessThanOrEqual(245);
+      if (w === 390 && nome === '05-scena') expect(scene[0].h, 'scena fra 105 e 155 px a 390×844').toBeGreaterThanOrEqual(105), expect(scene[0].h).toBeLessThanOrEqual(155);
       // Una domanda per schermata: a 390×844 titolo, testo e prima risposta stanno sopra la piega.
       if (w === 390 && (nome === '05-scena' || nome === '07-azione-di-gara')) expect(await page.locator('.cc-choice').first().evaluate(el => Math.round(el.getBoundingClientRect().bottom + scrollY)), `prima risposta sopra la piega in ${nome}`).toBeLessThanOrEqual(844);
       await page.screenshot({ path: join(SHOTS, `${nome}-${w === 720 ? 'zoom200' : w}.png`), fullPage: w !== 1440 });
