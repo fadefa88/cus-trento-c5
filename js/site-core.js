@@ -14,6 +14,7 @@
 (function(root){
   const CONFIG = /*SITE-CONFIG-START*/{
     "siteUrl": "https://calcioa5.custrento.it",
+    "gamesPublic": false,
     "slug": {"maxLength": 86, "fallback": "news"},
     "cmsFiles": ["content/cms/news.json", "content/cms/roster.json", "content/cms/fixtures.json", "content/cms/u21-fixtures.json", "content/cms/gallery-albums.json", "content/cms/sponsors.json", "content/cms/sponsor-packages.json", "content/cms/staff.json", "content/cms/videos.json", "content/cms/club-history.json", "content/cms/events.json"],
     "collections": {

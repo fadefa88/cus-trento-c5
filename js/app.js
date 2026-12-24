@@ -703,7 +703,9 @@ function setSectionSEO(title,desc,path){
 // CUS Career: gioco separato pubblicato in /career/ (sorgenti in career/). Non è una rotta
 // del sito: menu e home lo raggiungono con un link normale, che ricarica la pagina.
 const CAREER_PATH = "/career/";
+const GAMES_PUBLIC = SITE.config.gamesPublic === true;
 function careerCallout(){
+  if(!GAMES_PUBLIC) return "";
   return `<section class="section home-career-section" aria-label="CUS Career"><div class="container"><a class="home-career-card" href="${CAREER_PATH}"><span class="home-career-kicker">Il gioco · stagione simulata</span><strong>CUS Career</strong><span class="home-career-text">Una stagione in Serie B tra esami, trasferte e Coppa Mepo. Riuscirai a salvare il CUS?</span><span class="home-career-cta">Gioca ora</span></a></div></section>`;
 }
 function renderNav(){
@@ -727,7 +729,7 @@ function renderNav(){
           ${group.items.map(([id,label]) => `<button class="${active===id ? "active" : ""}" onclick="cusMenuRoute('${id}')">${safe(label)}</button>`).join("")}
         </div>
       </div>`;
-  }).join("") + `<div class="nav-group"><a class="nav-main nav-career" href="${CAREER_PATH}">CUS Career</a></div>`;
+  }).join("") + (GAMES_PUBLIC ? `<div class="nav-group"><a class="nav-main nav-career" href="${CAREER_PATH}">CUS Career</a></div>` : "");
 
   mobile.dataset.cusRework = "true";
   mobile.innerHTML = `<div class="cus-mobile-menu-head"><span>Menu</span><button type="button" onclick="cusCloseMobileMenu()" aria-label="Chiudi menu">×</button></div>` + visibleMenuGroups().map(group => {
@@ -738,7 +740,7 @@ function renderNav(){
       return `<button class="cus-mobile-link ${active===id ? "active" : ""}" onclick="cusMenuRoute('${id}');cusCloseMobileMenu()">${safe(label)}</button>`;
     }
     return `<details ${isOpen ? "open" : ""}><summary>${safe(group.label)}</summary>${group.items.map(([id,label]) => `<button class="${active===id ? "active" : ""}" onclick="cusMenuRoute('${id}');cusCloseMobileMenu()">${safe(label)}</button>`).join("")}</details>`;
-  }).join("") + `<a class="cus-mobile-link" href="${CAREER_PATH}">CUS Career</a>`;
+  }).join("") + (GAMES_PUBLIC ? `<a class="cus-mobile-link" href="${CAREER_PATH}">CUS Career</a>` : "");
 }
 function shell(eyebrow,title,body,right="",desc="",img=""){setSEO(title,desc||`${title} — CUS Trento C5`,img);app.innerHTML=`<section class="section"><div class="container"><div class="head"><div><h1 class="title">${title}</h1></div>${right}</div>${body}</div></section>${footer()}`;}
 function footer(){

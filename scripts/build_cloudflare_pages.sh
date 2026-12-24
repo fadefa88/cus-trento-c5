@@ -44,24 +44,30 @@ cp -R cms-v2/dist "$OUT_DIR/admin-v2"
 echo "Admin V2 published in $OUT_DIR/admin-v2 (commit: $DEPLOY_SHA)"
 printf '\n# Old Decap CMS address (removed): Admin V2 replaces it.\n/admin /admin-v2/ 301\n/admin/* /admin-v2/ 301\n' >> "$OUT_DIR/_redirects"
 
-# Game "CUS Trento - Si riparte dallo 0-3": source in gioco-src/, published at /game/.
-# A broken game build must never block the website: warn and skip it instead.
-if npm --prefix gioco-src ci --no-audit --no-fund && npm --prefix gioco-src run build && test -s gioco-src/dist/index.html; then
-  rm -rf "$OUT_DIR/game"
-  cp -R gioco-src/dist "$OUT_DIR/game"
-  echo "Game published in $OUT_DIR/game"
-else
-  echo "WARNING: game build failed, /game/ not published in this deployment" >&2
-fi
+# Toggle both standalone games in js/site-core.js (gamesPublic).
+GAMES_PUBLIC="$(python3 -c 'from scripts.site_data import CONFIG; print("yes" if CONFIG.get("gamesPublic") else "no")')"
+if [ "$GAMES_PUBLIC" = "yes" ]; then
+  # Game "CUS Trento - Si riparte dallo 0-3": source in gioco-src/, published at /game/.
+  # A broken game build must never block the website: warn and skip it instead.
+  if npm --prefix gioco-src ci --no-audit --no-fund && npm --prefix gioco-src run build && test -s gioco-src/dist/index.html; then
+    rm -rf "$OUT_DIR/game"
+    cp -R gioco-src/dist "$OUT_DIR/game"
+    echo "Game published in $OUT_DIR/game"
+  else
+    echo "WARNING: game build failed, /game/ not published in this deployment" >&2
+  fi
 
-# CUS Career: sources in career/, published at /career/. The route is owned by
-# this step only (it is not a generator page, so it is never listed in
-# ROUTE_DIRS). Vite writes straight into _site/career and empties that folder
-# alone. The site menu and the sitemap point to /career/, so a broken build
-# must fail the deployment instead of publishing a dead link.
-(cd career && npx vite build --config vite.config.ts --outDir "../$OUT_DIR/career" --emptyOutDir)
-test -s "$OUT_DIR/career/index.html"
-echo "CUS Career published in $OUT_DIR/career"
+  # CUS Career: sources in career/, published at /career/. The route is owned by
+  # this step only (it is not a generator page, so it is never listed in
+  # ROUTE_DIRS). Vite writes straight into _site/career and empties that folder
+  # alone. The site menu and the sitemap point to /career/, so a broken build
+  # must fail the deployment instead of publishing a dead link.
+  (cd career && npx vite build --config vite.config.ts --outDir "../$OUT_DIR/career" --emptyOutDir)
+  test -s "$OUT_DIR/career/index.html"
+  echo "CUS Career published in $OUT_DIR/career"
+else
+  echo "Games temporarily hidden; /career/ and /game/ not published."
+fi
 
 # The frontend loads content/data.json at runtime. The source content/data.json
 # is only a base dataset, while current editorial data lives in
