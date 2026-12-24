@@ -76,9 +76,20 @@ jobs:
           test -f _site/admin-v2/index.html
           test -s _site/admin-v2/release.txt
           grep -q "commit=$GITHUB_SHA" _site/admin-v2/release.txt
-          test -s _site/career/index.html
-          test ! -e _site/career/src
-          grep -q "/career/</loc>" _site/sitemap.xml
+          # Keep publication checks in sync with the same config used by the build.
+          GAMES_PUBLIC="$(python3 -c 'from scripts.site_data import CONFIG; print("yes" if CONFIG.get("gamesPublic") else "no")')"
+          if [ "$GAMES_PUBLIC" = "yes" ]; then
+            test -s _site/career/index.html
+            test ! -e _site/career/src
+            grep -q "/career/</loc>" _site/sitemap.xml
+          else
+            test ! -e _site/career
+            test ! -e _site/game
+            if grep -Eq "/(career|game)/</loc>" _site/sitemap.xml; then
+              echo "ERROR: hidden games must not appear in the sitemap" >&2
+              exit 1
+            fi
+          fi
 
       - name: Check generated SEO and security files
         run: |
