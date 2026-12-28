@@ -5,6 +5,9 @@
 import '@fontsource/barlow-condensed/latin-600.css';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
 import '../ui/style.css';
 import type { Avatar, GameState, Mode, Role } from '../engine/types.ts';
 import { AVATAR_COUNT, avatarSvg } from '../content/avatar.ts';
@@ -39,8 +42,8 @@ const azione = (id: string) => (s: GameState) => s.pending?.kind === 'azione' &&
 
 const sections: Record<string, () => string | Promise<string>> = {
   scene() {
-    const cells = SCENE.map(a => `<figure class="g-scene ${a.h > a.w ? 'g-v' : ''}"><div class="cc-scene" style="aspect-ratio:${a.h > a.w ? '390/420' : '390/228'}"><img src="${sceneUrl(a, import.meta.env.BASE_URL)}" alt="" width="${a.w}" height="${a.h}" style="object-position:${a.fuoco[0]}% ${a.fuoco[1]}%"/>${a.livello ? `<div class="cc-scene-layer" style="left:${a.livello[0]}%;top:${a.livello[1]}%;width:${a.livello[2]}%;height:${a.livello[3]}%">${a.chiave === 'video' ? tactic('diagonale', { tu: 'TU', compagno: 'Compagno', esito: a.variante === 'bene' ? 'ok' : 'ko', ferma: true }) : tape('Il tuo nome', 'cc-locker-tape')}</div>` : ''}${tape(`${a.chiave} / ${a.variante}`, 'cc-scene-tape')}</div><figcaption>${a.file}.webp · ritaglio da telefono (390 px)</figcaption></figure>`).join('');
-    return `<h1>Scene e varianti (${SCENE.length}): ritaglio reale a 390 px, con i livelli sovrapposti</h1><div class="g-grid">${cells}</div>`;
+    const cells = SCENE.map(a => `<figure class="g-scene ${a.h > a.w ? 'g-v' : ''}"><div class="cc-scene" style="aspect-ratio:${a.h > a.w ? '390/420' : '23/10'}"><img src="${sceneUrl(a, import.meta.env.BASE_URL)}" alt="" width="${a.w}" height="${a.h}" style="object-position:${a.fuoco[0]}% ${a.fuoco[1]}%"/>${a.livello ? `<div class="cc-scene-layer" style="left:${a.livello[0]}%;top:${a.livello[1]}%;width:${a.livello[2]}%;height:${a.livello[3]}%">${a.chiave === 'video' ? tactic('diagonale', { tu: 'TU', compagno: 'Compagno', esito: a.variante === 'bene' ? 'ok' : 'ko', ferma: true }) : tape('Il tuo nome', 'cc-locker-tape')}</div>` : ''}${tape(`${a.chiave} / ${a.variante}`, 'cc-scene-tape')}</div><figcaption>${a.file}.webp · ritaglio in gioco (23:10)</figcaption></figure>`).join('');
+    return `<h1>Scene e varianti (${SCENE.length}): ritaglio reale della scheda evento (23:10), con i livelli sovrapposti</h1><div class="g-grid">${cells}</div>`;
   },
   avatar() {
     const cells: string[] = [];
@@ -106,25 +109,23 @@ style.textContent = `
 .cc-gallery { padding: 16px; }
 .g-grid { display: grid; grid-template-columns: repeat(auto-fill, 390px); gap: 16px; }
 .g-scene figcaption, .g-card figcaption { font: 700 13px/1.6 var(--cc-display); letter-spacing: .06em; text-transform: uppercase; }
-.g-scene .cc-scene { width: 390px; border: 2px solid var(--cc-ink); }
+.g-scene .cc-scene { width: 390px; border: 1px solid var(--cc-line); }
 .g-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
-.g-paper { background: var(--cc-paper); padding: 12px; }
+.g-paper { background: var(--cc-surface); padding: 12px; }
 .g-av { width: 132px; }
 .g-av svg { width: 100%; height: auto; display: block; }
 .g-box h2 { font-size: 15px; margin: 0 0 4px; }
-.g-frame { background: var(--cc-paper); border: 2px solid var(--cc-ink); max-height: 844px; overflow: hidden; position: relative; }
+.g-frame { background: var(--cc-bg); border: 1px solid var(--cc-line); max-height: 844px; overflow: hidden; position: relative; }
 .g-frame .cc-game { display: block; padding: 0; }
-.g-frame .cc-side, .g-frame .cc-meters-side { display: none !important; }
-.g-frame .cc-meters-top { display: grid !important; }
-.g-frame .cc-sheet { border: 0; box-shadow: none; }
-.g-frame .cc-sheet > .cc-scene { height: 228px !important; }
+.g-frame .cc-nav { position: static; }
+.g-frame .cc-scene-inset { width: min(40%, 170px); right: 8px; bottom: 8px; }
 .g-frame .cc-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .g-frame .cc-page-split { display: grid; grid-template-columns: 1fr; }
 .g-frame .cc-preview { position: static; order: -1; grid-template-columns: 116px 84px; }
 .g-frame .cc-share-grid { grid-template-columns: 1fr; }
 .g-frame .cc-card-wrap { width: 260px; }
 .g-frame > h2, .g-frame > p, .g-frame > .cc-tabs, .g-frame > ul { margin: 12px; }
-.g-card canvas { width: 270px; height: 480px; display: block; border: 2px solid var(--cc-ink); }
+.g-card canvas { width: 270px; height: 480px; display: block; border: 1px solid var(--cc-line); }
 `;
 document.head.append(style);
 document.addEventListener('error', event => {

@@ -6,12 +6,12 @@ import type { Avatar, Compagno, CusGame, DiaryEntry, GameState, Meter, Meters, M
 import type { ProfileDraft, ProfileErrors } from '../engine/profile.ts';
 import { LIMITS, ROLES, skillsLeft } from '../engine/profile.ts';
 import { MODES, SKILL_HELP, SKILL_KEYS } from '../engine/params.ts';
-import { COMP_LABEL, dataBreve, positionLine, riskText, screen, type Screen } from '../engine/view.ts';
+import { COMP_LABEL, avanzamento, dataBreve, positionLine, riskText, screen, voto, votoTesto, type Screen } from '../engine/view.ts';
 import { standings, verdict } from '../engine/league.ts';
 import { summary } from '../engine/summary.ts';
 import { CUS, cusMatch, teamName } from '../engine/season.ts';
 import { compagno, nomeBreve } from '../engine/squadra.ts';
-import { RUOLI } from '../content/texts.ts';
+import { RUOLI, commentoMepo } from '../content/texts.ts';
 import { CORSI } from '../content/courses.ts';
 import { EVENTS } from '../content/events.ts';
 import { evitaRipetizione, scena, scenaAzione, scenaEvento, scenaVerdetto, sceneUrl, type SceneAsset, type SceneKey } from '../content/scene.ts';
@@ -41,29 +41,32 @@ const FUNZIONE: Record<Compagno['funzione'], string> = { palo: 'Sul secondo palo
 
 const stemma = (id: string) => ROSA.stemmi[id]?.src;
 
+const BACK = '<a class="cc-back" href="/" aria-label="Torna al sito del CUS">← <span>Torna al </span>CUS</a>';
+const INFO = '<button type="button" class="cc-tool cc-tool-i" data-act="info" aria-label="Informazioni">i</button>';
+
 function topbar(extra = ''): string {
-  return `<header class="cc-top">
-  <a class="cc-back" href="/" aria-label="Torna al sito del CUS">← <span>Torna al </span>CUS</a>
-  <nav class="cc-tools" aria-label="Strumenti del gioco">${extra}<button type="button" class="cc-tool cc-tool-i" data-act="info" aria-label="Informazioni">i</button></nav>
-</header>`;
-}
-const GAME_TOOLS = '<span class="cc-brand">CUS <b>Career</b></span>';
-
-function dock(): string {
-  const links = [
-    ['player', 'Giocatore', 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2'],
-    ['table', 'Classifica', 'M3 20V10h6v10M9 20V4h6v16M15 20v-7h6v7M2 20h20'],
-    ['album', 'Album', 'M6 3h14v15H6zM3 6v15h14M10 8h6M10 12h4'],
-    ['diary', 'Diario', 'M5 3h15v18H5zM3 8h4M3 16h4M10 8h6M10 12h6M10 16h4'],
-  ];
-  return `<nav class="cc-dock" aria-label="Carriera">${links.map(([act,label,path]) => `<button type="button" data-act="${act}"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>${label}</button>`).join('')}</nav>`;
+  return `<header class="cc-top"><div class="cc-top-in">
+  ${BACK}
+  <p class="cc-brand">CUS Career</p>
+  <nav class="cc-tools" aria-label="Strumenti del gioco">${extra}${INFO}</nav>
+</div></header>`;
 }
 
-function statusBar(s: GameState): string {
-  const p = s.pending;
-  const round = Math.min(22, p?.kind === 'resoconto' ? p.to : s.round);
-  return `<div class="cc-progress"><span>Giornata <b>${round}/22</b></span><progress max="22" value="${round}" aria-label="Giornata"></progress><span>${esc(s.season)}</span></div>${meters(s.meters, 'cc-meters-top')}`;
-}
+const ICONE = {
+  fiducia: '<path d="M8 1.5 13.5 3.5v4.2c0 3.2-2.2 5.6-5.5 6.8-3.3-1.2-5.5-3.6-5.5-6.8V3.5z"/><path d="m5.6 7.8 1.8 1.8 3.2-3.4"/>',
+  energia: '<path d="M9.2 1.5 3.5 9h4l-.9 5.5L12.5 7h-4z"/>',
+  studio: '<path d="M2 3.5h4.2c.8 0 1.4.3 1.8.9.4-.6 1-.9 1.8-.9H14v9H9.6c-.7 0-1.2.3-1.6.8-.4-.5-.9-.8-1.6-.8H2z"/><path d="M8 4.4v8.9"/>',
+  morale: '<circle cx="8" cy="8" r="6.3"/><path d="M5.3 9.6c1.5 1.8 3.9 1.8 5.4 0M5.9 6.3v.4M10.1 6.3v.4"/>',
+  giocatore: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-4.2 3.4-6.4 7.5-6.4s6.9 2.2 7.5 6.4"/>',
+  classifica: '<path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7"/>',
+  diario: '<path d="M6 3.5h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6zM6 3.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2M9.5 8h5M9.5 12h5"/>',
+  album: '<rect x="3.5" y="5.5" width="12" height="15" rx="1.5"/><path d="M8 5.5v-2h11a1.5 1.5 0 0 1 1.5 1.5v12h-5"/><circle cx="9.5" cy="11" r="2"/><path d="M6 17c.5-1.8 1.7-2.7 3.5-2.7s3 .9 3.5 2.7"/>',
+} as const;
+const icona = (k: keyof typeof ICONE, box = 16) => `<svg class="cc-ico" viewBox="0 0 ${box} ${box}" width="${box}" height="${box}" fill="none" stroke="currentColor" stroke-width="${box === 16 ? 1.5 : 1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONE[k]}</svg>`;
+
+/** Le sezioni da consultare, sempre in fondo allo schermo: fuori dalla scena, a un tocco. */
+const GAME_NAV = `<nav class="cc-nav" aria-label="Sezioni"><div class="cc-nav-in">${([['player', 'giocatore', 'Giocatore'], ['table', 'classifica', 'Classifica'], ['diary', 'diario', 'Diario'], ['album', 'album', 'Album']] as const)
+  .map(([act, ico, nome]) => `<button type="button" class="cc-nav-btn" data-act="${act}">${icona(ico, 24)}<span>${nome}</span></button>`).join('')}</div></nav>`;
 
 /** Illustrazione con dimensioni esplicite; i livelli (nastro, lavagna) stanno sopra, in HTML e SVG. */
 function sceneFigure(a: SceneAsset, opts: { nastro?: string; livello?: string; angolo?: string; eager?: boolean; cls?: string; extra?: string } = {}): string {
@@ -80,7 +83,7 @@ export function figurina(d: { avatar?: Avatar; cognome: string; numero: string; 
   return `<div class="cc-fig ${gk ? 'is-gk' : ''} ${cls}" data-fig>
   <div class="cc-fig-field">${avatarSvg(d.avatar ?? DEFAULT_AVATAR, { ruolo: d.ruolo || 'laterale', title: 'Il tuo giocatore, a mezzo busto' })}</div>
   <span class="cc-fig-num" data-fig-num>${esc(d.numero)}</span>
-  <span class="cc-tape cc-fig-name" data-fig-name>${esc(d.cognome.trim() || 'Il tuo nome')}</span>
+  <span class="cc-fig-name" data-fig-name>${esc(d.cognome.trim() || 'Il tuo nome')}</span>
   <span class="cc-fig-role" data-fig-role>${d.ruolo ? RUOLI[d.ruolo] : 'Ruolo da scegliere'} · <b>Tu</b></span>
 </div>`;
 }
@@ -95,10 +98,10 @@ export function coverView(saved: GameState | null, profilo: { cognome: string } 
   const locker = scena('locker', saved?.finita ? 'vissuto' : 'vuoto');
   const nome = (saved?.profile.cognome ?? profilo?.cognome ?? '').trim();
   return `<div class="cc-cover">
-  <header class="cc-top cc-top-clear">
-    <a class="cc-back" href="/" aria-label="Torna al sito del CUS">← <span>Torna al </span>CUS</a>
-    <nav class="cc-tools" aria-label="Strumenti del gioco"><button type="button" class="cc-tool" data-act="album">Album</button><button type="button" class="cc-tool cc-tool-i" data-act="info" aria-label="Informazioni">i</button></nav>
-  </header>
+  <header class="cc-top cc-top-clear"><div class="cc-top-in">
+    ${BACK}
+    <nav class="cc-tools" aria-label="Strumenti del gioco"><button type="button" class="cc-tool" data-act="album">Album</button>${INFO}</nav>
+  </div></header>
   <main id="cc-main" class="cc-cover-main">
     ${sceneFigure(locker, { eager: true, cls: 'cc-cover-art', livello: tape(nome || 'Il tuo nome?', 'cc-locker-tape') })}
     <div class="cc-cover-text">
@@ -301,11 +304,33 @@ function entry(e: DiaryEntry, s?: GameState): string {
 
 function meters(m: Meters, cls = ''): string {
   return `<section class="cc-meters ${cls}" aria-label="I tuoi indicatori">${(Object.keys(METER_LABEL) as Meter[]).map(k => `
-  <div class="cc-meter cc-meter-${k}" title="${METER_HELP[k]}">
-    <span class="cc-meter-label">${METER_LABEL[k]}</span>
+  <div class="cc-meter cc-meter-${k}${m[k] < 35 ? ' is-low' : ''}" title="${METER_HELP[k]}">
+    <span class="cc-meter-label">${icona(k)}${METER_LABEL[k]}</span>
     <span class="cc-meter-val">${m[k]}</span>
     <span class="cc-meter-bar" role="meter" aria-label="${METER_LABEL[k]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${m[k]}"><i style="width:${m[k]}%"></i></span>
   </div>`).join('')}</section>`;
+}
+
+/**
+ * Intestazione di gioco: dove sei nella stagione e i quattro indicatori.
+ * Tutto il resto (scheda, classifica, diario, album) sta nelle sezioni in basso.
+ */
+function hud(s: GameState, sc: Screen): string {
+  const p = s.profile;
+  const pct = avanzamento(s);
+  return `<header class="cc-top cc-hud"><div class="cc-top-in">
+  ${BACK}
+  <p class="cc-brand">CUS Career <span>Stagione ${esc(s.season)}</span></p>
+  <nav class="cc-tools" aria-label="Strumenti del gioco">${INFO}</nav>
+</div>
+<div class="cc-hud-prog">
+  <span class="cc-hud-av${p.ruolo === 'portiere' ? ' is-gk' : ''}" aria-hidden="true">${avatarSvg(p.avatar ?? DEFAULT_AVATAR, { ruolo: p.ruolo })}</span>
+  <p class="cc-hud-day"><strong>${esc(sc.giornata)}</strong><span>${esc(p.cognome)} · n. ${p.maglia}</span></p>
+  <p class="cc-hud-pct"><strong>${pct}%</strong> completato</p>
+  <span class="cc-hud-bar" role="progressbar" aria-label="Stagione completata" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span>
+</div>
+${meters(sc.meters)}
+</header>`;
 }
 
 /** Riga del CUS: posizione, zona salvezza e distacco, prima della tabella completa. */
@@ -320,57 +345,84 @@ function track(s: GameState): string {
 </div>`;
 }
 
+/** Scheda «Giocatore»: figurina, indicatori spiegati, numeri della stagione, abilità e intesa. */
 export function playerPanel(s: GameState): string {
   const p = s.profile;
+  const gk = p.ruolo === 'portiere';
   const legami = s.compagni.map(c => `<li><span>${esc(nomeBreve(s, c.chiave))}</span><span class="cc-bond-bar" role="meter" aria-label="Intesa con ${esc(nomeBreve(s, c.chiave))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${c.intesa}"><i style="width:${c.intesa}%"></i></span><b>${c.intesa}</b></li>`).join('');
+  const numeri: Array<[string, string | number]> = [['Presenze', s.stats.presenze], gk ? ['Parate', s.stats.parate] : ['Gol', s.stats.gol], ['Assist', s.stats.assist], ['Esami', `${s.esami.superati.length}/4`]];
+  const abilita = SKILL_KEYS.map(k => `<li><span>${k[0].toUpperCase() + k.slice(1)}</span><span class="cc-pips" role="img" aria-label="${p.skills[k]} su 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= p.skills[k] ? 'on' : ''}"></i>`).join('')}</span></li>`).join('');
   return `<h2 id="cc-dialog-title" tabindex="-1">Giocatore</h2>
-  <div class="cc-side-player">
-    ${figurina({ avatar: p.avatar, cognome: p.cognome, numero: String(p.maglia), ruolo: p.ruolo })}
-    <p class="cc-side-role">${esc(p.nome)} ${esc(p.cognome)} · ${p.eta} anni · ${esc(p.corso)}</p>
-  </div>
-
-  <dl class="cc-side-stats">
-    <div><dt>Presenze</dt><dd>${s.stats.presenze}</dd></div>
-    <div><dt>Gol</dt><dd>${s.stats.gol}</dd></div>
-    <div><dt>Assist</dt><dd>${s.stats.assist}</dd></div>
-    <div><dt>Esami</dt><dd>${s.esami.superati.length}/4</dd></div>
-  </dl>
-  ${legami ? `<div class="cc-bonds"><p class="cc-entry-tag">Intesa</p><ul>${legami}</ul></div>` : ''}
-  <p class="cc-small">Voto indicativo in partita. Parti da 6, guadagni 1 punto per gol, mezzo per assist o parata e perdi 1 punto per un errore. Massimo 10.</p>`;
+<div class="cc-pl-head">
+  ${figurina({ avatar: p.avatar, cognome: p.cognome, numero: String(p.maglia), ruolo: p.ruolo }, 'cc-fig-plain')}
+  <div><p class="cc-pl-name">${esc(p.nome)} ${esc(p.cognome)}</p><p class="cc-small">${RUOLI[p.ruolo]} · n. ${p.maglia} · ${p.eta} anni</p><p class="cc-small">${esc(p.corso)}</p></div>
+</div>
+<dl class="cc-tiles">${numeri.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+<h3>Indicatori</h3>
+<ul class="cc-pl-meters">${(Object.keys(METER_LABEL) as Meter[]).map(k => `<li class="${s.meters[k] < 35 ? 'is-low' : ''}"><span class="cc-pl-meter-name">${icona(k)}${METER_LABEL[k]}</span><b>${s.meters[k]}</b><span class="cc-meter-bar" role="meter" aria-label="${METER_LABEL[k]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.meters[k]}"><i style="width:${s.meters[k]}%"></i></span><span class="cc-small">${METER_HELP[k]}</span></li>`).join('')}</ul>
+<h3>Abilità</h3>
+<ul class="cc-pl-skills">${abilita}</ul>
+${legami ? `<h3>Intesa con i compagni</h3><div class="cc-bonds"><ul>${legami}</ul></div>` : ''}`;
 }
 
 /** Tabellone: squadre, stemmi locali (o sigla), punteggio e tempo. */
-function board(s: GameState, home: string, away: string, hg: number, ag: number, meta: string): string {
-  const team = (id: string) => `<span class="cc-board-team">${crest(stemma(id), s.teams.find(t => t.id === id)?.short ?? id, 36)}<span>${esc(teamName(s, id))}</span></span>`;
-  return `<div class="cc-board" role="group" aria-label="${esc(teamName(s, home))} ${hg}, ${esc(teamName(s, away))} ${ag}. ${esc(meta)}">
-  ${team(home)}<strong class="cc-board-score" aria-hidden="true">${hg}<i>–</i>${ag}</strong>${team(away)}
-  <span class="cc-board-meta">${esc(meta)}</span>
+function board(s: GameState, home: string, away: string, hg: number, ag: number, meta: string, sopra = '', stato = ''): string {
+  const team = (id: string) => `<span class="cc-board-team">${crest(stemma(id), s.teams.find(t => t.id === id)?.short ?? id, 40)}<span>${esc(teamName(s, id))}</span></span>`;
+  return `<div class="cc-board" role="group" aria-label="${esc(teamName(s, home))} ${hg}, ${esc(teamName(s, away))} ${ag}. ${esc([sopra, stato, meta].filter(Boolean).join(' · '))}">
+  ${sopra ? `<span class="cc-board-comp">${esc(sopra)}</span>` : ''}
+  ${team(home)}<strong class="cc-board-score" aria-hidden="true">${hg}<i>:</i>${ag}</strong>${team(away)}
+  <span class="cc-board-meta">${stato ? `<b>${esc(stato)}</b>` : ''}${esc(meta)}</span>
 </div>`;
 }
 
-function lastGameBoard(s: GameState, from: number, to: number): string {
-  const g: CusGame | undefined = [...s.cusGames].reverse().find(x => x.round >= from && x.round <= to);
-  if (!g) return '';
+const POSTO: Record<string, string> = { campo: 'eri in campo', panchina: 'eri in panchina' };
+
+/**
+ * Il risultato come si guarda a fine gara: tabellone, i tuoi numeri in grande
+ * e una battuta del mister. Con più gare nel blocco il tabellone è l'ultima,
+ * i numeri sono di tutto il blocco.
+ */
+function fullTime(s: GameState, from: number, to: number): { html: string; gara?: string; numeri: boolean } {
+  const gare = s.cusGames.filter(x => x.round >= from && x.round <= to);
+  const g: CusGame | undefined = gare[gare.length - 1];
+  if (!g) return { html: '', numeri: false };
   const m = cusMatch(s, g.round);
-  if (m.hg === null || m.ag === null) return '';
-  const played = g.posto === 'campo';
-  const keeper = s.profile.ruolo === 'portiere';
-  const grade = Math.min(10, 6 + g.gol + (g.assist + g.parate) / 2 - Number(g.errore));
-  const stats = [['Gol', g.gol], keeper ? ['Parate', g.parate] : ['Assist', g.assist], ['Voto', grade.toFixed(1).replace('.', ',')]];
-  const line = g.errore ? 'Il video di lunedì l’abbiamo già trovato.' : g.gol > 1 ? 'Tienine uno anche per sabato prossimo.' : g.gol ? 'Sul tabellino ci sei. Sul registro degli esami?' : g.assist ? 'Bel regalo. Ora fatti offrire la cena.' : g.parate ? 'Quelle mani servono anche a prendere appunti.' : 'Lunedì ripartiamo dal secondo palo.';
-  return `<section class="cc-result">
-    ${board(s, m.home, m.away, m.hg, m.ag, `Serie B · ${g.round}ª giornata · Finale`)}
-    ${played ? `<dl class="cc-performance">${stats.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
-    <p class="cc-coach"><b>Il Mepo</b> «${line}»</p>` : `<p class="cc-coach">${g.posto === 'panchina' ? 'In panchina' : 'Fuori distinta'} · Senza voto</p>`}
-  </section>`;
+  if (m.hg === null || m.ag === null) return { html: '', numeri: false };
+  const gk = s.profile.ruolo === 'portiere';
+  const inCampo = gare.filter(x => x.posto === 'campo');
+  const voti = inCampo.map(x => voto(x, s.profile.ruolo)!);
+  const media = voti.length ? Math.round((voti.reduce((a, b) => a + b, 0) / voti.length) * 2) / 2 : null;
+  const somma = (k: 'gol' | 'assist' | 'parate') => inCampo.reduce((n, x) => n + x[k], 0);
+  const celle: Array<[string, string | number]> = inCampo.length
+    ? [gk ? ['Parate', somma('parate')] : ['Gol', somma('gol')], ['Assist', somma('assist')], [voti.length > 1 ? 'Voto medio' : 'Voto', votoTesto(media!)], ...(gare.length > 1 ? [['Presenze', `${inCampo.length}/${gare.length}`] as [string, string]] : [])]
+    : [];
+  const tabellone = board(s, m.home, m.away, m.hg, m.ag, POSTO[g.posto] ?? 'non eri della gara', `Serie B · ${g.round}ª giornata`, 'Finale');
+  const numeri = celle.length
+    ? `<p class="cc-sr">${gare.length > 1 ? `I tuoi numeri nelle ${gare.length} gare` : 'I tuoi numeri'}</p><dl class="cc-tiles">${celle.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`
+    : '';
+  // La battuta commenta il voto che si legge nei numeri: mai un altro.
+  const battuta = commentoMepo(media, g.posto === 'panchina', g.round);
+  return { gara: g.matchId, numeri: celle.length > 0, html: `<section class="cc-result">${tabellone}${numeri}
+<figure class="cc-quote"><figcaption>Il commento del Mepo <em>di fantasia</em></figcaption><blockquote>«${esc(battuta)}»</blockquote></figure></section>` };
 }
 
-function recap(s: GameState, feed: DiaryEntry[]): string {
-  const main = feed.filter(e => e.k === 'esito' || e.k === 'salute' || e.k === 'esame' || e.k === 'verdetto');
-  if (!main.length && feed.length) main.push(feed[0]);
-  const rest = feed.filter(e => !main.includes(e));
-  const list = (items: DiaryEntry[]) => `<ul class="cc-feed-list">${items.map(e => entry(e, s)).join('')}</ul>`;
-  return list(main) + (rest.length ? `<details class="cc-details"><summary>Altri aggiornamenti (${rest.length})</summary>${list(rest)}</details>` : '');
+/**
+ * Sotto il tabellone le righe di gara non ripetono ciò che si è appena letto:
+ * via il punteggio della gara mostrata, via il conto personale già nei numeri.
+ * Il diario conserva le righe intere.
+ */
+function senzaRipetizioni(e: DiaryEntry, ft: { gara?: string; numeri: boolean }): DiaryEntry {
+  if (e.k !== 'partita') return e;
+  if (e.m && e.m === ft.gara) { const resto = e.x.split(' · ').slice(1).join(' · '); return resto ? { ...e, x: resto.charAt(0).toUpperCase() + resto.slice(1) } : e; }
+  if (!e.m && ft.numeri && e.x.includes(' · tu: ')) return { ...e, x: e.x.split(' · tu: ')[0] };
+  return e;
+}
+
+/** «7°, 24 punti · +3 sullo spareggio»: il piazzamento in una riga; la tabella sta in «Classifica». */
+function posizione(riga: string): string {
+  const [pos, ...resto] = riga.split(', ');
+  if (!resto.length) return riga ? `<p class="cc-pos"><span>${esc(riga)}</span></p>` : '';
+  return `<p class="cc-pos"><strong>${esc(pos)}</strong><span>${esc(resto.join(', '))}</span></p>`;
 }
 
 /** Ritratto a cartone di un tesserato: piccolo, pigro, e se manca sparisce senza lasciare buchi. */
@@ -429,25 +481,24 @@ export function sceneFor(s: GameState, sc: Screen, precedente?: string): SceneAs
  */
 export function esitoView(s: GameState, dates: Record<number, string>, prima: { asset: SceneAsset; nastro: string } | null): string {
   const sc: Screen = screen(s, dates);
-  return `${topbar(GAME_TOOLS)}
+  return `${hud(s, sc)}
 <div class="cc-game cc-game-esito">
-  <main id="cc-main" class="cc-sheet">${statusBar(s)}
+  <main id="cc-main" class="cc-sheet">
     ${prima ? sceneFigure(prima.asset, { nastro: prima.nastro, eager: true }) : ''}
-
     ${mepoReveal(s, sc.feed)}
     <section class="cc-card cc-card-esito">
       <h1 class="cc-h1 cc-h1-esito" tabindex="-1">Com’è andata</h1>
-      ${recap(s, sc.feed)}
+      <ul class="cc-feed-list">${sc.feed.map(e => entry(e, s)).join('')}</ul>
       <div class="cc-actions"><button type="button" class="cc-btn cc-btn-primary" data-act="esito-ok">Avanti</button></div>
     </section>
   </main>
-  ${dock()}
-</div>`;
+</div>
+${GAME_NAV}`;
 }
 
 export function nastroScena(s: GameState, dates: Record<number, string>, asset: SceneAsset): string {
   const sc = screen(s, dates);
-  return `${sc.kind === 'azione' ? 'In partita' : LUOGO[asset.chiave]} · ${sc.giornata}`;
+  return sc.kind === 'azione' ? 'In partita' : LUOGO[asset.chiave];
 }
 
 export function gameView(s: GameState, dates: Record<number, string>, asset: SceneAsset | null = null, opts: { conEsito?: boolean } = { conEsito: true }): string {
@@ -457,11 +508,15 @@ export function gameView(s: GameState, dates: Record<number, string>, asset: Sce
   let body: string;
   if (sc.kind === 'resoconto') {
     const p = s.pending as { from: number; to: number };
+    const festa = mepoReveal(s, sc.feed);
+    const ft = festa ? { html: festa, numeri: false } : fullTime(s, p.from, p.to);
+    const righe = sc.feed.length ? `<section class="cc-feed" aria-label="Cosa è appena successo"><ul>${sc.feed.map(e => entry(senzaRipetizioni(e, ft), s)).join('')}</ul></section>` : '';
     body = `<section class="cc-card cc-card-report">
-      <p class="cc-meta">${esc(sc.sub)} · stagione simulata</p>
-      <h1 class="cc-h1" tabindex="-1">${esc(sc.giornata)}</h1>
-      ${mepoReveal(s, sc.feed) || lastGameBoard(s, p.from, p.to)}
-      ${recap(s, sc.feed)}
+      <p class="cc-meta">Stagione simulata</p>
+      <h1 class="cc-h1" tabindex="-1">${esc(sc.sub)}</h1>
+      ${ft.html}
+      ${righe}
+      ${posizione(sc.righe[0] ?? '')}
       ${sc.righe.slice(1).map(r => `<p class="cc-warn">${esc(r)}</p>`).join('')}
       <div class="cc-actions"><button type="button" class="cc-btn cc-btn-primary" data-act="next" data-id="${esc(sc.id)}">${esc(sc.primary ?? 'Avanti')}</button></div>
     </section>`;
@@ -475,29 +530,29 @@ export function gameView(s: GameState, dates: Record<number, string>, asset: Sce
     const lavagna = sc.schema ? tactic(gk && sc.schema === 'ritorno' ? 'diagonale_porta' : sc.schema, { ...names, titolo: `Lavagna tattica${sc.inCampo?.length ? `. In campo: ${sc.inCampo.join(', ')}` : ''}` }) : '';
     const score = sc.score ? (() => {
       const m = s.pending!.kind === 'azione' && s.pending!.comp === 'SPAREGGIO' ? s.playout! : cusMatch(s, (s.pending as { round: number }).round);
-      return board(s, m.home, m.away, sc.score!.hg, sc.score!.ag, `${sc.score!.minuto} · possesso decisivo`);
+      return board(s, m.home, m.away, sc.score!.hg, sc.score!.ag, 'possesso decisivo', COMP_LABEL[sc.comp], sc.score!.minuto);
     })() : '';
-    body = `${sceneFigure(a, { nastro: `${sc.kind === 'azione' ? 'In partita' : LUOGO[a.chiave]}`, livello: proiezione, angolo: lavagna, eager: true, extra: mateSticker(s, sc) })}
+    body = `${sceneFigure(a, { nastro: sc.kind === 'azione' ? 'In partita' : LUOGO[a.chiave], livello: proiezione, angolo: lavagna, eager: true, extra: mateSticker(s, sc) })}
     ${score}
-
-    ${opts.conEsito && feed ? `<details class="cc-details cc-brief"><summary>Aggiornamenti · ${sc.feed.length}</summary>${feed}</details>` : ''}
+    ${opts.conEsito && feed ? `<details class="cc-details cc-brief"><summary>Aggiornamenti · ${sc.feed.length}</summary>${mepoReveal(s, sc.feed)}${feed}</details>` : ''}
     <section class="cc-card cc-card-scene">
       <p class="cc-sr">${COMP_LABEL[sc.comp]} · ${esc(sc.sub)}</p>
-      ${sc.chat?.length || sc.feedPost ? `<details class="cc-messages"><summary>${sc.chat?.length ? 'Chat squadra · ' + sc.chat.length : 'Dal parquet'}</summary>${chatBlock(sc)}${feedPost(sc)}</details>` : ''}
+      ${chatBlock(sc)}${feedPost(sc)}
       <h1 class="cc-h1" tabindex="-1">${esc(sc.titolo)}</h1>
       <p class="cc-scene-text">${esc(sc.testo)}</p>
       ${sc.righe.map(r => `<p class="cc-warn">${esc(r)}</p>`).join('')}
       <div class="cc-choices" role="group" aria-label="Cosa fai?">${sc.scelte.map((c, i) => `
         <button type="button" class="cc-choice" data-act="choose" data-id="${esc(sc.id)}" data-choice="${i}">
-          <span aria-hidden="true" class="cc-letter">${"ABC"[i]}</span><span class="cc-choice-label">${esc(c.label)}</span>${riskTag(c.rischio)}
+          <span class="cc-choice-key" aria-hidden="true">${'ABC'[i] ?? i + 1}</span>
+          <span class="cc-choice-body"><span class="cc-choice-label">${esc(c.label)}</span>${riskTag(c.rischio)}</span>
         </button>`).join('')}</div>
     </section>`;
   }
-  return `${topbar(GAME_TOOLS)}
+  return `${hud(s, sc)}
 <div class="cc-game cc-game-${sc.kind}">
-  <main id="cc-main" class="cc-sheet">${statusBar(s)}${body}</main>
-  ${dock()}
-</div>`;
+  <main id="cc-main" class="cc-sheet">${body}</main>
+</div>
+${GAME_NAV}`;
 }
 
 export function finaleView(s: GameState, showName: boolean): string {
@@ -505,8 +560,8 @@ export function finaleView(s: GameState, showName: boolean): string {
   const stats = [...sum.campionato, ...sum.extra].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   const last = s.diario.slice(s.feedFrom);
   const a = scenaVerdetto(sum.esito);
-  return `${topbar(GAME_TOOLS)}
-${dock()}<main id="cc-main" class="cc-page cc-finale cc-finale-${sum.esito}">
+  return `${topbar()}
+<main id="cc-main" class="cc-page cc-finale cc-finale-${sum.esito}">
   <p class="cc-step">Fine stagione ${esc(s.season)} · stagione simulata</p>
   <h1 class="cc-h1 cc-verdict" tabindex="-1">${esc(sum.verdetto)}</h1>
   <p class="cc-lead">${esc(positionLine(s))}</p>
@@ -536,7 +591,8 @@ ${dock()}<main id="cc-main" class="cc-page cc-finale cc-finale-${sum.esito}">
   <h2 class="cc-h2">Il riepilogo completo</h2>
   <dl class="cc-final-stats">${stats}</dl>
   <p class="cc-small">${NOTA_FANTASIA}</p>
-</main>`;
+</main>
+${GAME_NAV}`;
 }
 
 export function tablePanel(s: GameState, dates: Record<number, string>): string {
@@ -639,10 +695,11 @@ ${s ? `<p class="cc-small">Vedi i giocatori in distinta nel diario. Rosa di ques
 export function howtoPanel(): string {
   return `<h2 id="cc-dialog-title" tabindex="-1">Come si gioca</h2>
 <ul class="cc-howto">
-  <li><strong>Leggi la scena e scegli.</strong> Due o tre risposte: il triangolo sotto ognuna dice che cosa rischi. I numeri esatti li vedi subito dopo.</li>
+  <li><strong>Leggi la scena e scegli.</strong> Due o tre risposte: sotto ognuna leggi che cosa rischi. I numeri esatti li vedi subito dopo.</li>
   <li><strong>Quattro indicatori.</strong> Fiducia del Mepo (il mister), energia, studio e morale: vanno da 0 a 100.</li>
   <li><strong>La convocazione non è garantita.</strong> Dipende da fiducia, energia e forma. Se resti a casa, il gioco ti dice perché.</li>
   <li><strong>I compagni tornano.</strong> Con due o tre di loro cresce l’intesa: aiuta, di poco, nelle azioni che fate insieme. Li trovi nell’album.</li>
+  <li><strong>Il resto è in basso.</strong> Giocatore, Classifica, Diario e Album si aprono dalla barra in fondo, quando vuoi.</li>
   <li><strong>Tre fronti.</strong> Serie B con il CUS, i CNU con la selezione dell’ateneo e la Coppa Mepo in allenamento. Più quattro appelli d’esame.</li>
   <li><strong>Si salva da solo.</strong> Puoi chiudere e riprendere dallo stesso punto, su questo dispositivo.</li>
 </ul>
@@ -666,3 +723,4 @@ export function confirmPanel(title: string, text: string, yes: string, act: stri
   return `<h2 id="cc-dialog-title" tabindex="-1">${esc(title)}</h2><p>${esc(text)}</p>
 <div class="cc-actions"><button type="button" class="cc-btn cc-btn-danger" data-act="${act}">${esc(yes)}</button><button type="button" class="cc-btn cc-btn-ghost" data-act="close">Annulla</button></div>`;
 }
+

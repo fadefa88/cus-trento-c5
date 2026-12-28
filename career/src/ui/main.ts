@@ -3,6 +3,9 @@
 import '@fontsource/barlow-condensed/latin-600.css';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
 import './style.css';
 import type { Avatar, GameState, Mode, Role, SkillKey } from '../engine/types.ts';
 import { newGame, reduce } from '../engine/season.ts';
@@ -280,6 +283,7 @@ const acts: Record<string, (el: HTMLElement) => void> = {
   choose(el) { step({ type: 'scegli', id: el.dataset.id!, scelta: Number(el.dataset.choice) }); },
   next(el) { step({ type: 'avanti', id: el.dataset.id! }); },
   'esito-ok'() { app.esito = null; render(); announce(); },
+  player() { if (app.game) openDialog(views.playerPanel(app.game)); },
   table() { if (app.game) openDialog(views.tablePanel(app.game, DATES)); },
   album() { openDialog(views.albumPanel(app.game, app.album)); },
   'st-tab'(el) {
@@ -326,7 +330,6 @@ const acts: Record<string, (el: HTMLElement) => void> = {
     updateFigure();
     refreshDialog(views.avatarPanel(app.draft.avatar, app.draft.ruolo, app.draft.maglia), `[data-act="av"][data-key="${key}"][data-delta="${delta}"]`);
   },
-  player() { if (app.game) openDialog(views.playerPanel(app.game)); },
   diary() { if (app.game) openDialog(views.diaryPanel(app.game)); },
   howto() { openDialog(views.howtoPanel()); },
   info() { openDialog(views.infoPanel(Boolean(app.game) || Boolean(storage.loadProfile()))); },

@@ -76,11 +76,27 @@ career/
 
 ## Grafica, rosa e album (Addendum 01)
 
-Identità: album di figurine che diventa cronaca illustrata, con il nastro
-bianco da spogliatoio come filo. Colori e caratteri sono variabili CSS in
-cima a `src/ui/style.css` (rosso `#B91C1C`, carta `#FAF6ED`, inchiostro
-`#191D24`, parquet `#D59A61`; oro `#F2BB45` solo per la Coppa Mepo vinta, blu
-petrolio `#155D67` solo per i CNU).
+Identità: interfaccia da gioco sportivo, scura e asciutta. Colori e caratteri
+sono variabili CSS in cima a `src/ui/style.css`: antracite `#141416` di fondo,
+grigio scuro `#252529` per le schede, bianco `#F5F5F5` per il testo, rosso CUS
+`#B3001D` per pulsanti e accenti (oro `#F2BB45` solo per la Coppa Mepo vinta).
+Il rosso CUS su antracite non è leggibile come testo: per le scritte rosse si
+usa la tinta chiara `--cc-red-hi`, per barre e segni `--cc-accent`. Testi in
+Inter, titoli, numeri e risultati in Barlow Condensed (entrambi ospitati in
+locale con `@fontsource`, nessuna chiamata esterna).
+
+Com'è fatta una schermata di gioco, pensata prima per il telefono:
+
+- in alto giornata, percentuale di stagione giocata e i quattro indicatori;
+- al centro un solo evento: illustrazione piccola, testo breve, due o tre
+  risposte (A, B, C). L'esito arriva nella schermata dopo;
+- a fine blocco il tabellone «Finale» con i tuoi numeri, il voto e una battuta
+  del mister. Il voto (`voto()` in `src/engine/view.ts`) si ricava dai fatti
+  già registrati della gara, la battuta (`commentoMepo()` in
+  `src/content/texts.ts`) dal voto: nessun sorteggio, nessun dato nuovo nel
+  salvataggio;
+- in basso la barra delle sezioni: Giocatore, Classifica, Diario, Album. Si
+  aprono sopra la partita e si chiudono con «Chiudi» o Esc.
 
 ### Cambiare un'illustrazione
 
