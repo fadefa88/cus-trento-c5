@@ -1,6 +1,6 @@
 // Modello di schermata: testo puro derivato dallo stato. L'interfaccia lo
 // disegna, i test e le misure lo leggono senza browser (parole e tocchi).
-import type { ChatMsg, DiaryEntry, GameState, Meters } from './types.ts';
+import type { ChatMsg, CusGame, DiaryEntry, GameState, Meters, Role } from './types.ts';
 import { TU, compagno, nomeBreve } from './squadra.ts';
 import { verdict } from './league.ts';
 import { cusMatch, teamName, CUS } from './season.ts';
@@ -180,6 +180,31 @@ function nextLabel(s: GameState, round: number): string {
   const opp = home ? m.away : m.home;
   // In Veloce e Media basta il nome: il fattore campo si legge nella schermata dopo.
   return s.mode !== 'intensa' ? teamName(s, opp) : `${teamName(s, opp)} (${home ? 'in casa' : 'fuori'})`;
+}
+
+/**
+ * Voto in pagella di una gara: si ricava soltanto dai fatti già registrati
+ * (risultato, gol, assist, parate, errore). Nessun sorteggio, nessun dato nuovo
+ * nello stato: chi non è entrato in campo non ha voto.
+ */
+export function voto(g: CusGame, ruolo: Role): number | null {
+  if (g.posto !== 'campo') return null;
+  const noi = g.goals.filter(x => x.noi).length;
+  const loro = g.goals.length - noi;
+  let v = 6 + (noi > loro ? 0.5 : noi < loro ? -0.5 : 0) + g.gol + g.assist * 0.5 + Math.min(g.parate * 0.25, 1.5) - (g.errore ? 1 : 0);
+  if (ruolo === 'portiere') v += loro === 0 ? 1 : loro >= 5 ? -0.5 : 0;
+  return Math.max(4, Math.min(10, Math.round(v * 2) / 2));
+}
+
+/** «7,5», «6»: il voto come si scrive in pagella. */
+export function votoTesto(v: number): string {
+  return String(v).replace('.', ',');
+}
+
+/** Quanta stagione è alle spalle: gare del CUS giocate su 22. */
+export function avanzamento(s: GameState): number {
+  const giocate = s.matches.filter(m => (m.home === CUS || m.away === CUS) && m.hg !== null).length;
+  return Math.max(0, Math.min(100, Math.round((giocate / 22) * 100)));
 }
 
 export function countWords(text: string): number {

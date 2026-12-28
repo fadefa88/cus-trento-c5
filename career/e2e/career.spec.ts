@@ -56,12 +56,14 @@ test('ripresa a metà evento, doppio tocco e conferma prima di sovrascrivere', a
   await page.locator('.cc-choice').first().dblclick();
   expect((await savedState(page)).decisioni).toBe(before + 1);
   while (!(await page.locator('.cc-choice').count())) await tap(page);
-  const text = await page.locator('#cc-main').innerText();
+  // Gli «Aggiornamenti» dopo un resoconto si mostrano una volta e non si salvano: al rientro si riparte dalla scena.
+  const scena = async () => (await page.locator('#cc-main').innerText()).split('\n').map(r => r.trim()).filter(r => r && !/^Aggiornamenti · \d+$/.test(r)).join('\n');
+  const text = await scena();
   const saved = await page.evaluate(() => localStorage.getItem('cus-career:v1:save'));
   await page.reload();
   await expect(page.getByRole('button', { name: /^Riprendi · Giornata \d+\/22$/ })).toBeVisible();
   await page.getByRole('button', { name: /^Riprendi/ }).click();
-  expect(await page.locator('#cc-main').innerText()).toBe(text);
+  expect(await scena()).toBe(text);
   expect(await page.evaluate(() => localStorage.getItem('cus-career:v1:save'))).toBe(saved);
   // Nuova stagione con una carriera aperta: prima chiede conferma.
   await page.reload();
@@ -228,6 +230,14 @@ test('accessibilità: tastiera, regole WCAG e movimento ridotto', async ({ page 
   await page.getByRole('button', { name: 'Diario' }).click();
   await axe(page, 'diario');
   await page.keyboard.press('Escape');
+  // La scheda «Giocatore» si apre dalla barra in basso, si chiude con Esc e il fuoco torna al pulsante.
+  await page.getByRole('button', { name: 'Giocatore' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog')).toContainText('Indicatori');
+  await axe(page, 'giocatore');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Giocatore' })).toBeFocused();
   while (!(await page.locator('[data-act="next"]').count()) && !(await isFinale(page))) await tap(page);
   await axe(page, 'resoconto');
   await playToEnd(page);
@@ -253,9 +263,11 @@ test('schermate a 320, 390, 430, 768 e 1440 px, nomi lunghi e zoom 200%', async 
       // La scena non viene mai schiacciata né esce dallo schermo.
       const scene = await page.evaluate(() => [...document.querySelectorAll('.cc-scene')].filter(el => (el as HTMLElement).offsetParent !== null).map(el => { const r = el.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), fuori: r.right > innerWidth + 1 }; }));
       for (const sc of scene) { expect(sc.fuori, `${nome} a ${w}px`).toBe(false); expect(sc.h, `altezza della scena in ${nome} a ${w}px`).toBeGreaterThan(100); }
-      if (w === 390 && nome === '05-scena') expect(scene[0].h, 'scena fra 105 e 155 px a 390×844').toBeGreaterThanOrEqual(105), expect(scene[0].h).toBeLessThanOrEqual(155);
+      // Restyling: l'illustrazione accompagna la scena senza dominarla, circa un quinto dello schermo.
+      if (w === 390 && nome === '05-scena') expect(scene[0].h, 'scena fra 140 e 180 px a 390×844').toBeGreaterThanOrEqual(140), expect(scene[0].h).toBeLessThanOrEqual(180);
       // Una domanda per schermata: a 390×844 titolo, testo e prima risposta stanno sopra la piega.
-      if (w === 390 && (nome === '05-scena' || nome === '07-azione-di-gara')) expect(await page.locator('.cc-choice').first().evaluate(el => Math.round(el.getBoundingClientRect().bottom + scrollY)), `prima risposta sopra la piega in ${nome}`).toBeLessThanOrEqual(844);
+      // La piega è il bordo della barra delle sezioni, fissa in fondo allo schermo.
+      if (w === 390 && (nome === '05-scena' || nome === '07-azione-di-gara')) expect(await page.locator('.cc-choice').first().evaluate(el => Math.round(el.getBoundingClientRect().bottom + scrollY)), `prima risposta sopra la piega in ${nome}`).toBeLessThanOrEqual(await page.locator('.cc-nav').evaluate(el => Math.round(el.getBoundingClientRect().top)));
       await page.screenshot({ path: join(SHOTS, `${nome}-${w === 720 ? 'zoom200' : w}.png`), fullPage: w !== 1440 });
     }
   };
